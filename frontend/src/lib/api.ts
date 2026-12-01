@@ -1,9 +1,9 @@
 /**
  * Thin wrapper around fetch for the Express API.
  * In dev, Vite proxies /api to http://localhost:4000 (see vite.config.ts),
- * so no base URL is needed unless VITE_API_BASE_URL is set for a deployed API.
+ * so no base URL is needed unless CLIENT is set for a deployed API.
  */
-const BASE = import.meta.env.VITE_API_BASE_URL ?? ''
+const BASE = import.meta.env.CLIENT ?? ''
 
 export type SubmissionReceipt = { ok: true; ref: string; createdAt: string }
 

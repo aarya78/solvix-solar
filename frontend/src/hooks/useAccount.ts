@@ -7,7 +7,7 @@ import { ApiError } from '@/lib/api'
 export type Customer = { id: string; email: string; displayName: string; mobile: string | null; credits: number; trialEndsAt: string | null; createdAt: string; premium?: boolean }
 export type CustomerSession = { user: Customer; csrfToken: string; expiresAt: string }
 export const accountKey = ['customer-session'] as const
-export const accountBase = `${import.meta.env.VITE_API_BASE_URL ?? ''}/api/account`
+export const accountBase = `${import.meta.env.CLIENT ?? ''}/api/account`
 
 export async function accountRequest<T>(path: string, body?: unknown, csrfToken?: string): Promise<T> {
   const response = await fetch(`${accountBase}${path}`, {

@@ -55,7 +55,7 @@ export type Revision = {
 }
 
 let csrfToken = ''
-const BASE = import.meta.env.VITE_API_BASE_URL ?? ''
+const BASE = import.meta.env.CLIENT ?? ''
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const response = await fetch(`${BASE}/api/admin${path}`, {

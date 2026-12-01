@@ -21,7 +21,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
     page = browser.new_page(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
     page.set_default_timeout(15000)
-    # Ignore a developer's VITE_API_BASE_URL; every API call stays on this test origin.
+    # Ignore a developer's CLIENT; every API call stays on this test origin.
     page.add_init_script("""(() => {
       const originalFetch = window.fetch;
       window.fetch = (input, init) => {
