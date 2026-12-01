@@ -19,7 +19,6 @@ import {
   accountRequest,
   trialEnded,
   useAccount,
-  useLogout,
   type Customer,
   type CustomerSession,
 } from "@/hooks/useAccount";
@@ -35,7 +34,6 @@ const date = (value: string) =>
 export default function AccountPage() {
   const account = useAccount();
   const client = useQueryClient();
-  const logout = useLogout();
   const [reauthenticate, setReauthenticate] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
