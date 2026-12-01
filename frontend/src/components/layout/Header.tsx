@@ -1,4 +1,4 @@
-import { ChevronDown, Menu, Search } from 'lucide-react'
+import { ChevronDown, Menu } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { MegaPanel } from '@/components/layout/MegaPanel'
 import { SearchOverlay } from '@/components/layout/SearchOverlay'
