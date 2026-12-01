@@ -156,7 +156,7 @@ export const CONTENT_BLOCKS = [
       { label: 'Services', href: '#service-request' },
       { label: 'Investors', href: '#investors' },
       { label: 'Careers', href: '#careers' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   {
@@ -174,7 +174,7 @@ export const CONTENT_BLOCKS = [
       { label: 'Recent Updates', href: '#updates' },
       { label: 'Investors & Partners', href: '#investors' },
       { label: 'Careers', href: '#careers' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
 ] satisfies (typeof cmsBlocks.$inferInsert)[]

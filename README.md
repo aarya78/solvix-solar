@@ -107,6 +107,7 @@ Four groups of tables, matching what the old site could not persist:
 |---|---|
 | `npm run dev` | `tsx watch` on 4000 |
 | `npm run build` | Compile to `dist/` |
+| `npm run build:deploy` | Install locked dependencies, including build-time types, then compile |
 | `npm start` | Run the compiled server |
 | `npm run typecheck` | Types only, no emit |
 | `npm test` | Form API tests with an injected store (no database needed) |
@@ -239,6 +240,27 @@ fields are disabled while saving. A saved meeting request is not an appointment
 confirmation. No automatic email, SMS, or WhatsApp notification is sent.
 
 ### Database and deployment
+
+For a persistent Node.js host such as Render, use these backend service settings:
+
+| Setting | Value |
+|---|---|
+| Root directory | `backend` |
+| Node.js version | `24.x` |
+| Build command | `npm run build:deploy` |
+| Start command | `npm start` |
+
+The deployment build runs `npm ci --include=dev` before compiling. This installs
+both runtime dependencies (Express, Zod, Drizzle, etc.) and build dependencies
+(TypeScript and `@types/node`), even when `NODE_ENV=production` or npm is configured
+to omit dev dependencies. The backend TypeScript configuration explicitly loads
+Node types; do not add browser DOM types or turn off strict checking to mask
+missing dependencies. When configuring separate install/build steps, use
+`npm ci --include=dev` for install and `npm run build` for build instead.
+If the service root must remain the repository root, use
+`npm --prefix backend run build:deploy` and `npm --prefix backend start`.
+After correcting old settings, redeploy with the host's build cache cleared.
+These are Node server settings, not a Vercel Functions deployment configuration.
 
 - Configure `backend/.env` using `backend/.env.example`. A valid Neon
   `DATABASE_URL` is required; there is no in-memory fallback in production.
