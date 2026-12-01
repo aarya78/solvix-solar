@@ -1,0 +1,12 @@
+/* Tailwind v4: hero-only utility entry, with no reset or global layout changes. */
+@import "tailwindcss/theme.css" theme(reference);
+@tailwind utilities source(none);
+/* Generate only the new color utilities: duplicating standard utilities here
+   could override responsive classes elsewhere in the existing application. */
+@source inline("bg-gold/20 bg-navy-800 bg-navy-900 bg-navy-900/20 bg-navy-900/65 border-gold/40 fill-gold fill-gold/10 fill-navy-800/20 focus-visible:ring-gold focus-visible:ring-offset-navy-900 from-gold/0 from-navy-800 from-navy-900 from-navy-900/90 group-hover:border-gold hover:border-gold md:bg-navy-900/30 stroke-gold text-gold text-navy-900 to-gold/0 to-navy-900 via-gold/30 via-navy-900/10 via-navy-900/50");
+
+@theme {
+  --color-gold: #E8B84B;
+  --color-navy-900: #0A1530;
+  --color-navy-800: #14264F;
+}

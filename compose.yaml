@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: solvix-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: solvix
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - solvix-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d solvix"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  solvix-postgres-data:

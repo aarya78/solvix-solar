@@ -1,0 +1,1 @@
+ALTER TABLE "panel_jobs" ADD COLUMN "published" boolean DEFAULT false NOT NULL;

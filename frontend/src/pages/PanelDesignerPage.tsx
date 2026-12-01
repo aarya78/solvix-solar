@@ -1,0 +1,1049 @@
+import { useMemo, useState, type ChangeEvent, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, Plus, X } from 'lucide-react'
+import { pdInputClass, StepCard } from '@/components/panel-designer/controls'
+import { cn } from '@/lib/utils'
+
+/* ---------------------------------------------------------------------------
+   Solvix Panel Designer — standalone workspace page.
+
+   A design-only rebuild of panel-designer/index.html: the navy app bar, the
+   numbered input column and the sticky result rail with the drawing sheet.
+   Every figure on the page is derived locally from the form state so the
+   layout can be judged with live numbers; nothing here calls the API.
+   --------------------------------------------------------------------------- */
+
+type FeederType = 'MCB' | 'MCCB' | 'RCBO' | 'Motor (DOL)' | 'Motor (S/D)' | 'Socket'
+
+type Feeder = {
+  id: number
+  type: FeederType
+  poles: '1P' | '2P' | '3P' | '4P'
+  rating: number
+  qty: number
+}
+
+type ExtraLine = { id: number; label: string; amount: number }
+
+type TabId = 'ga' | 'sld' | 'cost' | 'bal' | 'quote' | 'wa'
+
+const FEEDER_TYPES: FeederType[] = ['MCB', 'MCCB', 'RCBO', 'Motor (DOL)', 'Motor (S/D)', 'Socket']
+const POLES: Feeder['poles'][] = ['1P', '2P', '3P', '4P']
+
+const PANEL_TYPES = ['SPDB', 'PDB', 'MLDB', 'MCC', 'PCC', 'APFC', 'ACDB', 'DCDB']
+
+const TABS: { id: TabId; label: string }[] = [
+  { id: 'ga', label: 'GA drawing' },
+  { id: 'sld', label: 'SLD' },
+  { id: 'cost', label: 'Cost breakup' },
+  { id: 'bal', label: 'Phase balance' },
+  { id: 'quote', label: 'Quotation PDF' },
+  { id: 'wa', label: 'WhatsApp' },
+]
+
+const money = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`
+
+/* ---------- small building blocks, matching the original sheet styling ---------- */
+
+function Field({
+  id,
+  label,
+  unit,
+  span,
+  children,
+}: {
+  id?: string
+  label: string
+  unit?: string
+  span?: string
+  children: ReactNode
+}) {
+  return (
+    <div className={cn('flex min-w-0 flex-col gap-1.5', span)}>
+      <label htmlFor={id} className="font-display text-[13px] font-semibold text-ink">
+        {label}
+      </label>
+      {unit ? (
+        <div className="relative">
+          {children}
+          <em className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[13px] text-sub not-italic">
+            {unit}
+          </em>
+        </div>
+      ) : (
+        children
+      )}
+    </div>
+  )
+}
+
+function Note({ children }: { children: ReactNode }) {
+  return <p className="mt-2 text-[12.5px] text-sub">{children}</p>
+}
+
+function Pill({
+  children,
+  selected,
+  onClick,
+}: {
+  children: ReactNode
+  selected: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={selected}
+      onClick={onClick}
+      className={cn(
+        'min-h-[38px] cursor-pointer rounded-full border-[1.5px] px-3.5 py-1.5 font-display text-[13px] font-semibold transition-colors',
+        selected
+          ? 'border-ink bg-ink text-white'
+          : 'border-line bg-white text-ink hover:border-ink',
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+function GhostButton({
+  children,
+  onClick,
+  primary,
+}: {
+  children: ReactNode
+  onClick?: () => void
+  primary?: boolean
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        'inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-4 py-2 font-display text-sm font-semibold transition-colors',
+        primary
+          ? 'border-blue bg-blue text-white hover:bg-blue-dark'
+          : 'border-line bg-white text-ink hover:border-ink',
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+/* ---------- the sheet drawings ---------- */
+
+function GaDrawing({ h, w, d, doors }: { h: number; w: number; d: number; doors: number }) {
+  // The sheet is drawn to scale inside a fixed viewBox, sized so a tall
+  // enclosure does not end up marooned in whitespace.
+  const vbW = 560
+  const vbH = 520
+  const scale = Math.min((vbW - 140) / Math.max(w, 1), (vbH - 140) / Math.max(h, 1))
+  const pw = w * scale
+  const ph = h * scale
+  const x = (vbW - pw) / 2
+  const y = (vbH - ph) / 2
+  const doorW = pw / Math.max(doors, 1)
+
+  return (
+    <svg viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={`General arrangement front view, ${w} by ${h} by ${d} millimetres`}>
+      <rect x="0" y="0" width={vbW} height={vbH} fill="#FFFFFF" />
+      {/* enclosure body */}
+      <rect x={x} y={y} width={pw} height={ph} fill="#F5F7FA" stroke="#0B1F3A" strokeWidth="2" />
+      {/* doors */}
+      {Array.from({ length: doors }, (_, i) => (
+        <g key={i}>
+          <rect
+            x={x + i * doorW + 8}
+            y={y + 8}
+            width={doorW - 16}
+            height={ph - 16}
+            fill="#FFFFFF"
+            stroke="#0B1F3A"
+            strokeWidth="1.2"
+          />
+          {/* handle */}
+          <rect
+            x={x + (i + 1) * doorW - 22}
+            y={y + ph / 2 - 14}
+            width="6"
+            height="28"
+            rx="3"
+            fill="#1F6FD1"
+          />
+        </g>
+      ))}
+      {/* gland plate */}
+      <rect x={x + 8} y={y + ph - 46} width={pw - 16} height="38" fill="#EEF4FC" stroke="#1F6FD1" strokeWidth="1" strokeDasharray="4 3" />
+      <text x={x + pw / 2} y={y + ph - 22} textAnchor="middle" fontSize="12" fill="#5B6B82">
+        Gland plate
+      </text>
+      {/* width dimension */}
+      <line x1={x} y1={y + ph + 26} x2={x + pw} y2={y + ph + 26} stroke="#5B6B82" strokeWidth="1" />
+      <text x={x + pw / 2} y={y + ph + 44} textAnchor="middle" fontSize="13" fill="#0B1F3A" fontWeight="600">
+        {w} mm
+      </text>
+      {/* height dimension */}
+      <line x1={x - 26} y1={y} x2={x - 26} y2={y + ph} stroke="#5B6B82" strokeWidth="1" />
+      <text
+        x={x - 34}
+        y={y + ph / 2}
+        textAnchor="middle"
+        fontSize="13"
+        fill="#0B1F3A"
+        fontWeight="600"
+        transform={`rotate(-90 ${x - 34} ${y + ph / 2})`}
+      >
+        {h} mm
+      </text>
+      {/* depth call-out */}
+      <text x={vbW - 24} y={34} textAnchor="end" fontSize="13" fill="#5B6B82">
+        Depth {d} mm
+      </text>
+      <text x={24} y={34} fontSize="13" fill="#0B1F3A" fontWeight="600">
+        FRONT VIEW · GA
+      </text>
+    </svg>
+  )
+}
+
+function SldDrawing({ feeders, incomer }: { feeders: Feeder[]; incomer: number }) {
+  const ways = feeders.slice(0, 8)
+  const gap = 760 / (ways.length + 1)
+
+  return (
+    <svg viewBox="0 0 760 420" role="img" aria-label="Single line diagram">
+      <rect x="0" y="0" width="760" height="420" fill="#FFFFFF" />
+      <text x="24" y="30" fontSize="13" fill="#0B1F3A" fontWeight="600">
+        SINGLE LINE DIAGRAM
+      </text>
+      {/* incomer */}
+      <line x1="380" y1="48" x2="380" y2="96" stroke="#0B1F3A" strokeWidth="2" />
+      <rect x="352" y="96" width="56" height="34" fill="#FFFFFF" stroke="#0B1F3A" strokeWidth="2" />
+      <text x="380" y="118" textAnchor="middle" fontSize="12" fill="#0B1F3A" fontWeight="600">
+        {incomer}A
+      </text>
+      <text x="420" y="118" fontSize="12" fill="#5B6B82">
+        Incomer MCCB
+      </text>
+      {/* busbar */}
+      <line x1="40" y1="170" x2="720" y2="170" stroke="#1F6FD1" strokeWidth="5" />
+      <line x1="380" y1="130" x2="380" y2="170" stroke="#0B1F3A" strokeWidth="2" />
+      <text x="40" y="160" fontSize="12" fill="#1F6FD1" fontWeight="600">
+        BUSBAR
+      </text>
+      {/* outgoing ways */}
+      {ways.map((f, i) => {
+        const cx = gap * (i + 1)
+        return (
+          <g key={f.id}>
+            <line x1={cx} y1="170" x2={cx} y2="226" stroke="#0B1F3A" strokeWidth="1.6" />
+            <rect x={cx - 22} y="226" width="44" height="30" fill="#FFFFFF" stroke="#0B1F3A" strokeWidth="1.6" />
+            <text x={cx} y="246" textAnchor="middle" fontSize="11" fill="#0B1F3A" fontWeight="600">
+              {f.rating}A
+            </text>
+            <line x1={cx} y1="256" x2={cx} y2="300" stroke="#0B1F3A" strokeWidth="1.6" />
+            <circle cx={cx} cy="308" r="8" fill="#EEF4FC" stroke="#1F6FD1" strokeWidth="1.6" />
+            <text x={cx} y="336" textAnchor="middle" fontSize="11" fill="#5B6B82">
+              {f.poles}
+            </text>
+            <text x={cx} y="352" textAnchor="middle" fontSize="11" fill="#0B1F3A">
+              {f.type}
+            </text>
+            <text x={cx} y="368" textAnchor="middle" fontSize="11" fill="#5B6B82">
+              ×{f.qty}
+            </text>
+          </g>
+        )
+      })}
+      {feeders.length > 8 && (
+        <text x="380" y="400" textAnchor="middle" fontSize="12" fill="#5B6B82">
+          + {feeders.length - 8} more feeder types on sheet 2
+        </text>
+      )}
+    </svg>
+  )
+}
+
+/* ---------- the page ---------- */
+
+export default function PanelDesignerPage() {
+  /* 1 — job */
+  const [name, setName] = useState('SPDB-1 to 32')
+  const [qty, setQty] = useState(32)
+  const [ptype, setPtype] = useState('SPDB')
+  const [diversity, setDiversity] = useState(0.7)
+  const [busMat, setBusMat] = useState<'al' | 'cu'>('al')
+
+  /* 2 — feeders */
+  const [feeders, setFeeders] = useState<Feeder[]>([
+    { id: 1, type: 'MCB', poles: '1P', rating: 16, qty: 6 },
+    { id: 2, type: 'MCB', poles: '2P', rating: 32, qty: 3 },
+    { id: 3, type: 'MCCB', poles: '4P', rating: 100, qty: 1 },
+    { id: 4, type: 'Socket', poles: '3P', rating: 63, qty: 2 },
+  ])
+
+  /* 3 — enclosure */
+  const [sizeMode, setSizeMode] = useState<'auto' | 'man'>('auto')
+  const [h, setH] = useState(1200)
+  const [w, setW] = useState(800)
+  const [d, setD] = useState(300)
+  const [tBody, setTBody] = useState(1.6)
+  const [tDoor, setTDoor] = useState(1.6)
+  const [tPlate, setTPlate] = useState(2)
+  const [tGland, setTGland] = useState(2)
+  const [mounting, setMounting] = useState<'wall' | 'floor'>('wall')
+  const [doors, setDoors] = useState(1)
+  const [wastage, setWastage] = useState(1.3)
+
+  /* 4 — rates */
+  const [rFab, setRFab] = useState(180)
+  const [rPc, setRPc] = useState(90)
+  const [rCnc, setRCnc] = useState(600)
+  const [rBus, setRBus] = useState(320)
+  const [rWire, setRWire] = useState(9)
+  const [rCtl, setRCtl] = useState(400)
+  const [rAcc, setRAcc] = useState(1200)
+  const [rLab, setRLab] = useState(1800)
+  const [rTest, setRTest] = useState(300)
+  const [swBy, setSwBy] = useState<'cust' | 'us'>('cust')
+  const [rSw, setRSw] = useState(0)
+  const [swMargin, setSwMargin] = useState(2.5)
+  const [profit, setProfit] = useState(20)
+  const [gst, setGst] = useState(18)
+
+  /* 5 — firm */
+  const [firm, setFirm] = useState({ name: '', phone: '', email: '', gstin: '', addr: '' })
+
+  /* 6 — customer */
+  const [cust, setCust] = useState({
+    name: 'ABC Industries Pvt Ltd',
+    attn: 'Purchase Manager',
+    site: 'Industrial Area, Bhilai, Chhattisgarh',
+    no: 'SVX/Q/2026/014',
+    date: '2026-12-01',
+    valid: 15,
+    delivery: '3–4 weeks from PO and drawing approval',
+    payment: '50% advance with PO, balance before dispatch',
+  })
+  const [extras, setExtras] = useState<ExtraLine[]>([
+    { id: 1, label: 'Transport to site', amount: 18000 },
+  ])
+  const [annex, setAnnex] = useState({ ga: true, sld: true, spec: true })
+
+  const [tab, setTab] = useState<TabId>('ga')
+
+  /* ---- derived figures (local only, no API) ---- */
+  const calc = useMemo(() => {
+    const ways = feeders.reduce((s, f) => s + f.qty, 0)
+    const connected = feeders.reduce((s, f) => s + f.rating * f.qty, 0)
+    const design = connected * diversity
+    const incomer = [63, 100, 125, 160, 200, 250, 400, 630, 800].find((a) => a >= design) ?? 1000
+
+    // sheet area → weight → fabrication
+    const m2 = ((2 * (h * d) + 2 * (w * d) + h * w) / 1e6) * wastage
+    const bodyKg = m2 * tBody * 7.85
+    const doorKg = ((h * w) / 1e6) * tDoor * 7.85
+    const plateKg = ((h * w) / 1e6) * tPlate * 7.85
+    const glandKg = ((w * d) / 1e6) * tGland * 7.85
+    const steelKg = bodyKg + doorKg + plateKg + glandKg
+
+    const busDensity = busMat === 'al' ? 0.8 : 1.6
+    const busKg = (incomer / busDensity / 1000) * (w / 1000) * 3 * (busMat === 'al' ? 2.7 : 8.9)
+
+    const fab = steelKg * rFab
+    const paint = m2 * rPc
+    const bus = busKg * rBus
+    const wire = ways * 2.5 * rWire
+    const base = mounting === 'floor' ? 2400 : 0
+    const switchgear = swBy === 'us' ? rSw * (1 + swMargin / 100) : 0
+
+    const cost = fab + paint + rCnc + bus + wire + rCtl + rAcc + rLab + rTest + base + switchgear
+    const sell = cost * (1 + profit / 100)
+    const sellGst = sell * (1 + gst / 100)
+    const extrasTotal = extras.reduce((s, e) => s + e.amount, 0)
+    const orderTotal = (sell * qty + extrasTotal) * (1 + gst / 100)
+
+    // phase balance across R/Y/B
+    const phases = [0, 0, 0]
+    feeders.forEach((f, i) => {
+      if (f.poles === '1P') {
+        for (let k = 0; k < f.qty; k++) phases[(i + k) % 3] += f.rating
+      } else {
+        const each = (f.rating * f.qty) / 3
+        phases[0] += each
+        phases[1] += each
+        phases[2] += each
+      }
+    })
+
+    return {
+      ways,
+      connected,
+      design,
+      incomer,
+      m2,
+      steelKg,
+      busKg,
+      fab,
+      paint,
+      bus,
+      wire,
+      base,
+      switchgear,
+      cost,
+      sell,
+      sellGst,
+      extrasTotal,
+      orderTotal,
+      phases,
+    }
+  }, [
+    feeders, diversity, h, w, d, wastage, tBody, tDoor, tPlate, tGland, busMat,
+    rFab, rPc, rCnc, rBus, rWire, rCtl, rAcc, rLab, rTest, mounting, swBy, rSw,
+    swMargin, profit, gst, extras, qty,
+  ])
+
+  const num =
+    (set: (v: number) => void) =>
+    (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+      set(Number(e.target.value) || 0)
+
+  const setFeeder = (id: number, patch: Partial<Feeder>) =>
+    setFeeders((list) => list.map((f) => (f.id === id ? { ...f, ...patch } : f)))
+
+  const waMessage = `*${firm.name || 'Your firm'}* — panel quotation
+${cust.name}
+${ptype} · ${name} · Qty ${qty}
+
+Enclosure: ${h} × ${w} × ${d} mm, ${doors} door${doors > 1 ? 's' : ''}
+Incomer: ${calc.incomer}A · ${calc.ways} outgoing ways
+Busbar: ${busMat === 'al' ? 'Aluminium' : 'Copper'}
+
+Price per panel: ${money(calc.sell)} + ${gst}% GST
+Order total: ${money(calc.orderTotal)} incl. GST
+
+Delivery: ${cust.delivery}
+Payment: ${cust.payment}
+Validity: ${cust.valid} days`
+
+  return (
+    <div className="min-h-screen bg-soft">
+      {/* ---------- app bar ---------- */}
+      <header className="flex flex-wrap items-center gap-3.5 bg-ink px-[max(4vw,16px)] py-3.5 text-white">
+        <img
+          src="/assets/logo.png"
+          alt="Solvix Group"
+          className="size-10 shrink-0 rounded-lg bg-white object-contain p-0.5"
+        />
+        <div className="mr-auto">
+          <b className="font-display text-[17px] font-bold tracking-[0.08em]">
+            SOLVIX PANEL DESIGNER
+          </b>
+          <small className="block text-[12.5px] text-[#9FB0C8]">
+            LT panel sizing, drawings and costing · Electrical Capex
+          </small>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="max-w-[220px] truncate text-[13px] text-[#C9D5E6]">
+            you@yourfirm.in
+          </span>
+          <span className="rounded-full bg-sun px-2.5 py-1 font-display text-[11.5px] font-bold tracking-[0.04em] text-ink">
+            PRO
+          </span>
+          <button
+            type="button"
+            className="min-h-9 cursor-pointer rounded-full border-[1.5px] border-white/30 px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-white/10"
+          >
+            Users
+          </button>
+          <Link
+            to="/"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border-[1.5px] border-white/30 px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-white/10"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            Back to site
+          </Link>
+        </div>
+      </header>
+
+      {/* ---------- workspace ---------- */}
+      <main className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-5 px-[max(3vw,16px)] pt-5 pb-15 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        {/* ----- left: inputs ----- */}
+        <div className="order-2 lg:order-1">
+          <StepCard id="pd-job" n={1} title="Job">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Field id="pd-name" label="Panel name" span="col-span-2">
+                <input id="pd-name" className={pdInputClass} value={name} onChange={(e) => setName(e.target.value)} />
+              </Field>
+              <Field id="pd-qty" label="Quantity">
+                <input id="pd-qty" type="number" min={1} className={pdInputClass} value={qty} onChange={num(setQty)} />
+              </Field>
+              <Field id="pd-ptype" label="Panel type">
+                <select id="pd-ptype" className={pdInputClass} value={ptype} onChange={(e) => setPtype(e.target.value)}>
+                  {PANEL_TYPES.map((t) => <option key={t}>{t}</option>)}
+                </select>
+              </Field>
+              <Field id="pd-div" label="Diversity">
+                <input id="pd-div" type="number" step={0.05} className={pdInputClass} value={diversity} onChange={num(setDiversity)} />
+              </Field>
+              <Field id="pd-mat" label="Busbar">
+                <select id="pd-mat" className={pdInputClass} value={busMat} onChange={(e) => setBusMat(e.target.value as 'al' | 'cu')}>
+                  <option value="al">Aluminium 0.8 A/mm²</option>
+                  <option value="cu">Copper 1.6 A/mm²</option>
+                </select>
+              </Field>
+            </div>
+          </StepCard>
+
+          <StepCard id="pd-feeders" n={2} title="Outgoing feeders">
+            <div className="mb-1 hidden grid-cols-[1fr_0.8fr_0.9fr_0.6fr_40px] gap-2 font-display text-[11.5px] font-semibold tracking-[0.06em] text-sub uppercase sm:grid">
+              <span>Type</span>
+              <span>Poles</span>
+              <span>Rating</span>
+              <span>Qty</span>
+              <span />
+            </div>
+            <div className="grid gap-2">
+              {feeders.map((f) => (
+                <div
+                  key={f.id}
+                  className="grid grid-cols-[1fr_1fr_40px] items-center gap-2 border-b border-line pb-2 sm:grid-cols-[1fr_0.8fr_0.9fr_0.6fr_40px] sm:border-0 sm:pb-0"
+                >
+                  <select
+                    aria-label="Feeder type"
+                    className={pdInputClass}
+                    value={f.type}
+                    onChange={(e) => setFeeder(f.id, { type: e.target.value as FeederType })}
+                  >
+                    {FEEDER_TYPES.map((t) => <option key={t}>{t}</option>)}
+                  </select>
+                  <select
+                    aria-label="Poles"
+                    className={pdInputClass}
+                    value={f.poles}
+                    onChange={(e) => setFeeder(f.id, { poles: e.target.value as Feeder['poles'] })}
+                  >
+                    {POLES.map((p) => <option key={p}>{p}</option>)}
+                  </select>
+                  <input
+                    aria-label="Rating in amps"
+                    type="number"
+                    className={cn(pdInputClass, 'col-start-1 sm:col-start-auto')}
+                    value={f.rating}
+                    onChange={(e) => setFeeder(f.id, { rating: Number(e.target.value) || 0 })}
+                  />
+                  <input
+                    aria-label="Quantity"
+                    type="number"
+                    className={pdInputClass}
+                    value={f.qty}
+                    onChange={(e) => setFeeder(f.id, { qty: Number(e.target.value) || 0 })}
+                  />
+                  <button
+                    type="button"
+                    aria-label={`Remove ${f.type} feeder`}
+                    onClick={() => setFeeders((l) => l.filter((x) => x.id !== f.id))}
+                    className="col-start-3 row-start-1 grid h-[42px] w-10 cursor-pointer place-items-center rounded-lg border-[1.5px] border-line bg-white text-sub hover:border-ink hover:text-ink sm:col-start-auto sm:row-start-auto"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3">
+              <GhostButton
+                onClick={() =>
+                  setFeeders((l) => [
+                    ...l,
+                    { id: Math.max(0, ...l.map((x) => x.id)) + 1, type: 'MCB', poles: '1P', rating: 16, qty: 1 },
+                  ])
+                }
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                Add feeder
+              </GhostButton>
+            </div>
+            <Note>One row per feeder type. A for breakers, HP for motors. Do not add the incomer here.</Note>
+          </StepCard>
+
+          <StepCard id="pd-enclosure" n={3} title="Enclosure & sheet">
+            <div className="mb-3 flex gap-1.5" role="group" aria-label="Size mode">
+              {([['auto', 'Auto size'], ['man', 'Manual (from customer GA)']] as const).map(([v, l]) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={sizeMode === v}
+                  onClick={() => setSizeMode(v)}
+                  className={cn(
+                    'flex-1 cursor-pointer rounded-lg border-[1.5px] p-2.5 font-display text-[14.5px] font-semibold transition-colors',
+                    sizeMode === v ? 'border-blue bg-[#EEF4FC] text-blue' : 'border-line bg-white text-ink hover:border-ink',
+                  )}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Field id="pd-h" label="Height" unit="mm">
+                <input id="pd-h" type="number" step={50} className={pdInputClass} value={h} onChange={num(setH)} />
+              </Field>
+              <Field id="pd-w" label="Width" unit="mm">
+                <input id="pd-w" type="number" step={50} className={pdInputClass} value={w} onChange={num(setW)} />
+              </Field>
+              <Field id="pd-d" label="Depth" unit="mm">
+                <input id="pd-d" type="number" step={25} className={pdInputClass} value={d} onChange={num(setD)} />
+              </Field>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <Field id="pd-tb" label="Body" unit="mm">
+                <input id="pd-tb" type="number" step={0.1} className={pdInputClass} value={tBody} onChange={num(setTBody)} />
+              </Field>
+              <Field id="pd-td" label="Door" unit="mm">
+                <input id="pd-td" type="number" step={0.1} className={pdInputClass} value={tDoor} onChange={num(setTDoor)} />
+              </Field>
+              <Field id="pd-tm" label="Mtg plate" unit="mm">
+                <input id="pd-tm" type="number" step={0.1} className={pdInputClass} value={tPlate} onChange={num(setTPlate)} />
+              </Field>
+              <Field id="pd-tg" label="Gland plate" unit="mm">
+                <input id="pd-tg" type="number" step={0.1} className={pdInputClass} value={tGland} onChange={num(setTGland)} />
+              </Field>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Field id="pd-mount" label="Mounting">
+                <select id="pd-mount" className={pdInputClass} value={mounting} onChange={(e) => setMounting(e.target.value as 'wall' | 'floor')}>
+                  <option value="wall">Wall</option>
+                  <option value="floor">Floor + base channel</option>
+                </select>
+              </Field>
+              <Field id="pd-doors" label="Doors">
+                <select id="pd-doors" className={pdInputClass} value={doors} onChange={num(setDoors)}>
+                  {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </Field>
+              <Field id="pd-wf" label="Wastage factor">
+                <input id="pd-wf" type="number" step={0.05} className={pdInputClass} value={wastage} onChange={num(setWastage)} />
+              </Field>
+            </div>
+          </StepCard>
+
+          <StepCard id="pd-rates" n={4} title="Rates & costing" demo>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Field id="pd-rfab" label="Fabrication" unit="₹/kg">
+                <input id="pd-rfab" type="number" className={pdInputClass} value={rFab} onChange={num(setRFab)} />
+              </Field>
+              <Field id="pd-rpc" label="Powder coating" unit="₹/m²">
+                <input id="pd-rpc" type="number" className={pdInputClass} value={rPc} onChange={num(setRPc)} />
+              </Field>
+              <Field id="pd-rcnc" label="CNC cutting" unit="₹/pnl">
+                <input id="pd-rcnc" type="number" className={pdInputClass} value={rCnc} onChange={num(setRCnc)} />
+              </Field>
+              <Field id="pd-rbus" label="Busbar rate" unit="₹/kg">
+                <input id="pd-rbus" type="number" className={pdInputClass} value={rBus} onChange={num(setRBus)} />
+              </Field>
+              <Field id="pd-rwire" label="Wire (avg)" unit="₹/sq·m">
+                <input id="pd-rwire" type="number" className={pdInputClass} value={rWire} onChange={num(setRWire)} />
+              </Field>
+              <Field id="pd-rctl" label="Control wiring" unit="₹/pnl">
+                <input id="pd-rctl" type="number" className={pdInputClass} value={rCtl} onChange={num(setRCtl)} />
+              </Field>
+              <Field id="pd-racc" label="Accessories" unit="₹/pnl">
+                <input id="pd-racc" type="number" className={pdInputClass} value={rAcc} onChange={num(setRAcc)} />
+              </Field>
+              <Field id="pd-rlab" label="Labour" unit="₹/pnl">
+                <input id="pd-rlab" type="number" className={pdInputClass} value={rLab} onChange={num(setRLab)} />
+              </Field>
+              <Field id="pd-rtest" label="Testing" unit="₹/pnl">
+                <input id="pd-rtest" type="number" className={pdInputClass} value={rTest} onChange={num(setRTest)} />
+              </Field>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Field id="pd-swby" label="Switchgear by">
+                <select id="pd-swby" className={pdInputClass} value={swBy} onChange={(e) => setSwBy(e.target.value as 'cust' | 'us')}>
+                  <option value="cust">Customer (excluded)</option>
+                  <option value="us">Our firm</option>
+                </select>
+              </Field>
+              <Field id="pd-rsw" label="Switchgear ₹/pnl">
+                <input id="pd-rsw" type="number" className={pdInputClass} value={rSw} onChange={num(setRSw)} />
+              </Field>
+              <Field id="pd-swm" label="Switchgear margin" unit="%">
+                <input id="pd-swm" type="number" step={0.5} className={pdInputClass} value={swMargin} onChange={num(setSwMargin)} />
+              </Field>
+              <Field id="pd-prof" label="Profit (markup)" unit="%">
+                <input id="pd-prof" type="number" className={pdInputClass} value={profit} onChange={num(setProfit)} />
+              </Field>
+              <Field id="pd-gst" label="GST" unit="%">
+                <input id="pd-gst" type="number" className={pdInputClass} value={gst} onChange={num(setGst)} />
+              </Field>
+            </div>
+            <Note>Demo rates. Replace them with your own supplier invoice rates (excluding GST).</Note>
+          </StepCard>
+
+          <StepCard id="pd-firm" n={5} title="Your firm (printed on the quotation)">
+            <div className="mb-3 flex flex-wrap items-center gap-3.5">
+              <div className="grid h-[72px] w-[120px] shrink-0 place-items-center overflow-hidden rounded-[10px] border-[1.5px] border-dashed border-line bg-white text-xs text-[#8A97AA]">
+                No logo
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <GhostButton>Upload logo</GhostButton>
+                <GhostButton>Remove</GhostButton>
+              </div>
+              <p className="m-0 basis-full text-[12.5px] text-sub">
+                PNG or JPG. Saved on this device with your login.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field id="pd-fname" label="Firm name">
+                <input id="pd-fname" className={pdInputClass} placeholder="Your company name" value={firm.name} onChange={(e) => setFirm({ ...firm, name: e.target.value })} />
+              </Field>
+              <Field id="pd-fphone" label="Phone">
+                <input id="pd-fphone" className={pdInputClass} placeholder="+91 …" value={firm.phone} onChange={(e) => setFirm({ ...firm, phone: e.target.value })} />
+              </Field>
+              <Field id="pd-femail" label="Email">
+                <input id="pd-femail" type="email" className={pdInputClass} value={firm.email} onChange={(e) => setFirm({ ...firm, email: e.target.value })} />
+              </Field>
+              <Field id="pd-fgst" label="GSTIN (optional)">
+                <input id="pd-fgst" className={pdInputClass} value={firm.gstin} onChange={(e) => setFirm({ ...firm, gstin: e.target.value })} />
+              </Field>
+              <Field id="pd-faddr" label="Address" span="sm:col-span-2">
+                <input id="pd-faddr" className={pdInputClass} value={firm.addr} onChange={(e) => setFirm({ ...firm, addr: e.target.value })} />
+              </Field>
+            </div>
+          </StepCard>
+
+          <StepCard id="pd-quote" n={6} title="Customer & quotation">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field id="pd-cust" label="Customer / company">
+                <input id="pd-cust" className={pdInputClass} value={cust.name} onChange={(e) => setCust({ ...cust, name: e.target.value })} />
+              </Field>
+              <Field id="pd-attn" label="Kind attention">
+                <input id="pd-attn" className={pdInputClass} value={cust.attn} onChange={(e) => setCust({ ...cust, attn: e.target.value })} />
+              </Field>
+              <Field id="pd-site" label="Site / address" span="sm:col-span-2">
+                <input id="pd-site" className={pdInputClass} value={cust.site} onChange={(e) => setCust({ ...cust, site: e.target.value })} />
+              </Field>
+              <Field id="pd-qno" label="Quotation no.">
+                <input id="pd-qno" className={pdInputClass} value={cust.no} onChange={(e) => setCust({ ...cust, no: e.target.value })} />
+              </Field>
+              <Field id="pd-qdate" label="Date">
+                <input id="pd-qdate" type="date" className={pdInputClass} value={cust.date} onChange={(e) => setCust({ ...cust, date: e.target.value })} />
+              </Field>
+              <Field id="pd-qvalid" label="Valid for" unit="days">
+                <input id="pd-qvalid" type="number" className={pdInputClass} value={cust.valid} onChange={(e) => setCust({ ...cust, valid: Number(e.target.value) || 0 })} />
+              </Field>
+              <Field id="pd-qdel" label="Delivery">
+                <input id="pd-qdel" className={pdInputClass} value={cust.delivery} onChange={(e) => setCust({ ...cust, delivery: e.target.value })} />
+              </Field>
+              <Field id="pd-qpay" label="Payment terms" span="sm:col-span-2">
+                <input id="pd-qpay" className={pdInputClass} value={cust.payment} onChange={(e) => setCust({ ...cust, payment: e.target.value })} />
+              </Field>
+            </div>
+            <Note>Sample customer filled in. Replace it with your customer's details.</Note>
+
+            <p className="mt-3.5 mb-1.5 font-display text-[13px] font-semibold text-ink">
+              Extra lines (excl. GST, for the whole order)
+            </p>
+            <div className="grid gap-2">
+              {extras.map((x) => (
+                <div key={x.id} className="grid grid-cols-[minmax(0,1fr)_120px_40px] gap-2">
+                  <input
+                    aria-label="Extra line description"
+                    className={pdInputClass}
+                    value={x.label}
+                    onChange={(e) => setExtras((l) => l.map((i) => (i.id === x.id ? { ...i, label: e.target.value } : i)))}
+                  />
+                  <input
+                    aria-label="Extra line amount"
+                    type="number"
+                    className={pdInputClass}
+                    value={x.amount}
+                    onChange={(e) => setExtras((l) => l.map((i) => (i.id === x.id ? { ...i, amount: Number(e.target.value) || 0 } : i)))}
+                  />
+                  <button
+                    type="button"
+                    aria-label={`Remove ${x.label || 'extra line'}`}
+                    onClick={() => setExtras((l) => l.filter((i) => i.id !== x.id))}
+                    className="grid h-[42px] w-10 cursor-pointer place-items-center rounded-lg border-[1.5px] border-line bg-white text-sub hover:border-ink hover:text-ink"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3">
+              <GhostButton
+                onClick={() => setExtras((l) => [...l, { id: Math.max(0, ...l.map((i) => i.id)) + 1, label: '', amount: 0 }])}
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                Add line
+              </GhostButton>
+            </div>
+
+            <p className="mt-3.5 mb-1.5 font-display text-[13px] font-semibold text-ink">
+              Annexures in the PDF
+            </p>
+            <div className="flex flex-wrap gap-4 text-sm">
+              {([['ga', 'GA drawing'], ['sld', 'SLD'], ['spec', 'Technical specification']] as const).map(([k, l]) => (
+                <label key={k} className="flex min-h-9 cursor-pointer items-center gap-2">
+                  <input
+                    type="checkbox"
+                    className="size-[18px] accent-blue"
+                    checked={annex[k]}
+                    onChange={(e) => setAnnex({ ...annex, [k]: e.target.checked })}
+                  />
+                  {l}
+                </label>
+              ))}
+            </div>
+          </StepCard>
+        </div>
+
+        {/* ----- right: sticky result rail ----- */}
+        <aside className="order-1 lg:sticky lg:top-3 lg:order-2">
+          <div
+            aria-live="polite"
+            className="mb-3.5 grid grid-cols-2 gap-3 rounded-xl bg-ink px-5 py-4.5 text-[#C9D5E6] sm:grid-cols-3"
+          >
+            <div>
+              <b className="block font-display text-[clamp(19px,2.2vw,26px)] font-bold whitespace-nowrap text-white tabular">
+                {money(calc.cost)}
+              </b>
+              <span className="text-[12.5px]">Cost / panel</span>
+            </div>
+            <div>
+              <b className="block font-display text-[clamp(19px,2.2vw,26px)] font-bold whitespace-nowrap text-white tabular">
+                {money(calc.sellGst)}
+              </b>
+              <span className="text-[12.5px]">Price / panel + GST</span>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <b className="block font-display text-[clamp(19px,2.2vw,26px)] font-bold whitespace-nowrap text-amber-ink tabular">
+                {money(calc.orderTotal)}
+              </b>
+              <span className="text-[12.5px]">Order total incl. GST</span>
+            </div>
+          </div>
+
+          <div className="mb-3.5 grid gap-2.5 sm:grid-cols-2">
+            {[
+              { v: `${calc.incomer} A`, l: `Incomer for ${Math.round(calc.design)} A design load` },
+              { v: `${calc.ways} ways`, l: `${feeders.length} feeder types, ${Math.round(calc.connected)} A connected` },
+              { v: `${calc.steelKg.toFixed(1)} kg`, l: `CRCA sheet at ${wastage}× wastage` },
+              { v: `${calc.busKg.toFixed(1)} kg`, l: `${busMat === 'al' ? 'Aluminium' : 'Copper'} busbar, 3 runs` },
+            ].map((r) => (
+              <div key={r.l} className="rounded-[10px] border border-line border-l-4 border-l-blue bg-white px-3.5 py-3">
+                <b className="font-display text-base font-semibold text-ink">{r.v}</b>
+                <p className="mt-1 text-[12.5px] text-sub">{r.l}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl border border-line bg-white p-[clamp(16px,2.2vw,22px)]">
+            <div className="mb-2.5 flex flex-wrap gap-1.5" role="tablist" aria-label="Panel outputs">
+              {TABS.map((t) => (
+                <Pill key={t.id} selected={tab === t.id} onClick={() => setTab(t.id)}>
+                  {t.label}
+                </Pill>
+              ))}
+            </div>
+
+            {tab === 'ga' && (
+              <div className="rounded-[10px] border border-line bg-white p-2.5 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full">
+                <GaDrawing h={h} w={w} d={d} doors={doors} />
+              </div>
+            )}
+
+            {tab === 'sld' && (
+              <div className="rounded-[10px] border border-line bg-white p-2.5 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full">
+                <SldDrawing feeders={feeders} incomer={calc.incomer} />
+              </div>
+            )}
+
+            {tab === 'cost' && (
+              <table className="w-full border-collapse text-sm">
+                <caption className="sr-only">Cost breakup per panel</caption>
+                <tbody>
+                  {[
+                    ['Fabrication', calc.fab],
+                    ['Powder coating', calc.paint],
+                    ['CNC cutting', rCnc],
+                    ['Busbar', calc.bus],
+                    ['Power & control wire', calc.wire + rCtl],
+                    ['Accessories', rAcc],
+                    ['Labour', rLab],
+                    ['Testing', rTest],
+                    ...(calc.base ? [['Base channel', calc.base] as const] : []),
+                    ...(calc.switchgear ? [['Switchgear', calc.switchgear] as const] : []),
+                  ].map(([l, v]) => (
+                    <tr key={l as string}>
+                      <td className="border-b border-line py-1.5">{l}</td>
+                      <td className="border-b border-line py-1.5 text-right font-semibold whitespace-nowrap text-ink tabular">
+                        {money(v as number)}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <td className="border-b-2 border-ink py-1.5 font-bold text-ink">Cost per panel</td>
+                    <td className="border-b-2 border-ink py-1.5 text-right font-bold whitespace-nowrap text-ink tabular">
+                      {money(calc.cost)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="border-b border-line py-1.5">Profit {profit}%</td>
+                    <td className="border-b border-line py-1.5 text-right font-semibold whitespace-nowrap text-ink tabular">
+                      {money(calc.sell - calc.cost)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="border-b-2 border-ink py-1.5 font-bold text-ink">Price per panel</td>
+                    <td className="border-b-2 border-ink py-1.5 text-right font-bold whitespace-nowrap text-ink tabular">
+                      {money(calc.sell)}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            )}
+
+            {tab === 'bal' && (
+              <div className="grid gap-2">
+                {calc.phases.map((amps, i) => {
+                  const max = Math.max(...calc.phases, 1)
+                  return (
+                    <div key={i} className="grid grid-cols-[28px_minmax(0,1fr)_64px] items-center gap-2 text-[13.5px]">
+                      <span className="font-display font-semibold text-ink">{['R', 'Y', 'B'][i]}</span>
+                      <i
+                        className="block h-3.5 rounded-full"
+                        style={{
+                          width: `${(amps / max) * 100}%`,
+                          background: ['#1F6FD1', '#F2A007', '#0B2447'][i],
+                        }}
+                      />
+                      <span className="text-right font-semibold tabular">{Math.round(amps)} A</span>
+                    </div>
+                  )
+                })}
+                <p className="mt-2 rounded-md bg-[#FFF6E6] px-2.5 py-1.5 text-[13px] text-[#8A4B00]">
+                  Single-pole feeders are spread R→Y→B in the order they are listed. Reorder rows to
+                  even out the phases.
+                </p>
+              </div>
+            )}
+
+            {tab === 'quote' && (
+              <div className="rounded-lg border border-line bg-white p-5 text-[12.5px] leading-[1.5] text-body">
+                <div className="mb-3 flex items-start gap-3.5 border-b-2 border-ink pb-3">
+                  <div>
+                    <b className="block font-display text-base font-bold text-ink">
+                      {firm.name || 'Your firm name'}
+                    </b>
+                    <small className="block text-[11.5px] text-sub">{firm.addr || 'Firm address'}</small>
+                    <small className="block text-[11.5px] text-sub">
+                      {firm.phone || '+91 …'} · {firm.email || 'you@yourfirm.in'}
+                    </small>
+                  </div>
+                  <div className="ml-auto text-right">
+                    <b className="font-display text-lg tracking-[0.08em] text-ink">QUOTATION</b>
+                    <small className="block text-[11.5px] text-sub">{cust.no}</small>
+                    <small className="block text-[11.5px] text-sub">{cust.date}</small>
+                  </div>
+                </div>
+                <p className="m-0">
+                  To: <b className="text-ink">{cust.name}</b>
+                  <br />
+                  Kind attention: {cust.attn}
+                  <br />
+                  {cust.site}
+                </p>
+                <table className="my-2.5 w-full border-collapse">
+                  <thead>
+                    <tr>
+                      <th className="bg-ink p-2 text-left font-display text-[11px] font-semibold text-white">Description</th>
+                      <th className="bg-ink p-2 text-right font-display text-[11px] font-semibold text-white">Qty</th>
+                      <th className="bg-ink p-2 text-right font-display text-[11px] font-semibold text-white">Rate</th>
+                      <th className="bg-ink p-2 text-right font-display text-[11px] font-semibold text-white">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="border-b border-line p-2 align-top">
+                        <b className="text-ink">{ptype} — {name}</b>
+                        <br />
+                        {h} × {w} × {d} mm, {doors} door{doors > 1 ? 's' : ''}, {mounting === 'floor' ? 'floor mounted' : 'wall mounted'}
+                        <br />
+                        {calc.incomer}A incomer, {calc.ways} outgoing ways,{' '}
+                        {busMat === 'al' ? 'aluminium' : 'copper'} busbar
+                      </td>
+                      <td className="border-b border-line p-2 text-right tabular">{qty}</td>
+                      <td className="border-b border-line p-2 text-right tabular">{money(calc.sell)}</td>
+                      <td className="border-b border-line p-2 text-right tabular">{money(calc.sell * qty)}</td>
+                    </tr>
+                    {extras.map((x) => (
+                      <tr key={x.id}>
+                        <td className="border-b border-line p-2 align-top">{x.label || 'Extra line'}</td>
+                        <td className="border-b border-line p-2 text-right tabular">1</td>
+                        <td className="border-b border-line p-2 text-right tabular">{money(x.amount)}</td>
+                        <td className="border-b border-line p-2 text-right tabular">{money(x.amount)}</td>
+                      </tr>
+                    ))}
+                    <tr>
+                      <td colSpan={3} className="bg-[#EEF4FC] p-2 font-bold text-ink">
+                        Total incl. {gst}% GST
+                      </td>
+                      <td className="bg-[#EEF4FC] p-2 text-right font-bold text-ink tabular">
+                        {money(calc.orderTotal)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <h4 className="mt-3 mb-1 font-display text-[12.5px] font-semibold text-ink">Terms</h4>
+                <ul className="m-0 list-disc pl-4.5">
+                  <li>Delivery: {cust.delivery}</li>
+                  <li>Payment: {cust.payment}</li>
+                  <li>Offer valid for {cust.valid} days from the date above.</li>
+                  <li>
+                    Switchgear {swBy === 'cust' ? 'in customer scope' : 'included in our scope'}.
+                  </li>
+                </ul>
+                <h4 className="mt-3 mb-1 font-display text-[12.5px] font-semibold text-ink">Annexures</h4>
+                <ul className="m-0 list-disc pl-4.5">
+                  {annex.ga && <li>GA drawing</li>}
+                  {annex.sld && <li>Single line diagram</li>}
+                  {annex.spec && <li>Technical specification</li>}
+                  {!annex.ga && !annex.sld && !annex.spec && <li>None selected</li>}
+                </ul>
+                <div className="mt-5 text-right">
+                  <b className="text-ink">For {firm.name || 'your firm'}</b>
+                  <br />
+                  Authorised signatory
+                </div>
+              </div>
+            )}
+
+            {tab === 'wa' && (
+              <div>
+                <textarea
+                  readOnly
+                  aria-label="WhatsApp summary"
+                  value={waMessage}
+                  className="min-h-[220px] w-full rounded-lg border-[1.5px] border-line bg-soft px-3 py-2.5 font-mono text-[13.5px] leading-[1.5] font-medium text-body"
+                />
+                <div className="mt-2.5 flex flex-wrap gap-2.5">
+                  <GhostButton primary>Copy message</GhostButton>
+                  <GhostButton>Open WhatsApp</GhostButton>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <p className="mt-1.5 text-center text-[12.5px] text-sub">
+            Example SPDB loaded. Sizes and ratings are estimates; check against your chosen make
+            before cutting sheet.
+          </p>
+        </aside>
+      </main>
+    </div>
+  )
+}
