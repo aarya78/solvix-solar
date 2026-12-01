@@ -1,9 +1,9 @@
 /**
  * Thin wrapper around fetch for the Express API.
- * In dev, Vite proxies /api to http://localhost:4000 (see vite.config.ts),
- * so no base URL is needed unless CLIENT is set for a deployed API.
+ * In dev, Vite proxies /api to VITE_API_BASE_URL or localhost:4000.
+ * In production, Vercel proxies /api to Render. Other hosts can set VITE_API_BASE_URL.
  */
-const BASE = import.meta.env.CLIENT ?? ''
+export const apiBase = import.meta.env.DEV ? '' : (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
 export type SubmissionReceipt = { ok: true; ref: string; createdAt: string }
 
@@ -18,7 +18,7 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetch(`${apiBase}${path}`, {
     ...init,
     headers: {
       'Content-Type': 'application/json',

@@ -269,9 +269,24 @@ These are Node server settings, not a Vercel Functions deployment configuration.
   adds admin sessions and the audit log (eleven tables total).
   If you already used `db:push`, do not blindly apply the initial migration to
   those same tables; use your existing schema workflow or baseline migrations.
-- Set `CORS_ORIGINS` to your exact deployed frontend origin(s). If the frontend
-  and API are hosted separately, set `VITE_API_BASE_URL` before building the
-  frontend. The legacy root `index.html` is unchanged; deploy `frontend/dist`.
+- Set `CORS_ORIGINS` to your exact deployed frontend origin(s). For the current
+  Render/Vercel setup, set it to `https://solvix-solar-nine.vercel.app` on Render.
+  Use `frontend` as the Vercel project root. `frontend/vercel.json` forwards
+  `/api/*` to `https://solvix-solar.onrender.com/api/*`, before the SPA fallback
+  that serves routes such as `/login` and `/contact`. Leave `VITE_API_BASE_URL`
+  unset or empty on Vercel so authentication stays same-origin and its HttpOnly
+  `SameSite=Lax` cookies work. For other deployments, `VITE_API_BASE_URL` can
+  point to an API origin, but cross-site login requires a compatible cookie setup.
+  `CLIENT` is not a valid browser-exposed Vite variable; use the `VITE_` prefix.
+  Vite embeds variables at build time: changing them requires a frontend redeploy.
+  The legacy root `index.html` is unchanged; deploy `frontend/dist`.
+- To test the Render API from the local frontend, set
+  `VITE_API_BASE_URL=https://solvix-solar.onrender.com` in `frontend/.env` and
+  restart Vite. Development browser requests always use local `/api` URLs;
+  Vite forwards them to that configured origin (or localhost:4000 when empty).
+  Include `http://localhost:5173` in Render's `CORS_ORIGINS` alongside the Vercel
+  origin: same-origin POST requests still carry the original browser Origin,
+  which the backend checks before allowing login or registration.
 - Set `TRUST_PROXY_HOPS` only to your known reverse-proxy hop count (default 0).
   Restrict direct access to the API when trusting a proxy.
 - All three routes share a limit of **10 submissions per IP per 15 minutes**.

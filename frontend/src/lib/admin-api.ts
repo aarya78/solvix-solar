@@ -1,4 +1,4 @@
-import { ApiError } from './api'
+import { apiBase, ApiError } from './api'
 
 export type AdminUser = { id: string; email: string; displayName: string | null; role: string }
 export type AdminSession = { user: AdminUser; csrfToken: string }
@@ -55,10 +55,9 @@ export type Revision = {
 }
 
 let csrfToken = ''
-const BASE = import.meta.env.CLIENT ?? ''
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
-  const response = await fetch(`${BASE}/api/admin${path}`, {
+  const response = await fetch(`${apiBase}/api/admin${path}`, {
     method,
     credentials: 'include',
     cache: 'no-store',

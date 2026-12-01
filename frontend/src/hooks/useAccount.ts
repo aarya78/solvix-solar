@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ApiError } from '@/lib/api'
+import { apiBase, ApiError } from '@/lib/api'
 
 // `premium` is sent only once an account holds a paid subscription, so it is
 // optional here and absent means "not premium".
 export type Customer = { id: string; email: string; displayName: string; mobile: string | null; credits: number; trialEndsAt: string | null; createdAt: string; premium?: boolean }
 export type CustomerSession = { user: Customer; csrfToken: string; expiresAt: string }
 export const accountKey = ['customer-session'] as const
-export const accountBase = `${import.meta.env.CLIENT ?? ''}/api/account`
+export const accountBase = `${apiBase}/api/account`
 
 export async function accountRequest<T>(path: string, body?: unknown, csrfToken?: string): Promise<T> {
   const response = await fetch(`${accountBase}${path}`, {
