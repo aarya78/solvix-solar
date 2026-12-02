@@ -15,7 +15,7 @@ with sync_playwright() as p:
     page = browser.new_page(reduced_motion='reduce')
     requests = []
     off_origin = []
-    user = {'id': 'production-test-user', 'displayName': 'Aarya', 'email': 'aarya@example.test',
+    user = {'id': 'production-test-user', 'displeayName': 'Aarya', 'email': 'aarya@example.test',
             'mobile': '+919876543210', 'credits': 20, 'trialEndsAt': None,
             'createdAt': datetime.now(timezone.utc).isoformat()}
     session = {'user': user, 'csrfToken': 'b' * 64,

@@ -249,3 +249,24 @@
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes logo-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+  }
+  20%, 24%, 55% {
+    opacity: 0.4;
+    filter: none;
+  }
+}
+
+.logo-flicker {
+  animation: logo-flicker 3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-flicker {
+    animation: none;
+  }
+}

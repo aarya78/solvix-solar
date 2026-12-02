@@ -60,7 +60,7 @@ with sync_playwright() as p:
         expect(footer.get_by_role('link', name='+91 83497 02904 WhatsApp', exact=True)).to_have_attribute('href', 'https://wa.me/918349702904')
         expect(footer.get_by_role('link', name='Our businesses', exact=True)).to_have_attribute('href', '#businesses')
         expect(footer.get_by_role('link', name='Engineering tools', exact=True)).to_have_attribute('href', '/tools')
-        expect(footer.get_by_text('MIG-1, 482, HUDCO, Bhilai, District Durg, Chhattisgarh 491001', exact=True)).to_have_count(1)
+        expect(footer.get_by_text('Bhilai, District Durg, Chhattisgarh 491001', exact=True)).to_have_count(1)
         for width, height in [(1920, 1080), (1366, 768), (390, 844), (320, 844)]:
             page.set_viewport_size({'width':width,'height':height})
             page.wait_for_timeout(350)
