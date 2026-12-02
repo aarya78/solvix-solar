@@ -1,9 +1,9 @@
 /**
  * Thin wrapper around fetch for the Express API.
  * In dev, Vite proxies /api to VITE_API_BASE_URL or localhost:4000.
- * In production, Vercel proxies /api to Render. Other hosts can set VITE_API_BASE_URL.
+ * In production, Vercel proxies /api to Render. Keep HttpOnly login cookies first-party.
  */
-export const apiBase = import.meta.env.DEV ? '' : (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+export const apiBase = ''
 
 export type SubmissionReceipt = { ok: true; ref: string; createdAt: string }
 

@@ -275,8 +275,9 @@ These are Node server settings, not a Vercel Functions deployment configuration.
   `/api/*` to `https://solvix-solar.onrender.com/api/*`, before the SPA fallback
   that serves routes such as `/login` and `/contact`. Leave `VITE_API_BASE_URL`
   unset or empty on Vercel so authentication stays same-origin and its HttpOnly
-  `SameSite=Lax` cookies work. For other deployments, `VITE_API_BASE_URL` can
-  point to an API origin, but cross-site login requires a compatible cookie setup.
+  `SameSite=Lax` cookies work. Browser API requests always use same-origin `/api`
+  URLs, even when `VITE_API_BASE_URL` is set in a production build. Other frontend
+  hosts must also proxy `/api` to the backend rather than calling Render directly.
   `CLIENT` is not a valid browser-exposed Vite variable; use the `VITE_` prefix.
   Vite embeds variables at build time: changing them requires a frontend redeploy.
   The legacy root `index.html` is unchanged; deploy `frontend/dist`.
