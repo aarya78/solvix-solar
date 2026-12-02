@@ -99,7 +99,7 @@ export const CONTENT_BLOCKS = [
       whatsapp: '918349702904', whatsappUrl: 'https://wa.me/918349702904',
       phonePrimary: '+91 70241 66025', phoneSecondary: '+91 83497 02904',
       email: 'info@solvixgroup.in',
-      address: ['MIG-1, 482, HUDCO, Bhilai', 'District Durg, Chhattisgarh 491001'],
+      address: ['Bhilai', 'District Durg, Chhattisgarh 491001'],
     },
   },
   {
