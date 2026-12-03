@@ -1,5 +1,7 @@
 # CMS audit — Solvix Group
 
+> The route/literal/media inventory is the **pre-migration Phase 1 baseline**. The **Implemented block registry (post-migration)** and **Baseline data-owner resolution** sections at the end give the current keys and consumers. This is not a production-database crawl.
+
 ## Scope and method
 
 Source-level crawl of every public route and all source modules, including lazy pages, shared layouts, calculators, account flows, form messages, search and the rule-based assistant. The line-level inventory below deliberately includes technical strings as well as editorial content so omissions can be reviewed. Technical CSS classes, element IDs, API paths, validation contracts, formula units, storage keys and enum values are not editorial fields. Reusable UI primitives and the admin's own interface copy are outside the public-content migration. This is a source audit, not a claim that a production browser or remote database was accessed.
@@ -4990,3 +4992,99 @@ Each occurrence has its source line, proposed owner and exact source value. Temp
 4. Use administrator-only writes consistent with existing Team & access. Editors remain read-only; no silent privilege expansion.
 5. Soft-delete blocks, snapshot previous values, restore as draft, warn about core-block fallback. Track actor/time/actions. Media deletion must check draft, live and historical references to avoid breaking restores.
 6. Tests use disposable PostgreSQL, not configured production data. Real production migration/seed, storage persistence and deployment routing need an operator-controlled rollout.
+
+## Implemented block registry (post-migration)
+
+The inventory above is the Phase 1 baseline (commit 1639f59). This registry is authoritative for the implementation: **63 registered blocks** and **1055 source bindings**. Existing data keys are retained without renaming. Inline media/logo paths are grouped with their owning component; SEO uses eight per-page blocks. The source-accurate field-to-file/line map is [cms-field-map.json](cms-field-map.json). Original hardcoded values remain bundled solely as typed, validated outage/missing-content fallbacks, not the editing source of truth.
+
+| Block key | Friendly name | Library group | Open on site | Consumers |
+| --- | --- | --- | --- | --- |
+| account.accountMenu | Account · Account Menu | Account | /account | frontend/src/components/account/AccountMenu.tsx |
+| account.page | Account · Page | Account | /account | frontend/src/pages/AccountPage.tsx |
+| account.pricingPlans | Account · Pricing Plans | Account | /account | frontend/src/components/account/PricingPlans.tsx |
+| account.submitCalculation | Account · Submit Calculation | Account | /account | frontend/src/components/account/SubmitCalculation.tsx |
+| account.toolAccess | Account · Tool Access | Account | /account | frontend/src/components/account/ToolAccess.tsx |
+| businesses.verticals | Businesses · Verticals | Businesses | / | frontend/src/components/sections/BusinessesSection.tsx |
+| contact.details | Contact · Details | Contact | /contact | frontend/src/components/calculator/BatteryPanel.tsx, frontend/src/components/calculator/SolarPanel.tsx, frontend/src/components/calculator/WindPanel.tsx, frontend/src/components/common/CmsContent.tsx, frontend/src/components/layout/AskSolvix.tsx, frontend/src/components/layout/Footer.tsx, frontend/src/components/sections/BusinessesSection.tsx, frontend/src/components/sections/CareersSection.tsx, frontend/src/components/sections/ContactSection.tsx, frontend/src/components/sections/InvestorsSection.tsx, frontend/src/components/sections/PanelDesignerSection.tsx, frontend/src/components/sections/ServiceRequestSection.tsx, frontend/src/data/askSolvix.ts |
+| contact.page | Contact · Page | Contact | /contact | frontend/src/pages/ContactPage.tsx |
+| designer.controls | Designer · Controls | Tools | /tools | frontend/src/components/panel-designer/controls.tsx |
+| designer.feederRows | Designer · Feeder Rows | Tools | /tools | frontend/src/components/panel-designer/FeederRows.tsx |
+| designer.proUpgrade | Designer · Pro Upgrade | Tools | /tools | frontend/src/components/panel-designer/ProUpgrade.tsx |
+| footer.content | Footer · Content | Footer | / | frontend/src/components/layout/Footer.tsx |
+| hero.slides | Hero · Slides | Home | / | frontend/src/components/sections/HeroSection.tsx |
+| home.about | Home · About | About | /#about | frontend/src/components/sections/AboutSection.tsx |
+| home.businesses | Home · Businesses | Businesses | /#businesses | frontend/src/components/sections/BusinessesSection.tsx |
+| home.calculator | Home · Calculator | Tools | /tools | frontend/src/components/sections/CalculatorSection.tsx |
+| home.careers | Home · Careers | Home | /#careers | frontend/src/components/sections/CareersSection.tsx |
+| home.clients | Home · Clients | Home | /#clients | frontend/src/components/sections/ClientsSection.tsx |
+| home.contact | Home · Contact | Contact | /contact | frontend/src/components/sections/ContactSection.tsx |
+| home.film | Home · Film | Home | /#film | frontend/src/components/sections/FilmSection.tsx |
+| home.future | Home · Future | Home | /#future | frontend/src/components/sections/FutureSection.tsx |
+| home.hero | Home · Hero | Home | /#hero | frontend/src/components/sections/HeroSection.tsx |
+| home.impact | Home · Impact | Home | /#impact | frontend/src/components/sections/ImpactSection.tsx |
+| home.investors | Home · Investors | Home | /#investors | frontend/src/components/sections/InvestorsSection.tsx |
+| home.page | Home · Page | Home | /#page | frontend/src/pages/HomePage.tsx |
+| home.panelDesigner | Home · Panel Designer | Tools | /tools | frontend/src/components/sections/PanelDesignerSection.tsx |
+| home.pricing | Home · Pricing | Home | /#pricing | frontend/src/components/sections/PricingSection.tsx |
+| home.projects | Home · Projects | Home | /#projects | frontend/src/components/sections/ProjectsSection.tsx |
+| home.research | Home · Research | Home | /#research | frontend/src/components/sections/ResearchSection.tsx |
+| home.serviceRequest | Home · Service Request | Home | /#service-request | frontend/src/components/sections/ServiceRequestSection.tsx |
+| home.services | Home · Services | Home | /#services | frontend/src/components/sections/ServicesSection.tsx |
+| home.updates | Home · Updates | Home | /#updates | frontend/src/components/sections/UpdatesSection.tsx |
+| login.page | Login · Page | Account | /login | frontend/src/pages/LoginPage.tsx |
+| navigation.labels | Navigation · Labels | Navigation | / | frontend/src/components/layout/Header.tsx, frontend/src/components/layout/MegaPanel.tsx |
+| navigation.links | Navigation · Links | Navigation | / | frontend/src/components/layout/Header.tsx |
+| navigation.megaMenus | Navigation · Mega Menus | Navigation | / | frontend/src/components/layout/Header.tsx |
+| navigation.mobileLinks | Navigation · Mobile Links | Navigation | / | frontend/src/components/layout/Header.tsx |
+| notFound.page | Not Found · Page | Site settings | /not-found | frontend/src/pages/NotFoundPage.tsx |
+| panelDesigner.page | Panel Designer · Page | Site settings | /panel-designer | frontend/src/pages/PanelDesignerPage.tsx |
+| seo.account | SEO · Account | SEO | /account | SEO/site HTML rendering and hydration |
+| seo.contact | SEO · Contact | SEO | /contact | SEO/site HTML rendering and hydration |
+| seo.home | SEO · Home | SEO | / | SEO/site HTML rendering and hydration |
+| seo.login | SEO · Login | SEO | /login | SEO/site HTML rendering and hydration |
+| seo.notFound | SEO · Not Found | SEO | /not-found | SEO/site HTML rendering and hydration |
+| seo.panelDesigner | SEO · Panel Designer | SEO | /panel-designer | SEO/site HTML rendering and hydration |
+| seo.subscription | SEO · Subscription | SEO | /subscription | SEO/site HTML rendering and hydration |
+| seo.tools | SEO · Tools | SEO | /tools | SEO/site HTML rendering and hydration |
+| site.app | Site · App | Site settings | / | frontend/src/App.tsx |
+| site.assistant | Site · Assistant | Site settings | / | frontend/src/components/layout/AskSolvix.tsx, frontend/src/data/askSolvix.ts |
+| site.formControls | Site · Form Controls | Site settings | / | frontend/src/components/forms/FormControls.tsx |
+| site.formOptions | Site · Form Options | Site settings | / | frontend/src/components/forms/FormControls.tsx |
+| site.logo | Site · Logo | Site settings | / | frontend/src/components/layout/AskSolvix.tsx, frontend/src/components/layout/Header.tsx, frontend/src/pages/AccountPage.tsx, frontend/src/pages/LoginPage.tsx, frontend/src/pages/PanelDesignerPage.tsx |
+| site.messages | Site · Messages | Site settings | / | frontend/src/hooks/useAccount.ts, frontend/src/hooks/useToolSubmission.ts, frontend/src/lib/cms.ts |
+| site.panelDesignerText | Site · Panel Designer Text | Tools | / | frontend/src/components/panel-designer/controls.tsx |
+| site.pricing | Site · Pricing | Site settings | / | frontend/src/components/account/PricingPlans.tsx, frontend/src/data/pricing.ts |
+| site.search | Site · Search | Site settings | / | frontend/src/components/layout/SearchOverlay.tsx, frontend/src/data/searchIndex.ts |
+| site.serviceRequest | Site · Service Request | Site settings | / | frontend/src/data/serviceRequest.ts |
+| site.settings | Site · Settings | Site settings | / | frontend/src/components/common/CmsContent.tsx |
+| subscription.page | Subscription · Page | Account | /subscription | frontend/src/pages/SubscriptionPage.tsx |
+| tools.battery | Tools · Battery | Tools | /tools | frontend/src/components/calculator/BatteryPanel.tsx |
+| tools.page | Tools · Page | Tools | /tools | frontend/src/pages/ToolsPage.tsx |
+| tools.solar | Tools · Solar | Tools | /tools | frontend/src/components/calculator/SolarPanel.tsx |
+| tools.wind | Tools · Wind | Tools | /tools | frontend/src/components/calculator/WindPanel.tsx |
+
+### Implementation boundaries
+
+- CMS content is escaped plain text, styled heading segments and structured lists/groups, never arbitrary HTML. Existing presentation needs no rich-text HTML editor or sanitizer because executable markup is not accepted/rendered.
+- Layout, CSS, animations, vector interface controls, engineering formulae, enums/IDs, authenticated access decisions, billing/credit rules, validation contracts and user-entered/private/generated data remain code. Form option **labels** are editable in site.formOptions; their submitted enum values remain fixed to preserve server validation. New service types/tool behaviours still require development.
+- Hero slides, business verticals, menus, mobile/desktop links, footer columns, project cards, publications, impact/service cards, milestone/future lists, pricing features, careers tiles, search entries and assistant chips have structured fields. Fixed heading/tuple slots and minimum one-item lists cannot be removed into an invalid shape.
+- The assistant's answers/chips/greeting are editable; its regular-expression routing is application behaviour, not editable executable content.
+- Uploaded images use durable Postgres bytea storage (existing database infrastructure), with bounded WebP display/thumbnail variants. Originals are not exposed publicly. Bundled files remain read-only references and can be replaced in content by choosing an upload. Media deletion hides the asset from the library; bytes/URLs remain available to keep current pages and historical restores safe.
+- Draft/live/old-version references are checked for uploaded media. Bundled inventory references are in the baseline media table above; bundled assets cannot be deleted in the UI.
+- Browser HTML and published content use ETag revalidation; open public tabs refresh on focus/visibility and every minute. Public page HTML includes server-rendered SEO and escaped published bootstrap data; known public routes are forwarded by frontend/vercel.json to /api/site. Backend deployments must include the frontend production build.
+- Firebase is not connected to the React build; its source is retained as historical reference. Remote export and disabling any old hosting/Firestore writes are operational tasks and were not performed here.
+
+### Baseline data-owner resolution
+
+Some baseline proposed owners described a source module, rather than a final database key. Resolve every literal in these exported data structures using the retained keys below; no duplicate site.heroSlides/site.businesses/site.navigation blocks were introduced. Other inline component owners map directly to the implemented registry.
+
+| Baseline source/export | Implemented key |
+| --- | --- |
+| data/heroSlides.ts · HERO_SLIDES | hero.slides |
+| data/businesses.ts · VERTICALS | businesses.verticals |
+| data/navigation.ts · MEGA_MENUS | navigation.megaMenus |
+| data/navigation.ts · NAV_LINKS | navigation.links |
+| data/navigation.ts · MOBILE_LINKS | navigation.mobileLinks |
+| data/navigation.ts · CONTACT | contact.details |
+| data/serviceRequest.ts / investor/contact enum options | site.formOptions for display labels; original submitted enum values remain code |
+| public layout/page logo sources | site.logo; page-specific alt text remains with its owning block |

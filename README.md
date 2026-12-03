@@ -134,12 +134,12 @@ npm run db:seed -- calculator
 npm run db:seed -- news
 ```
 
-- **Content library:** six published CMS blocks containing the existing hero
-  slides, eight business verticals, contact details, mega menus, desktop links,
-  and mobile links. These are snapshots in `backend/src/db/seed-data.ts`, not
-  an import of every inline section's text or the legacy Firebase content.
-  Existing keys (including drafts) are left untouched; no revisions are generated
-  because no existing content is changed.
+- **Content library:** 63 typed blocks covering public pages, navigation, footer,
+  tools/account copy, contact details, images and SEO. Defaults live in
+  `backend/src/cms/defaults.ts`. Absent keys get published default snapshots;
+  existing rows/drafts/deleted rows are not overwritten. One original
+  `seed:baseline` revision is retained per registered key, including existing keys.
+  Legacy Firebase content is not silently imported.
 - **Calculator activity:** one default-input example each for solar, wind, and
   battery, with results matching the current frontend formulas. Fixed IDs prevent
   duplicates and preserve edits on reruns. Session IDs start with `seed:example:`
@@ -157,13 +157,15 @@ It requires network access to rss2json and your configured database.
 The default `all` run seeds content and calculators before fetching news. If news
 fails, those local seeds remain saved; rerun safely or retry only `news`.
 Tests check the snapshots against their frontend sources; update `seed-data.ts`
-when intentionally changing the bundled content or calculator formulas.
+when intentionally changing calculator formulas or legacy source snapshots.
+New CMS fallback sections belong in `backend/src/cms/defaults.ts`; routine
+editorial changes are made in the workspace, not in seed source files.
 
-The public `/api/news` route is not implemented yet, so seeding makes rows
-available in the admin news cache but does not change the public feed's existing
-browser-side fallback.
-CMS blocks likewise do not yet drive the public page, and calculator seeding
-does not implement automatic recording of visitor calculations.
+The public `/api/news` route serves active cache rows; `/api/cms` serves only
+validated published snapshots. Saving a CMS draft does not change the live site;
+Publish does. See the [editor guide](docs/cms-usage.md), [audit](docs/cms-audit.md)
+and [rollout/report](docs/cms-report.md). Calculator seeding does not itself
+implement automatic recording of visitor calculations.
 
 ### Publish panel designs
 
@@ -250,13 +252,18 @@ For a persistent Node.js host such as Render, use these backend service settings
 | Build command | `npm run build:deploy` |
 | Start command | `npm start` |
 
-The deployment build runs `npm ci --include=dev` before compiling. This installs
+The deployment build installs backend dependencies, installs/builds `../frontend`,
+then compiles the backend. CMS-rendered public HTML requires `frontend/dist`
+beside `backend`; deploy the API before enabling the new frontend page rewrites.
+Its hashed JS/CSS is served via `/api/site-assets`. The build runs
+`npm ci --include=dev` before compiling. This installs
 both runtime dependencies (Express, Zod, Drizzle, etc.) and build dependencies
 (TypeScript and `@types/node`), even when `NODE_ENV=production` or npm is configured
 to omit dev dependencies. The backend TypeScript configuration explicitly loads
 Node types; do not add browser DOM types or turn off strict checking to mask
-missing dependencies. When configuring separate install/build steps, use
-`npm ci --include=dev` for install and `npm run build` for build instead.
+missing dependencies. Separate install/build steps must still install both
+projects and build the frontend before the backend; do not deploy only
+`backend/dist` without its sibling `frontend/dist`.
 If the service root must remain the repository root, use
 `npm --prefix backend run build:deploy` and `npm --prefix backend start`.
 After correcting old settings, redeploy with the host's build cache cleared.
@@ -272,8 +279,9 @@ These are Node server settings, not a Vercel Functions deployment configuration.
 - Set `CORS_ORIGINS` to your exact deployed frontend origin(s). For the current
   Render/Vercel setup, set it to `https://solvix-solar-nine.vercel.app` on Render.
   Use `frontend` as the Vercel project root. `frontend/vercel.json` forwards
-  `/api/*` to `https://solvix-solar.onrender.com/api/*`, before the SPA fallback
-  that serves routes such as `/login` and `/contact`. Leave `VITE_API_BASE_URL`
+  `/api/*` to `https://solvix-solar.onrender.com/api/*`. Known public pages such
+  as `/login` and `/contact` use the API's CMS-rendered HTML; `/admin/*` keeps
+  the SPA fallback. Leave `VITE_API_BASE_URL`
   unset or empty on Vercel so authentication stays same-origin and its HttpOnly
   `SameSite=Lax` cookies work. Browser API requests always use same-origin `/api`
   URLs, even when `VITE_API_BASE_URL` is set in a production build. Other frontend
@@ -327,7 +335,7 @@ the old physical `admin/` directory shadow the new React route.
 |---|---|---|
 | Overview | Three request tables, `admin_audit_events` | Actual counts, urgent queue, 14-day UTC volume, recent requests and changes |
 | Request inbox | `service_requests`, `investor_requests`, `contact_enquiries` | Search, type/status/quick-view filters, pagination, full details, update status, call/email/WhatsApp, export current page |
-| Content library | `cms_blocks`, `cms_revisions` | Admin-only JSON editing, draft/published flag, load/save previous content versions |
+| Content library | `cms_blocks`, `cms_revisions`, `cms_media` | Schema forms, drafts/publishing, comparison, history restore, soft delete/Trash and image library; admin-only writes |
 | News cache | `news_items` | Latest 100 records; admin-only add/edit of headlines, links, topics, source, summary, date, active flag and sort order |
 | Calculator activity | `calculator_runs` | Latest 100 records; admin-only add/edit of saved input/result JSON snapshots |
 | Panel designs | `panel_jobs` | Read-only latest 100 saved designs |
@@ -337,8 +345,9 @@ The dashboard does not claim to measure revenue, conversion, visitor traffic,
 or appointment availability: those are not present in the schema. Assignment,
 internal notes, email delivery, and automatic meeting booking are not included.
 Read-only inventories do not import visitor `localStorage` or trigger a news
-fetch. CMS saves are stored/versioned but **the public React content is still
-bundled, not bound to these blocks**; the UI explicitly warns about this.
+fetch. CMS content now drives the public React site. Only explicit publication
+changes live content; legacy CMS rows require review/publication after migration
+so their former flags cannot silently change the public website.
 
 News cache and Calculator activity have **Add** buttons and a per-row **Edit**
 action. Successful saves refresh the list and show a toast. Admin-only POST
@@ -351,9 +360,9 @@ Publication dates are selected in UTC and existing timestamps are preserved
 when the selected day is unchanged. Inputs/results must each be JSON objects;
 these are manually maintained **snapshots**, not recalculated results or
 formula configuration. The existing 32 KB API request limit still applies.
-Editors can view these records but cannot add/update them. Panel designs remain
-read-only. Saving news only updates the database cache: the public feed is not
-connected to these admin edits yet. No schema migration is needed.
+Editors can view these records but cannot add/update them. Active News cache
+items are now served publicly and refresh in open pages approximately once a
+minute. The CMS/media upgrade requires migration `0005_content_publishing_media`.
 
 ### Create the first account
 

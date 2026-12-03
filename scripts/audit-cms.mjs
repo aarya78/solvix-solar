@@ -2,6 +2,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import ts from '../backend/node_modules/typescript-ast/lib/typescript.js'
 
+if (fs.existsSync('backend/src/cms/defaults.ts')) {
+  throw new Error('This is the historical Phase 1 generator (commit 1639f59). Refresh the implemented registry with scripts/cms-field-map.mjs instead; do not overwrite the baseline audit.')
+}
+
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`])
 const files = walk('frontend/src').filter(f => /\.(tsx?|css)$/.test(f))
 export function blockFor(file) {
