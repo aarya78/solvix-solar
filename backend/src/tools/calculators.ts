@@ -1,3 +1,4 @@
+import {solarConfig,windConfig,batteryConfig,renderText,behavior,type SolarConfig,type WindConfig,type BatteryConfig} from './config.js'
 /**
  * Shared sizing maths for the Solar, Wind and Battery calculators.
  *
@@ -34,10 +35,10 @@ export const AREA_UNITS = {
   sqm: { label: 'Sq m', m2: 1 },
   dismil: { label: 'Decimal (dismil)', m2: 40.4686 },
 } as const
-export type AreaUnit = keyof typeof AREA_UNITS
+export type AreaUnit = string
 
 /** ~100 sq ft per kW on a rooftop, ~4 acres per MW ground-mounted. */
-const PER_KW_M2 = { roof: 9.29, ground: 16.19 } as const
+
 
 /** PM Surya Ghar central rates, plus state top-ups. */
 export const SUBSIDY = {
@@ -51,9 +52,9 @@ export const SUBSIDY = {
 } as const
 
 export type SolarInput = {
-  mode: 'bill' | 'land'
-  propertyType: 'home' | 'biz'
-  mount: 'roof' | 'ground'
+  mode: string
+  propertyType: string
+  mount: string
   bill: number
   tariff: number
   area: number
@@ -81,34 +82,36 @@ export type SolarResult = {
   note: string
 }
 
-export function calcSolar(i: SolarInput): SolarResult {
+export function calcSolar(i: SolarInput, c:SolarConfig=solarConfig): SolarResult {
+  i={...i,mode:behavior(c.options.mode,i.mode),propertyType:behavior(c.options.propertyType,i.propertyType),mount:behavior(c.options.mount,i.mount)}
+  const p=c.parameters
   let kw: number
   let units: number | null = null
 
   if (i.mode === 'bill') {
     units = i.bill / i.tariff
     // Round up to the next half kW, never below 1 kW.
-    kw = Math.max(1, Math.ceil((units / 120) * 2) / 2)
+    kw = Math.max(p.billMinKw, Math.ceil((units / p.generationPerKwMonth) * p.billRoundingFactor) / p.billRoundingFactor)
   } else {
-    const m2 = Math.max(0, i.area || 0) * AREA_UNITS[i.unit].m2
-    const raw = m2 / PER_KW_M2[i.mount]
-    kw = raw < 10 ? Math.floor(raw * 2) / 2 : raw < 1000 ? Math.floor(raw) : Math.floor(raw / 10) * 10
+    const m2 = Math.max(0, i.area || 0) * c.areaUnits.find(unit=>unit.value===i.unit)!.m2
+    const raw = m2 / (i.mount==='roof'?p.roofM2PerKw:p.groundM2PerKw)
+    kw = raw < p.smallArrayLimit ? Math.floor(raw * p.billRoundingFactor) / p.billRoundingFactor : raw < p.mediumArrayLimit ? Math.floor(raw) : Math.floor(raw / p.largeArrayStep) * p.largeArrayStep
   }
 
   // ~4 units per kW per day, typical for Chhattisgarh.
-  const gen = kw * 120
+  const gen = kw * p.generationPerKwMonth
   const save = (units === null ? gen : Math.min(gen, units)) * i.tariff
 
   /* --- roof area or CO2 avoided --- */
   let areaValue: string
   let areaLabel: string
   if (i.mode === 'bill') {
-    areaValue = `~${nf(kw * 100)} sq ft`
+    areaValue = renderText(c.text.text_0_sq_ft, [nf(kw * p.roofSqftPerKw)])
     areaLabel =
-      i.propertyType === 'home' ? 'Shadow-free roof needed' : 'Shadow-free roof or land needed'
+      i.propertyType === 'home' ? c.text.text_Shadowfree_roof_needed : c.text.text_Shadowfree_roof_or_land
   } else {
-    areaValue = `${nf((gen * 12 * 0.71) / 1000)} t`
-    areaLabel = 'CO₂ avoided / year'
+    areaValue = renderText(c.text.text_0_t, [nf((gen * 12 * p.co2KgPerKwh) / 1000)])
+    areaLabel = c.text.text_CO_avoided_year
   }
 
   /* --- subsidy --- */
@@ -116,63 +119,63 @@ export function calcSolar(i: SolarInput): SolarResult {
   let subsidyLabel: string
   if (i.propertyType === 'home' && (i.mode === 'bill' || i.mount === 'roof')) {
     const central = Math.min(
-      SUBSIDY.cap,
-      SUBSIDY.c1 * Math.min(kw, 2) + SUBSIDY.c2 * Math.max(0, Math.min(kw, 3) - 2),
+      c.centralCap,
+      c.subsidySlabs.reduce((total,slab)=>total+slab.perKw*Math.max(0,Math.min(kw,slab.toKw)-slab.fromKw),0),
     )
-    const state = SUBSIDY.states.find((s) => s.code === i.stateCode)
+    const state = c.states.find((s) => s.code === i.stateCode)
     const top = state ? Math.min(state.cap, state.perKw * Math.floor(kw)) : 0
     subsidyValue = inr(central + top)
     subsidyLabel =
       top && state
-        ? `Central ${inr(central)} + ${state.name} ${inr(top)}`
-        : 'PM Surya Ghar central subsidy'
+        ? renderText(c.text.text_Central_0_1_2, [inr(central), state.name, inr(top)])
+        : c.text.text_PM_Surya_Ghar_central
   } else if (i.propertyType === 'home') {
-    subsidyValue = 'PM-KUSUM'
-    subsidyLabel = 'Check eligibility for farmers & land owners'
+    subsidyValue = c.text.text_PMKUSUM
+    subsidyLabel = c.text.text_Check_eligibility_for_farmers
   } else {
-    subsidyValue = 'Tax benefit'
-    subsidyLabel = 'Accelerated depreciation for businesses'
+    subsidyValue = c.text.text_Tax_benefit
+    subsidyLabel = c.text.text_Accelerated_depreciation_for_businesses
   }
 
   /* --- battery storage --- */
-  let bessValue = '—'
-  let bessLabel = 'Battery storage not included'
-  let backupValue = '—'
-  let backupLabel = 'Tick the box to size a battery'
+  let bessValue = c.text.bessValue_
+  let bessLabel = c.text.bessLabel_Battery_storage_not_included
+  let backupValue = c.text.backupValue_
+  let backupLabel = c.text.backupLabel_Tick_the_box_to
 
   if (i.includeBess && kw > 0) {
     if (i.propertyType === 'home') {
-      const kwh = Math.max(2.5, Math.round((kw * 1.67) / 2.5) * 2.5)
-      bessValue = `${kwh} kWh`
-      bessLabel = 'Recommended BESS (lithium, hybrid inverter)'
-      backupValue = `~${Math.round(kwh * 0.9)} hrs`
-      backupLabel = 'Backup at 1 kW essential load (fans, lights, fridge)'
+      const kwh = Math.max(p.homeBatteryMinimum, Math.round((kw * p.homeBatteryPerKw) / p.homeBatteryStep) * p.homeBatteryStep)
+      bessValue = renderText(c.text.text_0_kWh, [kwh])
+      bessLabel = c.text.text_Recommended_BESS_lithium_hybrid
+      backupValue = renderText(c.text.text_0_hrs, [Math.round(kwh * p.usableBatteryFraction)])
+      backupLabel = c.text.text_Backup_at_1_kW
     } else {
-      let kwh = (gen / 30) * 0.3
-      kwh = kwh < 500 ? Math.max(5, Math.round(kwh / 5) * 5) : Math.round(kwh / 50) * 50
-      const power = Math.round(kwh / 2)
-      bessValue = kwh >= 1000 ? `${(kwh / 1000).toFixed(1).replace(/\.0$/, '')} MWh` : `${nf(kwh)} kWh`
-      bessLabel = 'Recommended BESS (~30% of daily solar)'
-      backupValue = power >= 1000 ? `${(power / 1000).toFixed(1)} MW` : `${nf(power)} kW`
-      backupLabel = 'Battery power rating · 2-hour peak shaving & backup'
+      let kwh = (gen / p.daysPerMonth) * p.businessStorageFraction
+      kwh = kwh < p.batteryLargeThreshold ? Math.max(p.batteryMinimum, Math.round(kwh / p.batterySmallStep) * p.batterySmallStep) : Math.round(kwh / p.batteryLargeStep) * p.batteryLargeStep
+      const power = Math.round(kwh / p.storageHours)
+      bessValue = kwh >= 1000 ? renderText(c.text.text_0_MWh, [(kwh / 1000).toFixed(1).replace(/\.0$/, '')]) : renderText(c.text.text_0_kWh, [nf(kwh)])
+      bessLabel = c.text.text_Recommended_BESS_30_of
+      backupValue = power >= 1000 ? renderText(c.text.text_0_MW, [(power / 1000).toFixed(1)]) : renderText(c.text.text_0_kW, [nf(power)])
+      backupLabel = c.text.text_Battery_power_rating_2hour
     }
   }
 
   const note =
-    'Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. ' +
+    c.text.note_Estimates_use_4_units +
     (i.propertyType === 'home'
-      ? 'Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity.'
-      : 'Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup.')
+      ? c.text.note_Central_PM_Surya_Ghar
+      : c.text.note_Commercial_BESS_is_sized)
 
   return {
     kw,
-    kwLabel: kw > 0 ? fmtKw(kw) : '—',
+    kwLabel: kw > 0 ? fmtKw(kw) : c.text.kwLabel_,
     unitsPerMonth: gen,
     savePerMonth: save,
     savePerYear: save * 12,
     saveLabel:
-      i.mode === 'bill' ? 'Estimated savings / month' : 'Energy value / month (at your tariff)',
-    yearLabel: i.mode === 'bill' ? 'Estimated savings / year' : 'Energy value / year',
+      i.mode === 'bill' ? c.text.saveLabel_Estimated_savings_month : c.text.saveLabel_Energy_value_month_at,
+    yearLabel: i.mode === 'bill' ? c.text.yearLabel_Estimated_savings_year : c.text.yearLabel_Energy_value_year,
     areaValue,
     areaLabel,
     subsidyValue,
@@ -193,8 +196,8 @@ export const TURBINE_SIZES = {
 } as const
 
 export type WindInput = {
-  propertyType: 'home' | 'biz'
-  mode: 'bill' | 'size'
+  propertyType: string
+  mode: string
   bill: number
   size: number
   speed: number
@@ -217,12 +220,14 @@ export type WindResult = {
   verdict: { tone: 'lo' | 'mid' | 'hi'; text: string }
 }
 
-export function calcWind(i: WindInput): WindResult {
+export function calcWind(i: WindInput, c:WindConfig=windConfig): WindResult {
+  i={...i,mode:behavior(c.options.mode,i.mode),propertyType:behavior(c.options.propertyType,i.propertyType)}
+  const p=c.parameters
   // Cube law, capped at a realistic ceiling for small turbines.
-  const cf = Math.min(0.33, 0.001 * i.speed ** 3)
-  const perKw = cf * 720
+  const cf = Math.min(p.capacityFactorCap, p.cubeCoefficient * i.speed ** p.windExponent)
+  const perKw = cf * p.hoursPerMonth
 
-  const sizes = TURBINE_SIZES[i.propertyType]
+  const sizes = [...c.turbineSizes[i.propertyType as 'home'|'biz']].sort((a,b)=>a-b)
   let kw: number
   let need: number | null = null
   let count = 1
@@ -247,55 +252,55 @@ export function calcWind(i: WindInput): WindResult {
   const save = (need === null ? gen : Math.min(gen, need)) * i.tariff
 
   // Swept-area back-calculation at ~285 W/m².
-  const diameter = Math.sqrt((4 * ((kw * 1000) / 285)) / Math.PI)
-  const hub = kw <= 10 ? '12–18 m' : kw <= 100 ? '20–30 m' : '40–60 m'
+  const diameter = Math.sqrt((4 * ((kw * 1000) / p.rotorWattsPerM2)) / Math.PI)
+  const hub = [...c.hubHeights].sort((a,b)=>a.maxKw-b.maxKw).find(row=>kw<=row.maxKw)?.label??c.hubHeights.at(-1)!.label
 
-  const solarKw = gen / 120
+  const solarKw = gen / p.solarUnitsPerKwMonth
   const solarEquivalent = fmtKw(
     solarKw >= 10 ? Math.round(solarKw) : Math.max(0.5, Math.round(solarKw * 2) / 2),
   )
 
-  let bessValue = '—'
-  let bessLabel = 'Battery storage not included'
+  let bessValue = c.text.bessValue_
+  let bessLabel = c.text.bessLabel_Battery_storage_not_included
   if (i.includeBess) {
-    const daily = gen / 30
+    const daily = gen / p.daysPerMonth
     let kwh: number
     if (i.propertyType === 'home') {
-      kwh = Math.max(2.5, Math.round((daily * 0.4) / 2.5) * 2.5)
-      bessLabel = `Recommended BESS · ~${Math.round(kwh * 0.9)} hrs at 1 kW`
+      kwh = Math.max(p.homeBatteryMinimum, Math.round((daily * p.homeStorageFraction) / p.homeBatteryStep) * p.homeBatteryStep)
+      bessLabel = renderText(c.text.text_Recommended_BESS_0_hrs, [Math.round(kwh * p.usableBatteryFraction)])
     } else {
-      kwh = daily * 0.3
-      kwh = kwh < 500 ? Math.max(5, Math.round(kwh / 5) * 5) : Math.round(kwh / 50) * 50
-      bessLabel = `Recommended BESS · ${nf(kwh / 2)} kW, 2-hour`
+      kwh = daily * p.businessStorageFraction
+      kwh = kwh < p.batteryLargeThreshold ? Math.max(p.batteryMinimum, Math.round(kwh / p.batterySmallStep) * p.batterySmallStep) : Math.round(kwh / p.batteryLargeStep) * p.batteryLargeStep
+      bessLabel = renderText(c.text.text_Recommended_BESS_0_kW, [nf(kwh / p.storageHours)])
     }
-    bessValue = kwh >= 1000 ? `${(kwh / 1000).toFixed(1).replace(/\.0$/, '')} MWh` : `${nf(kwh)} kWh`
+    bessValue = kwh >= 1000 ? renderText(c.text.text_0_MWh, [(kwh / 1000).toFixed(1).replace(/\.0$/, '')]) : renderText(c.text.text_0_kWh, [nf(kwh)])
   }
 
   const verdict: WindResult['verdict'] =
-    i.speed < 4.5
+    i.speed < p.lowWindThreshold
       ? {
           tone: 'lo',
-          text: 'Low-wind site. Wind alone will not pay back well here — a solar–wind hybrid is the better choice, with wind adding night and monsoon generation.',
+          text: c.text.text_Lowwind_site_Wind_alone,
         }
-      : i.speed < 5.5
+      : i.speed < p.goodWindThreshold
         ? {
             tone: 'mid',
-            text: 'Moderate wind. Wind works best paired with solar and a battery for steadier round-the-clock power.',
+            text: c.text.text_Moderate_wind_Wind_works,
           }
         : {
             tone: 'hi',
-            text: 'Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings.',
+            text: c.text.text_Good_wind_resource_A,
           }
 
   return {
-    sizeLabel: `${count > 1 ? `${count} × ` : ''}${fmtKw(kw)}`,
-    sizeCaption: count > 1 ? 'Recommended turbines' : 'Recommended turbine size',
+    sizeLabel: renderText(c.text.sizeLabel_01, [count > 1 ? renderText(c.text.sizeLabel_0, [count]) : '', fmtKw(kw)]),
+    sizeCaption: count > 1 ? c.text.sizeCaption_Recommended_turbines : c.text.sizeCaption_Recommended_turbine_size,
     unitsPerMonth: gen,
     savePerMonth: save,
     savePerYear: save * 12,
-    rotor: `~${diameter < 10 ? diameter.toFixed(1) : Math.round(diameter)} m`,
-    rotorLabel: `Rotor diameter · tower ${hub}`,
-    capacityFactor: `${Math.round(cf * 100)}%`,
+    rotor: renderText(c.text.rotor_0_m, [diameter < 10 ? diameter.toFixed(1) : Math.round(diameter)]),
+    rotorLabel: renderText(c.text.rotorLabel_Rotor_diameter_tower_0, [hub]),
+    capacityFactor: renderText(c.text.capacityFactor_0, [Math.round(cf * 100)]),
     bessValue,
     bessLabel,
     solarEquivalent,
@@ -305,18 +310,15 @@ export function calcWind(i: WindInput): WindResult {
 
 /* ---------- battery backup ---------- */
 
-const CHEMISTRY = {
-  lfp: { dod: 0.9, eff: 0.9, life: '10–15 yrs', cycles: '~6,000 cycles', cMax: 0.5 },
-  la: { dod: 0.5, eff: 0.85, life: '3–5 yrs', cycles: '~1,200 cycles', cMax: 0.15 },
-} as const
-export type Chemistry = keyof typeof CHEMISTRY
+
+export type Chemistry = string
 
 export type BatteryInput = {
   load: number
   hours: number
   loadPct: number
   daytimeHours: number
-  source: 'solar' | 'wind' | 'hybrid'
+  source: string
   windSpeed: number
   windShare: number
   chemistry: Chemistry
@@ -346,52 +348,55 @@ export type BatteryResult = {
 }
 
 /** Round a solar array up to a sensible commercial size. */
-const roundSolar = (k: number) => (k >= 10 ? Math.ceil(k / 5) * 5 : Math.max(1, Math.ceil(k * 2) / 2))
+const roundSolar = (k: number, c:BatteryConfig) => (k >= c.parameters.solarRoundLimit ? Math.ceil(k / c.parameters.solarLargeStep) * c.parameters.solarLargeStep : Math.max(c.parameters.solarMinimum, Math.ceil(k * c.parameters.solarRoundingFactor) / c.parameters.solarRoundingFactor))
 
 /** Pick turbine count and unit size for a required wind capacity. */
-function pickWind(k: number) {
+function pickWind(k: number, c:BatteryConfig) {
   if (k <= 0) return { txt: '—', tot: 0, unit: 0, n: 0 }
-  const small = [1, 2, 3, 5, 10, 20]
+  const small = [...c.smallTurbines].sort((a,b)=>a-b)
   const one = small.find((x) => x >= k)
   if (one) return { txt: fmtKw(one), tot: one, unit: one, n: 1 }
-  const unit = k <= 1000 ? 100 : 500
+  const unit = k <= c.parameters.largeWindThreshold ? c.parameters.mediumTurbineKw : c.parameters.largeTurbineKw
   const n = Math.ceil(k / unit)
   return { txt: `${n} × ${fmtKw(unit)}`, tot: n * unit, unit, n }
 }
 
-export function calcBattery(i: BatteryInput): BatteryResult {
+export function calcBattery(i: BatteryInput, c:BatteryConfig=batteryConfig): BatteryResult {
+  const chemistry=c.chemistries.find(row=>row.value===i.chemistry)!
+  i={...i,source:behavior(c.options.source,i.source),chemistry:chemistry.behavior}
+  const p=c.parameters
   const kw = Math.max(0, i.load || 0)
   const pct = i.loadPct / 100
-  const L = CHEMISTRY[i.chemistry]
+  const L = chemistry
 
   const use = kw * i.hours * pct
   // Usable depth of discharge, round-trip efficiency, plus 15% ageing margin.
-  const cap = (use / (L.dod * L.eff)) * 1.15
-  const pNeed = Math.max(kw * 1.25, use / L.eff / 5.5)
-  const pcs = pNeed < 20 ? Math.max(1, Math.ceil(pNeed)) : Math.ceil(pNeed / 5) * 5
-  const voltage = cap <= 15 ? 48 : cap <= 250 ? 512 : 768
+  const cap = (use / (L.dod * L.eff)) * p.ageingMargin
+  const pNeed = Math.max(kw * p.loadSurgeFactor, use / L.eff / p.refillSunHours)
+  const pcs = pNeed < p.pcsSmallLimit ? Math.max(1, Math.ceil(pNeed)) : Math.ceil(pNeed / p.pcsStep) * p.pcsStep
+  const voltage = cap <= p.lowVoltageLimit ? p.lowVoltage : cap <= p.mediumVoltageLimit ? p.mediumVoltage : p.highVoltage
 
   let modules: string
   let modulesLabel: string
   if (i.chemistry === 'la') {
-    const n = Math.ceil(cap / 2.4)
-    modules = `${nf(n)} × 12 V 200 Ah`
-    modulesLabel = 'Lead-acid batteries (2.4 kWh each)'
-  } else if (cap <= 60) {
-    const n = Math.ceil(cap / 5.12)
-    modules = `${n} × 5.12 kWh`
-    modulesLabel = 'Lithium modules (48 V 100 Ah)'
-  } else if (cap <= 3000) {
-    const n = Math.ceil(cap / 215)
-    modules = `${n} × 215 kWh`
-    modulesLabel = `Commercial BESS cabinets (${fmtKwh(n * 215)} total)`
+    const n = Math.ceil(cap / p.leadModuleKwh)
+    modules = renderText(c.text.text_0_12_V_200, [nf(n)])
+    modulesLabel = c.text.text_Leadacid_batteries_24_kWh
+  } else if (cap <= p.smallLithiumLimit) {
+    const n = Math.ceil(cap / p.smallLithiumModuleKwh)
+    modules = renderText(c.text.text_0_512_kWh, [n])
+    modulesLabel = c.text.text_Lithium_modules_48_V
+  } else if (cap <= p.mediumLithiumLimit) {
+    const n = Math.ceil(cap / p.mediumLithiumModuleKwh)
+    modules = renderText(c.text.text_0_215_kWh, [n])
+    modulesLabel = renderText(c.text.text_Commercial_BESS_cabinets_0, [fmtKwh(n * p.mediumLithiumModuleKwh)])
   } else {
-    const n = Math.ceil(cap / 5000)
-    modules = `${n} × 5 MWh`
-    modulesLabel = 'Utility BESS containers'
+    const n = Math.ceil(cap / p.largeLithiumModuleKwh)
+    modules = renderText(c.text.text_0_5_MWh, [n])
+    modulesLabel = c.text.text_Utility_BESS_containers
   }
 
-  const cfw = Math.min(0.33, 0.001 * i.windSpeed ** 3)
+  const cfw = Math.min(p.capacityFactorCap, p.cubeCoefficient * i.windSpeed ** p.windExponent)
   const windPerKwDay = cfw * 24
   const share = i.windShare / 100
 
@@ -401,115 +406,103 @@ export function calcBattery(i: BatteryInput): BatteryResult {
 
   let solarK = 0
   let windK = 0
-  if (i.source === 'solar') solarK = eTotal / 4
+  if (i.source === 'solar') solarK = eTotal / p.solarUnitsPerKwDay
   else if (i.source === 'wind') windK = eTotal / windPerKwDay
   else {
-    solarK = (eTotal * (1 - share)) / 4
+    solarK = (eTotal * (1 - share)) / p.solarUnitsPerKwDay
     windK = (eTotal * share) / windPerKwDay
   }
 
-  const sP = solarK ? roundSolar(solarK) : 0
-  const wP = pickWind(windK)
+  const sP = solarK ? roundSolar(solarK,c) : 0
+  const wP = pickWind(windK,c)
 
   const parts: string[] = []
-  if (sP) parts.push(`${fmtKw(sP)}p solar`)
-  if (wP.tot) parts.push(`${wP.txt} wind`)
+  if (sP) parts.push(renderText(c.text.text_0p_solar, [fmtKw(sP)]))
+  if (wP.tot) parts.push(renderText(c.text.text_0_wind, [wP.txt]))
 
   const plantLabel =
     i.source === 'solar'
-      ? `Suggested solar plant · ${
-          i.daytimeHours ? `${fmtKw(Math.round(eDay / 4))}p daytime load + ` : ''
-        }${fmtKw(Math.round(eRecharge / 4))}p battery charging`
+      ? renderText(c.text.plantLabel_Suggested_solar_plant_01p, [i.daytimeHours ? renderText(c.text.plantLabel_0p_daytime_load, [fmtKw(Math.round(eDay / p.solarUnitsPerKwDay))]) : '', fmtKw(Math.round(eRecharge / p.solarUnitsPerKwDay))])
       : i.source === 'wind'
-        ? `Suggested wind plant · at ${i.windSpeed} m/s (${Math.round(cfw * 100)}% capacity factor)`
-        : `Suggested hybrid plant · ${Math.round((1 - share) * 100)}% solar / ${Math.round(
+        ? renderText(c.text.plantLabel_Suggested_wind_plant_at, [i.windSpeed, Math.round(cfw * 100)])
+        : renderText(c.text.plantLabel_Suggested_hybrid_plant_0, [Math.round((1 - share) * 100), Math.round(
             share * 100,
-          )}% wind energy`
+          )])
 
   const recharge =
     i.source === 'solar'
-      ? `${fmtKw(roundSolar(eRecharge / 4))}p solar`
+      ? renderText(c.text.recharge_0p_solar, [fmtKw(roundSolar(eRecharge / p.solarUnitsPerKwDay,c))])
       : i.source === 'wind'
-        ? pickWind(eRecharge / windPerKwDay).txt
-        : `${fmtKw(roundSolar((eRecharge * (1 - share)) / 4))}p solar + ${
-            pickWind((eRecharge * share) / windPerKwDay).txt
-          } wind`
+        ? pickWind(eRecharge / windPerKwDay,c).txt
+        : renderText(c.text.recharge_0p_solar_1_wind, [fmtKw(roundSolar((eRecharge * (1 - share)) / p.solarUnitsPerKwDay,c)), pickWind((eRecharge * share) / windPerKwDay,c).txt])
 
   let area: string
   let areaLabel: string
   if (sP) {
-    area = `${nf(sP * 100)} sq ft`
-    areaLabel = `Solar rooftop space · or ~${((sP * 4) / 1000).toFixed(sP >= 250 ? 1 : 2)} acre open land${
-      wP.tot ? ' · plus wind turbines' : ''
-    }`
+    area = renderText(c.text.text_0_sq_ft, [nf(sP * p.roofSqftPerKw)])
+    areaLabel = renderText(c.text.text_Solar_rooftop_space_or, [((sP * p.groundAcresPerMw) / 1000).toFixed(sP >= 250 ? 1 : 2), wP.tot ? c.text.text_plus_wind_turbines : ''])
   } else {
-    const d = Math.sqrt((4 * ((wP.unit * 1000) / 285)) / Math.PI)
-    area = `~${d < 10 ? d.toFixed(1) : Math.round(d)} m rotor`
-    areaLabel = `Each turbine · tower ${
-      wP.unit <= 10 ? '12–18 m' : wP.unit <= 100 ? '20–30 m' : '40–60 m'
-    }${wP.n > 1 ? ' · space turbines ~5 rotor widths apart' : ''}`
+    const d = Math.sqrt((4 * ((wP.unit * 1000) / p.rotorWattsPerM2)) / Math.PI)
+    area = renderText(c.text.text_0_m_rotor, [d < 10 ? d.toFixed(1) : Math.round(d)])
+    areaLabel = renderText(c.text.text_Each_turbine_tower_01, [wP.unit <= 10 ? c.text.text_1218_m : wP.unit <= 100 ? c.text.text_2030_m : c.text.text_4060_m, wP.n > 1 ? c.text.text_space_turbines_5_rotor : ''])
   }
 
   /* --- charging time --- */
   const pCap = Math.min(pcs, cap * L.cMax)
   // Average surplus over roughly 6 sun hours.
-  const solarAvail = sP ? Math.max(0, sP * 0.67 - (i.daytimeHours ? kw * pct : 0)) : 0
+  const solarAvail = sP ? Math.max(0, sP * p.solarSurplusFactor - (i.daytimeHours ? kw * pct : 0)) : 0
   const windAvail = wP.tot ? Math.max(0, (wP.tot * cfw * 24 - (sP ? 0 : eDay)) / 24) : 0
   const pPlant = solarAvail + windAvail
   const pChg = Math.min(pCap, pPlant)
 
   const fh = (t: number) =>
-    !isFinite(t) || t <= 0 ? '—' : t < 1 ? `${Math.round(t * 60)} min` : `~${t < 10 ? t.toFixed(1) : Math.round(t)} hrs`
+    !isFinite(t) || t <= 0 ? c.text.fh_ : t < 1 ? renderText(c.text.fh_0_min, [Math.round(t * 60)]) : renderText(c.text.fh_0_hrs, [t < 10 ? t.toFixed(1) : Math.round(t)])
 
   const tPlant = pChg > 0 ? eRecharge / pChg : Infinity
   const tGrid = pCap > 0 ? eRecharge / pCap : Infinity
 
   const limit =
     pChg === pCap
-      ? `limited by ${
-          pCap === pcs ? `inverter/charger rating (${fmtKw(pcs)})` : `battery charge rate (${L.cMax}C)`
-        }`
-      : `at ~${fmtKw(Math.round(pPlant))} average surplus from the plant`
+      ? renderText(c.text.limit_limited_by_0, [pCap === pcs ? renderText(c.text.limit_invertercharger_rating_0, [fmtKw(pcs)]) : renderText(c.text.limit_battery_charge_rate_0C, [L.cMax])])
+      : renderText(c.text.limit_at_0_average_surplus, [fmtKw(Math.round(pPlant))])
 
-  const srcName = i.source === 'solar' ? 'solar' : i.source === 'wind' ? 'wind' : 'solar + wind'
+  const srcName = i.source === 'solar' ? c.text.srcName_solar : i.source === 'wind' ? c.text.srcName_wind : c.text.srcName_solar_wind
   let fits = ''
   if (i.source === 'solar' && isFinite(tPlant)) {
-    fits = tPlant <= 6.5 ? ' · fits in one sunny day ✓' : ' · needs more than one sunny day — add solar or a bigger charger'
+    fits = tPlant <= p.sunnyDayHours ? c.text.text_fits_in_one_sunny : c.text.text_needs_more_than_one
   }
 
-  const lowWind = i.source !== 'solar' && i.windSpeed < 4.5
+  const lowWind = i.source !== 'solar' && i.windSpeed < p.lowWindThreshold
 
   const note =
-    `Formula: ${kw} kW × ${i.hours} h × ${Math.round(pct * 100)}% load = ${fmtKwh(use)} used. ` +
-    `Divided by ${L.dod} usable depth of discharge and ${L.eff} efficiency, plus 15% ageing margin = ${fmtKwh(cap)}. ` +
-    `Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. ` +
-    `Charging time = ${nf(eRecharge)} kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of ${
-      i.chemistry === 'lfp' ? '0.5C' : '0.15C'
-    }). ` +
-    `Plant must supply ${nf(eTotal)} kWh a day (${nf(eDay)} kWh daytime load + ${nf(eRecharge)} kWh to refill the battery). ` +
-    `Solar gives ~4 units per kWp per day; wind gives ~${windPerKwDay.toFixed(1)} units per kW per day at ${i.windSpeed} m/s.` +
-    (lowWind ? ' Low wind at this site: a bigger solar share will cost less.' : '')
+    renderText(c.text.note_Formula_0_kW_1, [kw, i.hours, Math.round(pct * 100), fmtKwh(use)]) +
+    renderText(c.text.note_Divided_by_0_usable, [L.dod, L.eff, fmtKwh(cap)]) +
+    c.text.note_InverterPCS_is_sized_for +
+    renderText(c.text.note_Charging_time_0_kWh, [nf(eRecharge), i.chemistry === 'lfp' ? c.text.note_05C : c.text.note_015C]) +
+    renderText(c.text.note_Plant_must_supply_0, [nf(eTotal), nf(eDay), nf(eRecharge)]) +
+    renderText(c.text.note_Solar_gives_4_units, [windPerKwDay.toFixed(1), i.windSpeed]) +
+    (lowWind ? c.text.note_Low_wind_at_this : '')
 
   return {
     capacity: fmtKwh(cap),
-    plant: parts.join(' + ') || '—',
+    plant: parts.join(' + ') || c.text.plant_,
     plantLabel,
     energyUsed: fmtKwh(use),
     pcs: fmtKw(pcs),
-    ah: `${nf((cap * 1000) / voltage)} Ah`,
-    ahLabel: `Battery bank at ${voltage} V DC`,
+    ah: renderText(c.text.ah_0_Ah, [nf((cap * 1000) / voltage)]),
+    ahLabel: renderText(c.text.ahLabel_Battery_bank_at_0, [voltage]),
     modules,
     modulesLabel,
     recharge,
     area,
     areaLabel,
     chargeTime: fh(tPlant),
-    chargeTimeLabel: `Charging time from ${srcName} · ${limit}${fits}`,
+    chargeTimeLabel: renderText(c.text.chargeTimeLabel_Charging_time_from_0, [srcName, limit, fits]),
     gridChargeTime: fh(tGrid),
-    gridChargeTimeLabel: `Charging time from grid / DG at ${fmtKw(Math.round(pCap))} (0–100%)`,
-    cRate: `${(cap ? (kw * pct) / cap : 0).toFixed(2)} C`,
+    gridChargeTimeLabel: renderText(c.text.gridChargeTimeLabel_Charging_time_from_grid, [fmtKw(Math.round(pCap))]),
+    cRate: renderText(c.text.cRate_0_C, [(cap ? (kw * pct) / cap : 0).toFixed(2)]),
     life: L.life,
-    lifeLabel: `Expected battery life · ${L.cycles}`,
+    lifeLabel: renderText(c.text.lifeLabel_Expected_battery_life_0, [L.cycles]),
     note,
   }
 }

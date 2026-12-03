@@ -2732,5 +2732,321 @@
         "price": []
       }
     }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "al",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "wall",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 1.2960000000000003,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 414.7200000000001,
+      "wire": 157.5,
+      "base": 0,
+      "switchgear": 0,
+      "cost": 17034.8344,
+      "sell": 20441.80128,
+      "sellGst": 24121.325510399998,
+      "extrasTotal": 18000,
+      "orderTotal": 793122.4163327999,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "cu",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "wall",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 2.1360000000000006,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 683.5200000000002,
+      "wire": 157.5,
+      "base": 0,
+      "switchgear": 0,
+      "cost": 17303.634400000003,
+      "sell": 20764.36128,
+      "sellGst": 24501.9463104,
+      "extrasTotal": 18000,
+      "orderTotal": 805302.2819328,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "al",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "floor",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 1.2960000000000003,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 414.7200000000001,
+      "wire": 157.5,
+      "base": 2400,
+      "switchgear": 0,
+      "cost": 19434.8344,
+      "sell": 23321.80128,
+      "sellGst": 27519.7255104,
+      "extrasTotal": 18000,
+      "orderTotal": 901871.2163328,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "cu",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "floor",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 2.1360000000000006,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 683.5200000000002,
+      "wire": 157.5,
+      "base": 2400,
+      "switchgear": 0,
+      "cost": 19703.634400000003,
+      "sell": 23644.36128,
+      "sellGst": 27900.3463104,
+      "extrasTotal": 18000,
+      "orderTotal": 914051.0819328,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
   }
 ]

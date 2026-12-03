@@ -1,9 +1,11 @@
 import { z } from 'zod'
 import { contentDefaults, type BlockKey, type ContentBlocks } from './defaults.js'
+import {toolSchemas,toolContentDefaults} from '../tools/config.js'
 
 export { contentDefaults, type BlockKey, type ContentBlocks }
 export const blockKeys = Object.keys(contentDefaults) as BlockKey[]
 export const isBlockKey = (key: string): key is BlockKey => Object.hasOwn(contentDefaults, key)
+export const isPublicBlock = (key:string) => key !== 'panel.settings'
 export function safeUrl(value: string, media = false, allowBase = media): boolean {
   if (!value) return true
   if (media && /[?&]focus[XY]=/.test(value)) {
@@ -55,6 +57,9 @@ export type FieldSchema = {
   media?: boolean
   allowBase?: boolean
   allowedLast?: string[]
+  help?:string
+  unit?:string
+  table?:boolean
 }
 export const friendly = (value: string) => {
   if (/^src_/.test(value)) return value.includes('logo') ? 'Logo image' : 'Image'
@@ -222,6 +227,25 @@ for (const language of Object.values(help)) {
 export const blockSchemas = Object.fromEntries(
   blockKeys.map((key) => [key, schemaFor(blockFields[key])]),
 ) as Record<BlockKey, z.ZodType>
+for(const[key,schema]of Object.entries(toolSchemas))blockSchemas[key as BlockKey]=schema
+for(const key of Object.keys(toolContentDefaults)){
+  const root=blockFields[key as BlockKey]
+  const annotate=(field:FieldSchema,name:string)=>{
+    if(field.kind==='number'){
+      field.min=0;field.max=1e9
+      field.unit=/Pct|percent|Margin|profit|gst/i.test(name)?'%':/Mm$|^H$|^W$|^D$|^t$/.test(name)?'mm':/Kwh|Battery|Storage|Module/.test(name)?'kWh':/Kw|Incomer|power/i.test(name)?'kW':/rate|cost|cap|perKw/i.test(name)?'INR':/density|factor|fraction|eff|dod|coefficient/i.test(name)?'coefficient':'value'
+      field.help=`${field.label} (${field.unit}). Changes take effect only after this settings block is published.`
+    }
+    if(field.kind==='list'&&field.item?.kind==='object'&&Object.values(field.item.fields!).every(child=>!['object','list'].includes(child.kind)))field.table=true
+    if(field.fields)for(const[k,v]of Object.entries(field.fields))annotate(v,k)
+    if(field.item)annotate(field.item,name)
+  }
+  annotate(root,key)
+  if(key==='calculator.panel.config'){
+    const rows=describe([[{type:'MCB',poles:'TPN',rating:32,qty:1}]],'feeders');rows.min=0;rows.max=100;rows.table=true
+    root.fields!.defaults!.fields!.feeders=rows
+  }
+}
 export function validateBlock(key: string, value: unknown) {
   return isBlockKey(key)
     ? blockSchemas[key].safeParse(value)
@@ -239,6 +263,7 @@ export function resolveBlock<K extends BlockKey>(key: K, value: unknown): Conten
   return (result.success ? result.data : contentDefaults[key]) as ContentBlocks[K]
 }
 export function blockPage(key: string): string {
+  if(key.startsWith('calculator.')||key==='panel.settings')return key.includes('panelAdvanced')?'/panel-designer':'/tools'
   if (key.startsWith('contact.') || key === 'home.contact') return '/contact'
   if (key.startsWith('seo.'))
     return (
@@ -273,6 +298,7 @@ export const blockName = (key: string) =>
     .map((part) => (part === 'seo' ? 'SEO' : friendly(part)))
     .join(' · ')
 export function blockGroup(key: string) {
+  if(key.startsWith('calculator.')||key==='panel.settings')return 'Calculator & panel settings'
   if (key === 'businesses.verticals' || key === 'home.businesses') return 'Businesses'
   if (key === 'home.about') return 'About'
   if (key === 'home.contact') return 'Contact'

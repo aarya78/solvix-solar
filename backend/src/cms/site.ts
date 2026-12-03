@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { Router } from 'express'
 import { fileURLToPath } from 'node:url'
-import { isBlockKey, resolveBlock, validateBlock, type BlockKey } from './catalog.js'
+import { isBlockKey, isPublicBlock, resolveBlock, validateBlock, type BlockKey } from './catalog.js'
 import type { AdminStore } from '../admin/types.js'
 
 const escapeHtml = (value: string) =>
@@ -93,6 +93,7 @@ export function createSiteRouter(
     const blocks: Partial<Record<BlockKey, unknown>> = {}
     try {
       for (const row of await store.publishedContent()) {
+        if(!isPublicBlock(row.key))continue
         const parsed = validateBlock(row.key, row.value)
         if (parsed.success && isBlockKey(row.key)) blocks[row.key] = parsed.data
       }

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { Router } from 'express'
 import type { AdminStore } from '../admin/types.js'
-import { validateBlock } from './catalog.js'
+import { validateBlock, isPublicBlock } from './catalog.js'
 
 export function createCmsRouter(store: AdminStore) {
   const router = Router()
@@ -10,6 +10,7 @@ export function createCmsRouter(store: AdminStore) {
       const rows = await store.publishedContent()
       const blocks: Record<string, unknown> = {}
       for (const row of rows.sort((a, b) => a.key.localeCompare(b.key))) {
+        if(!isPublicBlock(row.key))continue
         const parsed = validateBlock(row.key, row.value)
         if (parsed.success) blocks[row.key] = parsed.data
       }

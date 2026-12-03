@@ -1,5 +1,6 @@
 // Generated from the pre-migration public source. Editorial defaults; not live database content.
-export const contentDefaults = {
+import { toolContentDefaults } from '../tools/config.js'
+const editorialDefaults = {
   "tools.wind": {
     "label_Property_type": "Property type",
     "label_Residential": "Residential",
@@ -2586,5 +2587,6 @@ export const contentDefaults = {
   }
 }
 
+export const contentDefaults = { ...editorialDefaults, ...toolContentDefaults }
 export type BlockKey = keyof typeof contentDefaults
 export type ContentBlocks = typeof contentDefaults
