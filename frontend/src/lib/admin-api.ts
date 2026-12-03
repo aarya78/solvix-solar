@@ -43,6 +43,9 @@ export type ContentBlock = {
   key: string
   value: unknown
   published: boolean
+  publishedValue?: unknown
+  publishedAt?: string | null
+  deletedAt?: string | null
   updatedBy: string | null
   updatedAt: string
 }
@@ -52,6 +55,10 @@ export type Revision = {
   value: unknown
   updatedBy: string | null
   createdAt: string
+}
+export type MediaItem = {
+  id:string; name:string; alt:string; url:string; thumbnail:string; mime:string;
+  width:number; height:number; bytes:number; digest:string; bundled?:boolean; references:string[]
 }
 
 let csrfToken = ''
@@ -109,6 +116,12 @@ export const adminApi = {
     request(`/content/${encodeURIComponent(key)}`, 'PUT', { value, published, expectedUpdatedAt }),
   revisions: (key: string) =>
     request<{ items: Revision[] }>(`/content/${encodeURIComponent(key)}/revisions`),
+  contentAction: (block: Pick<ContentBlock,'key'|'updatedAt'>, action:'publish'|'unpublish'|'restore', revisionId?:string) =>
+    request(`/content/${encodeURIComponent(block.key)}/${action}`, 'POST', { expectedUpdatedAt:block.updatedAt, ...(revisionId?{revisionId}:{}) }),
+  deleteContent: (block: Pick<ContentBlock,'key'|'updatedAt'>) => request(`/content/${encodeURIComponent(block.key)}`, 'DELETE', { expectedUpdatedAt:block.updatedAt, confirm:true }),
+  media: () => request<{items:MediaItem[]}>('/media'),
+  uploadMedia: (data:{name:string;alt:string;mime:string;data:string;expectedDigest?:string}, id?:string) => request(`/media${id?`/${id}`:''}`, id?'PUT':'POST', data),
+  deleteMedia: (item:MediaItem,allowInUse=false) => request(`/media/${item.id}`,'DELETE',{confirm:true,expectedDigest:item.digest,allowInUse}),
   resources: (kind: string) => request<{ items: Record<string, unknown>[] }>(`/resources/${kind}`),
   createUser: (data: { displayName: string; email: string; password: string }) =>
     request<{ user: AdminUser }>('/users', 'POST', data),

@@ -112,7 +112,7 @@ export function ResourceEditor({
           </DialogTitle>
           <DialogDescription>
             {news
-              ? 'Manage the database news cache. These changes do not yet update the public news feed.'
+              ? 'Active news items appear in the public news feed. Saved changes are shown when the feed next refreshes.'
               : panels
                 ? 'Save a panel template. Published designs appear on the website, including all costing inputs, profit and GST. Never include private client details.'
               : 'Save an input/result snapshot. Values are not recalculated, and this does not change website calculator formulas.'}
