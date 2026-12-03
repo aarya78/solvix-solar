@@ -1,5 +1,5 @@
 import { cmsValue } from '@/lib/cms'
-﻿import { useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { Reveal } from '@/components/common/Reveal'

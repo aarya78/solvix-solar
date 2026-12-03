@@ -8,8 +8,8 @@ ALTER TABLE "cms_blocks" ALTER COLUMN "updated_by" TYPE varchar(200);
 --> statement-breakpoint
 ALTER TABLE "cms_revisions" ALTER COLUMN "updated_by" TYPE varchar(200);
 --> statement-breakpoint
-UPDATE "cms_blocks" SET "published_value" = "value", "published_at" = "updated_at" WHERE "published" = true;
---> statement-breakpoint
+-- Legacy flags never controlled the website. Keep the new live snapshot NULL
+-- until an administrator explicitly publishes, preserving the current public design/copy.
 CREATE TABLE "cms_media" (
   "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
   "name" varchar(200) NOT NULL,

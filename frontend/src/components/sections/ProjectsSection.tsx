@@ -1,5 +1,5 @@
 import { cmsValue } from '@/lib/cms'
-﻿import { Reveal } from '@/components/common/Reveal'
+import { Reveal } from '@/components/common/Reveal'
 import { Section } from '@/components/common/Section'
 import { SectionHeading } from '@/components/common/SectionHeading'
 

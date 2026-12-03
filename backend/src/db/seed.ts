@@ -1,5 +1,6 @@
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
+import { eq } from 'drizzle-orm'
 import type { db as productionDb } from './index.js'
 import { calculatorRuns, cmsBlocks, cmsRevisions, newsItems } from './schema.js'
 import { CALCULATOR_EXAMPLES } from './seed-data.js'
@@ -71,7 +72,10 @@ export async function seedContent(database: typeof productionDb) {
     const inserted = await tx.insert(cmsBlocks)
       .values(Object.entries(contentDefaults).map(([key,value]) => ({ key, value, published:true, publishedValue:value, publishedAt:new Date(), updatedBy:'seed' })))
       .onConflictDoNothing({ target:cmsBlocks.key }).returning({ key:cmsBlocks.key, value:cmsBlocks.value })
-    if (inserted.length) await tx.insert(cmsRevisions).values(inserted.map(row => ({ ...row, updatedBy:'seed' })))
+    const baselines = await tx.select({ key:cmsRevisions.key }).from(cmsRevisions).where(eq(cmsRevisions.updatedBy,'seed:baseline'))
+    const retained = new Set(baselines.map(row=>row.key))
+    const initialVersions = Object.entries(contentDefaults).filter(([key])=>!retained.has(key))
+    if (initialVersions.length) await tx.insert(cmsRevisions).values(initialVersions.map(([key,value])=>({key,value,updatedBy:'seed:baseline'})))
     return { inserted:inserted.length, skipped:Object.keys(contentDefaults).length - inserted.length }
   })
 }
