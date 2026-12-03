@@ -22,7 +22,7 @@ export function getKNOWLEDGE(): Rule[] { return [
       text: cmsValue("site.assistant", "text_supplies_products_recovered_from_endoflife", "supplies products recovered from end-of-life tyres, PAN-India: GreenCarb rCB (plastic and rubber grades) that replaces 10–50% of virgin carbon black, tyre pyrolysis oil for furnaces, boilers and kilns, and tyre steel wire for melting units. Every lot ships with a TDS and Certificate of Analysis, and you can start with a free 1 kg sample."),
       link: {
         label: cmsValue("site.assistant", "label_Book_a_free_sample", "Book a free sample"),
-        href: `${cmsBlock("contact.details", CONTACT).whatsappUrl}?text=${encodeURIComponent('Hi Solvix, I want a free GreenCarb sample.')}`,
+        href: `${cmsBlock("contact.details", CONTACT).whatsappUrl}?text=${encodeURIComponent(cmsValue('site.assistant','sampleMessage','Hi Solvix, I want a free GreenCarb sample.'))}`,
         external: true,
       },
     },

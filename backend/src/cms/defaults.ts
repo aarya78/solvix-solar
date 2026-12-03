@@ -399,6 +399,7 @@ export const contentDefaults = {
     "text_Read": "Read"
   },
   "site.assistant": {
+    "sampleMessage": "Hi Solvix, I want a free GreenCarb sample.",
     "quickChips": [
       "Solar subsidy",
       "Battery backup",
