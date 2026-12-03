@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { Router } from 'express'
 import { fileURLToPath } from 'node:url'
 import { isBlockKey, isPublicBlock, resolveBlock, validateBlock, type BlockKey } from './catalog.js'
-import type { AdminStore } from '../admin/types.js'
+import type { PublicContentStore } from './store.js'
 
 const escapeHtml = (value: string) =>
   value.replace(
@@ -69,7 +69,7 @@ export function renderSiteHead(
     .replace(/((?:src|href)=")\/assets\/([^" ]+\.(?:js|css))"/g, '$1/api/site-assets/$2"')
 }
 export function createSiteRouter(
-  store: AdminStore,
+  store: Pick<PublicContentStore, 'publishedContent'>,
   readShell = () => readFile(new URL('../../../frontend/dist/index.html', import.meta.url), 'utf8'),
 ) {
   const router = Router()

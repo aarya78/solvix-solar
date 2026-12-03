@@ -6,8 +6,15 @@ import { defineConfig, loadEnv } from 'vite'
 
 // Retired URLs must return an HTTP 404 before Vite's SPA fallback.
 function retiredRoute(req: IncomingMessage, res: ServerResponse, next: () => void) {
-  const pathname = new URL(req.url ?? '/', 'http://localhost').pathname
-  if (/^\/admin(?:\/|$)/i.test(decodeURIComponent(pathname))) {
+  let pathname: string
+  try {
+    pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname)
+  } catch {
+    res.writeHead(400)
+    res.end('Invalid URL')
+    return
+  }
+  if (/^\/admin(?:\/|$)/i.test(pathname)) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
     res.end('Not found')
     return

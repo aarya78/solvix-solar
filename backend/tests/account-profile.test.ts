@@ -10,8 +10,6 @@ import { customerAccounts, customerSessions } from '../src/db/schema.js'
 
 process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost/test'
-process.env.ADMIN_EMAIL = ''
-process.env.ADMIN_PASSWORD = ''
 const { createAccountStore } = await import('../src/account/store.js')
 const { createAccountRouter } = await import('../src/account/router.js')
 const { issueCustomerToken, verifyCustomerToken } = await import('../src/account/session.js')

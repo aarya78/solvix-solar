@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 import { Router } from 'express'
-import type { AdminStore } from '../admin/types.js'
+import type { PublicContentStore } from './store.js'
 import { validateBlock, isPublicBlock } from './catalog.js'
 
-export function createCmsRouter(store: AdminStore) {
+export function createCmsRouter(store: Pick<PublicContentStore, 'publishedContent'>) {
   const router = Router()
   router.get('/', async (req, res) => {
     try {

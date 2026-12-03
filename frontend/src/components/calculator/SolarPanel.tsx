@@ -16,7 +16,6 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { CONTACT } from '@/data/navigation'
 import {
   AREA_UNITS,
-  type AreaUnit,
   type SolarResult,
   inr,
   nf,
@@ -30,7 +29,7 @@ export function SolarPanel() {
   const [bill, setBill] = useState(3000)
   const [tariff, setTariff] = useState(6.5)
   const [area, setArea] = useState(1)
-  const [unit, setUnit] = useState<AreaUnit>('acre')
+  const [unit, setUnit] = useState<keyof typeof AREA_UNITS>('acre')
   const [stateCode, setStateCode] = useState(cmsValue("tools.solar", "text_CG", "CG"))
   const [includeBess, setIncludeBess] = useState(true)
 
@@ -96,7 +95,7 @@ export function SolarPanel() {
                   onChange={(e) => setArea(Number(e.target.value))}
                   className="min-w-0 flex-1 rounded-lg border-[1.5px] border-line bg-white px-3.5 py-3 font-display text-base font-semibold text-ink focus:border-blue focus:outline-none"
                 />
-                <Select value={unit} onValueChange={(value) => setUnit(value as AreaUnit)}>
+                <Select value={unit} onValueChange={(value) => setUnit(value as keyof typeof AREA_UNITS)}>
                   <SelectTrigger aria-label={cmsValue("tools.solar", "aria_label_Area_unit", "Area unit")}><SelectValue /></SelectTrigger>
                   <SelectContent>{Object.entries(AREA_UNITS).map(([key, u]) => <SelectItem key={key} value={key}>{u.label}</SelectItem>)}</SelectContent>
                 </Select>

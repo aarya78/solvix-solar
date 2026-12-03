@@ -2,7 +2,7 @@ import { and, eq, gt, sql } from 'drizzle-orm'
 import { db as productionDb } from '../db/index.js'
 import { customerAccounts as accounts, customerSessions as sessions, creditSubmissions as submissions } from '../db/schema.js'
 import { calculate, type ToolSubmission } from './validation.js'
-import { hashPassword, verifyPassword } from '../admin/password.js'
+import { hashPassword, verifyPassword } from './password.js'
 
 const dummyHash = hashPassword('customer-timing-placeholder')
 export class AccountError extends Error {

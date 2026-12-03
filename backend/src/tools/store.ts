@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto'
 import {and,eq,inArray,isNull} from 'drizzle-orm'
 import {db as productionDb} from '../db/index.js'
 import {cmsBlocks} from '../db/schema.js'
-import {toolDefaults,toolKinds,resolveToolConfig,configKey,privatePanelSettings,toolSchemas,type ToolConfigs} from './config.js'
+import {toolKinds,resolveToolConfig,configKey,privatePanelSettings,toolSchemas,type ToolConfigs} from './config.js'
 
 export async function readToolConfigs(db:Pick<typeof productionDb,'select'>=productionDb){
  const rows=await db.select({key:cmsBlocks.key,value:cmsBlocks.publishedValue}).from(cmsBlocks).where(and(inArray(cmsBlocks.key,toolKinds.map(configKey)),eq(cmsBlocks.published,true),isNull(cmsBlocks.deletedAt)))

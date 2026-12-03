@@ -1,20 +1,6 @@
 import { createApp } from './app.js'
 import { pool } from './db/index.js'
 import { env } from './env.js'
-import { syncEnvironmentAdmin } from './admin/bootstrap.js'
-
-console.log('Starting Solvix API: checking the configured administrator…')
-try {
-  const result = await syncEnvironmentAdmin(env)
-  if (result === 'created' || result === 'updated')
-    console.log(`Environment admin account ${result}.`)
-} catch {
-  console.error(
-    'Admin setup failed. Check the database connection and run npm run db:migrate before restarting.',
-  )
-  await pool.end()
-  process.exit(1)
-}
 
 const app = createApp()
 

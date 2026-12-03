@@ -2,7 +2,6 @@ import { readFile, readdir } from 'node:fs/promises'
 import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import * as schema from '../src/db/schema.js'
-import { hashPassword } from '../src/admin/password.js'
 
 /** Disposable, real PostgreSQL engine. Never reads/writes the production DB. */
 export async function testDatabase() {
@@ -12,11 +11,6 @@ export async function testDatabase() {
     await client.exec(await readFile(new URL(file, migrations), 'utf8'))
   }
   const db = drizzle(client, { schema })
-  const passwordHash = await hashPassword('Test-only-password-123!')
-  await db.insert(schema.adminUsers).values([
-    { email: 'admin@example.test', displayName: 'Operations Admin', role: 'admin', passwordHash },
-    { email: 'editor@example.test', displayName: 'Service Editor', role: 'editor', passwordHash },
-  ])
   await db.insert(schema.serviceRequests).values(
     Array.from({ length: 23 }, (_, i) => ({
       ref: `SVX-TEST-${String(i + 1).padStart(3, '0')}`,

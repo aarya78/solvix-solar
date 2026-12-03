@@ -24,11 +24,4 @@ export const panelData = z.object({
   gstPct: z.number().min(0).max(100),
 }).strict()
 
-export const panelJobInput = z.object({
-  name: z.string().trim().min(1, 'Enter a panel design name.').max(160),
-  data: panelData,
-  published: z.boolean(),
-}).strict()
-
-export type PanelJobInput = z.infer<typeof panelJobInput>
 export type PublicPanelJob = { publicId: string; name: string; data: z.infer<typeof panelData> }

@@ -12,7 +12,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "admin:create": "tsx src/admin/create-user.ts",
+    "test:no-db": "tsx --test tests/forms.test.ts tests/cms.test.ts tests/panels.test.ts tests/password.test.ts tests/public-api.test.ts tests/public-store.test.ts tests/server-startup.test.ts tests/tool-config.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",

@@ -7,8 +7,6 @@ import type { SubmissionStore } from '../src/forms/router.js'
 // These tests never connect to Postgres; all writes use an injected store.
 process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost/test'
-process.env.ADMIN_EMAIL = ''
-process.env.ADMIN_PASSWORD = ''
 const { createApp } = await import('../src/app.js')
 
 const service = {

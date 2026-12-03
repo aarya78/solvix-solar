@@ -9,8 +9,6 @@ import { customerAccounts, customerSessions, creditSubmissions } from '../src/db
 
 process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost/test'
-process.env.ADMIN_EMAIL = ''
-process.env.ADMIN_PASSWORD = ''
 const { createAccountStore } = await import('../src/account/store.js')
 const { createAccountRouter } = await import('../src/account/router.js')
 const { toolSubmission } = await import('../src/account/validation.js')
@@ -67,7 +65,7 @@ test('Customer registration/login, CSRF, persistent credits, all tools, retries 
       const [account] = await db.select().from(customerAccounts)
       assert.match(account!.passwordHash!, /^scrypt-v1:/)
       assert.notEqual(account!.passwordHash, profile.password)
-      const { verifyPassword } = await import('../src/admin/password.js')
+      const { verifyPassword } = await import('../src/account/password.js')
       assert.ok(await verifyPassword(profile.password, account!.passwordHash!))
       const [stored] = await db.select().from(customerSessions)
       assert.equal(stored!.tokenHash, sha(cookie.split('=')[1]!))
