@@ -26,7 +26,7 @@ export default function ToolsPage() {
   return <main className="min-h-screen bg-soft px-4 py-6 sm:px-8 sm:py-10">
     <div className="mx-auto max-w-7xl">
       <header className="mb-7 border-b border-line pb-5">
-        <nav aria-label={cmsValue("tools.page", "aria_label_Workspace", "Workspace")} className="flex items-center justify-between gap-3">
+        <nav aria-label={cmsValue("tools.page", "aria_label_Workspace", "Workspace")} className="flex flex-wrap items-center justify-between gap-3">
           <Button variant="outline" asChild className="gap-2 bg-white"><Link to={cmsValue("tools.page", "to_copy", "/")}><ArrowLeft className="size-4" aria-hidden="true" />{cmsValue("tools.page", "text_Back", "Back")}</Link></Button>
           <div className="flex items-center gap-2"><Button variant="outline" asChild><Link to={cmsValue("tools.page", "to_subscription", "/subscription")}>{cmsValue("tools.page", "text_Your_plan", "Your plan")}</Link></Button><AccountMenu /></div>
         </nav>

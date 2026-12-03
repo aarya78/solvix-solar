@@ -1673,8 +1673,7 @@ const editorialDefaults = {
     "text_Loading_account": "Loading account…",
     "text_Loading_plan": "Loading plan…",
     "text_Loading_panel_designer": "Loading panel designer…",
-    "text_Loading_tools": "Loading tools…",
-    "text_Loading_workspace": "Loading workspace…"
+    "text_Loading_tools": "Loading tools…"
   },
   "account.accountMenu": {
     "to_login": "/login",

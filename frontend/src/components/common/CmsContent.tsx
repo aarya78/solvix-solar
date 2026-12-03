@@ -14,7 +14,6 @@ export function CmsContent({ children }: { children: (version: number) => ReactN
   const version = useSyncExternalStore(subscribeCms, cmsVersion, cmsVersion)
   const { pathname } = useLocation()
   useEffect(() => {
-    if (pathname.startsWith('/admin')) return
     let active = true
     const controller = new AbortController()
     const load = async () => {
@@ -55,7 +54,6 @@ export function CmsContent({ children }: { children: (version: number) => ReactN
     }
   }, [pathname])
   useEffect(() => {
-    if (pathname.startsWith('/admin')) return
     const page =
       (
         {

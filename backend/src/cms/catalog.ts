@@ -72,7 +72,7 @@ export const friendly = (value: string) => {
     .replace(/^./, (c) => c.toUpperCase())
 }
 
-// One descriptor drives server validation and admin fields; the generated defaults
+// Shared descriptors validate public content; the generated defaults
 // carry a concrete TypeScript type for every registered block.
 function describe(samples: unknown[], name: string): FieldSchema {
   const first = samples.find((v) => v !== undefined)
@@ -261,64 +261,4 @@ export function validateBlock(key: string, value: unknown) {
 export function resolveBlock<K extends BlockKey>(key: K, value: unknown): ContentBlocks[K] {
   const result = validateBlock(key, value)
   return (result.success ? result.data : contentDefaults[key]) as ContentBlocks[K]
-}
-export function blockPage(key: string): string {
-  if(key.startsWith('calculator.')||key==='panel.settings')return key.includes('panelAdvanced')?'/panel-designer':'/tools'
-  if (key.startsWith('contact.') || key === 'home.contact') return '/contact'
-  if (key.startsWith('seo.'))
-    return (
-      (
-        {
-          home: '/',
-          contact: '/contact',
-          login: '/login',
-          account: '/account',
-          subscription: '/subscription',
-          tools: '/tools',
-          panelDesigner: '/panel-designer',
-          notFound: '/not-found',
-        } as Record<string, string>
-      )[key.slice(4)] ?? '/'
-    )
-  for (const page of ['login', 'account', 'subscription', 'tools', 'panelDesigner', 'notFound'])
-    if (key.startsWith(`${page}.`))
-      return (
-        ({ panelDesigner: '/panel-designer', notFound: '/not-found' } as Record<string, string>)[
-          page
-        ] ?? `/${page}`
-      )
-  if (/^(tools|designer)\.|^home\.(calculator|panelDesigner)/.test(key)) return '/tools'
-  if (key.startsWith('home.'))
-    return `/#${({ serviceRequest: 'service-request', pricing: 'pricing' } as Record<string, string>)[key.slice(5)] ?? key.slice(5)}`
-  return '/'
-}
-export const blockName = (key: string) =>
-  key
-    .split('.')
-    .map((part) => (part === 'seo' ? 'SEO' : friendly(part)))
-    .join(' · ')
-export function blockGroup(key: string) {
-  if(key.startsWith('calculator.')||key==='panel.settings')return 'Calculator & panel settings'
-  if (key === 'businesses.verticals' || key === 'home.businesses') return 'Businesses'
-  if (key === 'home.about') return 'About'
-  if (key === 'home.contact') return 'Contact'
-  if (['home.calculator', 'home.panelDesigner', 'site.panelDesignerText'].includes(key))
-    return 'Tools'
-  if (key === 'hero.slides' || key.startsWith('home.')) return 'Home'
-  return (
-    (
-      {
-        contact: 'Contact',
-        navigation: 'Navigation',
-        footer: 'Footer',
-        seo: 'SEO',
-        site: 'Site settings',
-        tools: 'Tools',
-        designer: 'Tools',
-        account: 'Account',
-        login: 'Account',
-        subscription: 'Account',
-      } as Record<string, string>
-    )[key.split('.')[0]!] ?? 'Site settings'
-  )
 }

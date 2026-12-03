@@ -52,11 +52,14 @@ with sync_playwright() as p:
         page.locator('#panel-designer').get_by_role('button', name='Submit · 5 credits', exact=True).click()
         expect(page.locator('#pd-summary')).to_have_value(re.compile(template['name']))
         assert len(submissions) == 1
+        page.get_by_role('button', name='Save this job', exact=True).click()
+        saved = page.evaluate("JSON.parse(localStorage.getItem('svx_pd_jobs'))")
+        assert len(saved) == 1 and saved[0]['name'] == template['name']
         for width in [390, 320]:
             page.set_viewport_size({'width': width, 'height': 844})
             templates.scroll_into_view_if_needed()
             expect(load).to_be_visible()
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), page.evaluate("({width:innerWidth, overflow:Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,60)}))})")
         page.locator('#pd-name').fill('Unsaved custom panel')
         page.once('dialog', lambda dialog: dialog.dismiss())
         load.click()

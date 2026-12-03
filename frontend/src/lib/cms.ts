@@ -6,15 +6,8 @@ import {
   type ContentBlocks,
 } from '../../../backend/src/cms/catalog'
 export {
-  blockFields,
-  blockKeys,
-  blockName,
-  blockPage,
-  blockGroup,
   contentDefaults,
-  validateBlock,
   type BlockKey,
-  type FieldSchema,
 } from '../../../backend/src/cms/catalog'
 
 let blocks: Partial<Record<BlockKey, unknown>> = {}

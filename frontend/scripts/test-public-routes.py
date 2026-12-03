@@ -1,5 +1,6 @@
 """Public routes/navigation and retired-route HTTP status; mocks every API request."""
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 from playwright.sync_api import expect, sync_playwright
@@ -46,6 +47,12 @@ with sync_playwright() as p:
                 expect(page.locator('main')).to_be_visible()
                 assert 'Solvix Group Workspace' not in page.locator('body').inner_text()
                 assert page.locator('a[href^="/admin"]').count() == 0
+                if path == '/panel-designer':
+                    page.locator('#pd-name').fill('Public advanced panel')
+                    page.locator('#pd-qty').fill('2')
+                    page.get_by_role('tab', name='WhatsApp', exact=True).click()
+                    expect(page.locator('textarea')).to_have_value(re.compile('Public advanced panel'))
+                    expect(page.locator('textarea')).to_have_value(re.compile('Qty 2'))
         page.goto(BASE, wait_until='networkidle')
         page.locator('footer').scroll_into_view_if_needed()
         hrefs = page.locator('#site-header a[href], footer a[href]').evaluate_all('links => links.map(link => link.getAttribute("href"))')
@@ -53,7 +60,7 @@ with sync_playwright() as p:
             target = urlparse(href)
             if target.scheme or target.netloc:
                 continue
-            assert target.path in paths or target.path.startswith('/assets/'), href
+            assert target.path == '' or target.path in paths or target.path.startswith('/assets/'), href
             if target.fragment and target.path in ('', '/'):
                 assert page.locator('[id="' + target.fragment + '"]').count() > 0, href
         for width in [390, 320]:
