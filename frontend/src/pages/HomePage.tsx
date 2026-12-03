@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { Navigate, useLocation } from 'react-router-dom'
 import { AskSolvix } from '@/components/layout/AskSolvix'
 import { Footer } from '@/components/layout/Footer'
@@ -29,9 +30,9 @@ export default function HomePage() {
   // is dropped from the page for them rather than hidden with CSS.
   const user = account.data?.user
   const showPricing = !user || !isPremium(user)
-  if (hash === '#calculator') return <Navigate to="/tools" replace />
-  if (hash === '#contact') return <Navigate to="/contact" replace />
-  if (hash === '#panel-designer') return <Navigate to="/tools?tab=panel-designer" replace />
+  if (hash === '#calculator') return <Navigate to={cmsValue("home.page", "to_tools", "/tools")} replace />
+  if (hash === '#contact') return <Navigate to={cmsValue("home.page", "to_contact", "/contact")} replace />
+  if (hash === '#panel-designer') return <Navigate to={cmsValue("home.page", "to_toolstabpaneldesigner", "/tools?tab=panel-designer")} replace />
 
   return (
     <>

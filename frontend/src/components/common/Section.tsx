@@ -28,7 +28,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn('section-y scroll-mt-[76px]', VARIANTS[variant], className)}
+      className={cn("section-y scroll-mt-[76px]", VARIANTS[variant], className)}
     >
       <div className="wrap">{children}</div>
     </section>

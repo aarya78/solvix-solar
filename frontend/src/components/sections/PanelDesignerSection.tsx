@@ -1,3 +1,4 @@
+import { cmsBlock, cmsValue, cmsTemplate } from '@/lib/cms'
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/api'
@@ -83,9 +84,9 @@ const BLANK: PanelState = {
   feeders: [],
 }
 
-const DEMO: PanelState = {
+function getDEMO(): PanelState { return {
   fields: {
-    name: 'SPDB-1 to 32 (example)',
+    name: cmsValue("home.panelDesigner", "name_SPDB1_to_32_example", "SPDB-1 to 32 (example)"),
     qty: '32',
     H: '800',
     W: '600',
@@ -110,6 +111,7 @@ const DEMO: PanelState = {
     { type: 'MCB', poles: 'SP', rating: 16, qty: 6 },
     { type: 'MCCB', poles: 'TPN', rating: 63, qty: 1 },
   ],
+}
 }
 
 const n = (v: string) => {
@@ -177,11 +179,11 @@ export function PanelDesignerSection() {
 
   /* --- getting-started checklist --- */
   const checklist = [
-    { k: 'size', label: 'Panel size', done: result.sizeOk },
-    { k: 'rate', label: 'Fabrication rate', done: input.fabRate > 0 },
-    { k: 'feed', label: 'Feeders', done: !!result.rec },
-    { k: 'price', label: 'Price', done: result.hasCost },
-    { k: 'save', label: 'First saved job', done: jobs.length > 0 },
+    { k: 'size', label: cmsValue("home.panelDesigner", "label_Panel_size", "Panel size"), done: result.sizeOk },
+    { k: 'rate', label: cmsValue("home.panelDesigner", "label_Fabrication_rate", "Fabrication rate"), done: input.fabRate > 0 },
+    { k: 'feed', label: cmsValue("home.panelDesigner", "label_Feeders", "Feeders"), done: !!result.rec },
+    { k: 'price', label: cmsValue("home.panelDesigner", "label_Price", "Price"), done: result.hasCost },
+    { k: 'save', label: cmsValue("home.panelDesigner", "label_First_saved_job", "First saved job"), done: jobs.length > 0 },
   ].map((c) => ({ ...c, done: isDemo && c.k !== 'save' ? false : c.done }))
 
   const allDone = checklist.every((c) => c.done)
@@ -194,34 +196,32 @@ export function PanelDesignerSection() {
     } catch {
       ok = false
     }
-    setCopied(ok ? 'Copied. Paste it in WhatsApp.' : 'Select the text above and copy it.')
+    setCopied(ok ? cmsValue("home.panelDesigner", "copied", "Copied. Paste it in WhatsApp.") : cmsValue("home.panelDesigner", "copyFallback", "Select the text above and copy it."))
     window.setTimeout(() => setCopied(''), 4000)
   }
 
   function onSave() {
     if (isDemo) {
-      setSavedMsg('The example panel isn’t saved. Tap “New job” to start your own.')
+      setSavedMsg(cmsValue("home.panelDesigner", "text_The_example_panel_isnt_saved", "The example panel isn’t saved. Tap “New job” to start your own."))
       return
     }
     const name =
       fields.name.trim() ||
-      `Panel ${fields.H || '?'}×${fields.W || '?'}×${fields.D || '?'}`
+      cmsTemplate("home.panelDesigner", "template_Panel_012", "Panel {0}×{1}×{2}", [fields.H || '?', fields.W || '?', fields.D || '?'])
 
     const res = save(name, state, jobId)
     if (res.full) {
       setSavedMsg(
         <>
-          You have {MAX_JOBS} saved jobs. Delete one to save this job, or{' '}
-          <a href="#pd-pro" className="font-semibold underline">
-            upgrade to Pro
-          </a>{' '}
-            to see the upcoming subscription.
-        </>,
+          {cmsValue("home.panelDesigner", "text_You_have", "You have ")}{MAX_JOBS} {cmsValue("home.panelDesigner", "text_saved_jobs_Delete_one_to", " saved jobs. Delete one to save this job, or")}{' '}
+          <a href={cmsValue("home.panelDesigner", "href_pdpro", "#pd-pro")} className="font-semibold underline">
+            {cmsValue("home.panelDesigner", "text_upgrade_to_Pro", "upgrade to Pro")}</a>{' '}
+            {cmsValue("home.panelDesigner", "text_to_see_the_upcoming_subscription", "to see the upcoming subscription.")}</>,
       )
       return
     }
     if (res.id) setJobId(res.id)
-    setSavedMsg(res.ok ? 'Saved.' : 'This browser blocked saving. Copy the summary instead.')
+    setSavedMsg(res.ok ? cmsValue("home.panelDesigner", "saved", "Saved.") : cmsValue("home.panelDesigner", "saveError", "This browser blocked saving. Copy the summary instead."))
     if (res.ok) window.setTimeout(() => setSavedMsg(''), 3000)
   }
 
@@ -241,21 +241,21 @@ export function PanelDesignerSection() {
     })
     setJobId(null)
     setIsDemo(false)
-    setSavedMsg(`Loaded “${job.name}”. Customise it, then save your own copy in this browser.`)
+    setSavedMsg(cmsTemplate("home.panelDesigner", "template_Loaded_0_Customise_it_then", "Loaded “{0}”. Customise it, then save your own copy in this browser.", [job.name]))
   }
 
   return (
     <div id="panel-designer">
       <div className="mx-auto max-w-[900px]">
-        <section aria-label="Published panel designs" className="mb-6 rounded-lg border border-line bg-soft p-5">
-          <h3 className="font-display text-lg font-semibold text-ink">Start from a Solvix panel design</h3>
-          <p className="mt-1 text-sm text-sub">Load a published template, then adjust its dimensions, feeders and costs for your job.</p>
+        <section aria-label={cmsValue("home.panelDesigner", "aria_label_Published_panel_designs", "Published panel designs")} className="mb-6 rounded-lg border border-line bg-soft p-5">
+          <h3 className="font-display text-lg font-semibold text-ink">{cmsValue("home.panelDesigner", "text_Start_from_a_Solvix_panel", "Start from a Solvix panel design")}</h3>
+          <p className="mt-1 text-sm text-sub">{cmsValue("home.panelDesigner", "text_Load_a_published_template_then", "Load a published template, then adjust its dimensions, feeders and costs for your job.")}</p>
           {templates.isPending ? (
-            <p role="status" className="mt-3 text-sm text-sub">Loading panel designs…</p>
+            <p role="status" className="mt-3 text-sm text-sub">{cmsValue("home.panelDesigner", "text_Loading_panel_designs", "Loading panel designs…")}</p>
           ) : templates.isError ? (
             <p role="status" className="mt-3 text-sm text-sub">
-              Published designs are unavailable. You can still design a panel below.{' '}
-              <Button variant="link" className="h-auto p-0" onClick={() => void templates.refetch()}>Retry</Button>
+              {cmsValue("home.panelDesigner", "text_Published_designs_are_unavailable_You", "Published designs are unavailable. You can still design a panel below.")}{' '}
+              <Button variant="link" className="h-auto p-0" onClick={() => void templates.refetch()}>{cmsValue("home.panelDesigner", "text_Retry", "Retry")}</Button>
             </p>
           ) : templates.data.items.length ? (
             <ul className="mt-4 divide-y divide-line">
@@ -263,13 +263,13 @@ export function PanelDesignerSection() {
                 <li key={job.publicId} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
                     <p className="font-display font-semibold text-ink">{job.name}</p>
-                    <p className="text-sm text-sub">{job.data.H} × {job.data.W} × {job.data.D} mm · {job.data.mount === 'wall' ? 'Wall-mounted' : 'Floor-standing'} · {job.data.feeders.length} feeder rows</p>
+                    <p className="text-sm text-sub">{job.data.H} {cmsValue("home.panelDesigner", "text_copy", " × ")}{job.data.W} {cmsValue("home.panelDesigner", "text_copy", " × ")}{job.data.D} {cmsValue("home.panelDesigner", "text_mm", " mm · ")}{job.data.mount === 'wall' ? cmsValue("home.panelDesigner", "text_Wallmounted", "Wall-mounted") : cmsValue("home.panelDesigner", "text_Floorstanding", "Floor-standing")} {cmsValue("home.panelDesigner", "text_copy2", " · ")}{job.data.feeders.length} {cmsValue("home.panelDesigner", "text_feeder_rows", " feeder rows")}</p>
                   </div>
-                  <Button variant="outline" onClick={() => loadTemplate(job)} aria-label={`Load design: ${job.name}`}>Load design</Button>
+                  <Button variant="outline" onClick={() => loadTemplate(job)} aria-label={cmsTemplate("home.panelDesigner", "template_Load_design_0", "Load design: {0}", [job.name])}>{cmsValue("home.panelDesigner", "text_Load_design", "Load design")}</Button>
                 </li>
               ))}
             </ul>
-          ) : <p className="mt-3 text-sm text-sub">No published designs yet. Start a new panel below.</p>}
+          ) : <p className="mt-3 text-sm text-sub">{cmsValue("home.panelDesigner", "text_No_published_designs_yet_Start", "No published designs yet. Start a new panel below.")}</p>}
         </section>
         {/* toolbar */}
         <div className="mb-4 flex flex-wrap items-center gap-2.5">
@@ -281,25 +281,23 @@ export function PanelDesignerSection() {
               setSavedMsg('')
             }}
           >
-            New job
-          </ToolButton>
+            {cmsValue("home.panelDesigner", "text_New_job", "New job")}</ToolButton>
           <ToolButton
             onClick={() => {
               setJobId(null)
               setIsDemo(true)
-              setState(DEMO)
+              setState(getDEMO())
               setSavedMsg('')
             }}
           >
-            Load example panel
-          </ToolButton>
+            {cmsValue("home.panelDesigner", "text_Load_example_panel", "Load example panel")}</ToolButton>
 
           <span className="flex-1" />
 
           <div
             className="inline-flex overflow-hidden rounded-full border-[1.5px] border-line bg-white"
             role="group"
-            aria-label="Help language"
+            aria-label={cmsValue("home.panelDesigner", "aria_label_Help_language", "Help language")}
           >
             {(['en', 'hi'] as const).map((l) => (
               <Button
@@ -313,23 +311,22 @@ export function PanelDesignerSection() {
                   lang === l ? 'bg-ink text-white' : 'text-ink',
                 )}
               >
-                {l === 'en' ? 'English' : 'Hinglish'}
+                {l === 'en' ? cmsValue("home.panelDesigner", "text_English", "English") : cmsValue("home.panelDesigner", "text_Hinglish", "Hinglish")}
               </Button>
             ))}
           </div>
 
-          <ToolButton href={`${CONTACT.whatsappUrl}?text=${encodeURIComponent('Hi Solvix, I need help with the Panel Designer.')}`}>
-            WhatsApp help
-          </ToolButton>
+          <ToolButton href={`${cmsBlock("contact.details", CONTACT).whatsappUrl}?text=${encodeURIComponent(cmsValue("home.panelDesigner", "text_Hi_Solvix_I_need_help", "Hi Solvix, I need help with the Panel Designer."))}`}>
+            {cmsValue("home.panelDesigner", "text_WhatsApp_help", "WhatsApp help")}</ToolButton>
         </div>
 
         <SubmitCalculation busy={submission.busy} error={submission.error} canRetry={submission.canRetry} onSubmit={() => void submission.submit()} />
-        {!submission.result && <p role="status" className="mb-5 text-sm text-sub">Enter your panel inputs below, then submit to see weight, recommendations, price and summary. Editing or saving inputs does not use credits.</p>}
+        {!submission.result && <p role="status" className="mb-5 text-sm text-sub">{cmsValue("home.panelDesigner", "text_Enter_your_panel_inputs_below", "Enter your panel inputs below, then submit to see weight, recommendations, price and summary. Editing or saving inputs does not use credits.")}</p>}
 
         {/* getting started checklist */}
         {!allDone && (
           <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-[#C9D6E8] bg-[#FAFCFF] px-3.5 py-3 text-[13.5px] text-sub">
-            <b className="mr-1 font-display text-ink">Getting started</b>
+            <b className="mr-1 font-display text-ink">{cmsValue("home.panelDesigner", "text_Getting_started", "Getting started")}</b>
             {checklist.map((c) => (
               <span
                 key={c.k}
@@ -356,16 +353,16 @@ export function PanelDesignerSection() {
         {/* name + quantity */}
         <div className="mb-3.5 rounded-xl border border-line bg-white p-[clamp(20px,3vw,30px)]">
           <div className="grid gap-3.5 sm:grid-cols-2">
-            <PdField id="pd-name" label="Panel name" topic="name" lang={lang}>
+            <PdField id="pd-name" label={cmsValue("home.panelDesigner", "label_Panel_name", "Panel name")} topic="name" lang={lang}>
               <Input
                 id="pd-name"
                 value={fields.name}
                 onChange={(e) => setField('name', e.target.value)}
-                placeholder="e.g. SPDB-1 to 32"
+                placeholder={cmsValue("home.panelDesigner", "placeholder_eg_SPDB1_to_32", "e.g. SPDB-1 to 32")}
                 className={pdInputClass}
               />
             </PdField>
-            <PdField id="pd-qty" label="Order quantity" topic="qty" lang={lang} unit="nos">
+            <PdField id="pd-qty" label={cmsValue("home.panelDesigner", "label_Order_quantity", "Order quantity")} topic="qty" lang={lang} unit="nos">
               <Input
                 id="pd-qty"
                 type="number"
@@ -381,13 +378,13 @@ export function PanelDesignerSection() {
         </div>
 
         {/* 1 — size */}
-        <StepCard id="pd-step-1" n={1} title="Panel size" demo={isDemo}>
+        <StepCard id="pd-step-1" n={1} title={cmsValue("home.panelDesigner", "title_Panel_size", "Panel size")} demo={isDemo}>
           <div className="grid grid-cols-3 gap-3.5">
             {(['H', 'W', 'D'] as const).map((k) => (
               <PdField
                 key={k}
                 id={`pd-${k}`}
-                label={{ H: 'Height', W: 'Width', D: 'Depth' }[k]}
+                label={{ H: cmsValue("home.panelDesigner", "H_Height", "Height"), W: cmsValue("home.panelDesigner", "W_Width", "Width"), D: cmsValue("home.panelDesigner", "D_Depth", "Depth") }[k]}
                 topic={k.toLowerCase()}
                 lang={lang}
                 unit="mm"
@@ -409,17 +406,17 @@ export function PanelDesignerSection() {
 
           <div className="mt-3.5 grid gap-3.5 sm:grid-cols-3">
             <PdSeg
-              label="Mounting"
+              label={cmsValue("home.panelDesigner", "label_Mounting", "Mounting")}
               topic="mount"
               lang={lang}
               value={mount}
               onChange={(v) => setState((s) => ({ ...s, mount: v }))}
               options={[
-                { value: 'wall', label: 'Wall' },
-                { value: 'floor', label: 'Floor' },
+                { value: 'wall', label: cmsValue("home.panelDesigner", "label_Wall", "Wall") },
+                { value: 'floor', label: cmsValue("home.panelDesigner", "label_Floor", "Floor") },
               ]}
             />
-            <PdField id="pd-t" label="Sheet thickness" topic="t" lang={lang} unit="mm">
+            <PdField id="pd-t" label={cmsValue("home.panelDesigner", "label_Sheet_thickness", "Sheet thickness")} topic="t" lang={lang} unit="mm">
               <Input
                 id="pd-t"
                 type="number"
@@ -431,7 +428,7 @@ export function PanelDesignerSection() {
                 className={cn(pdInputClass, 'pr-10')}
               />
             </PdField>
-            <PdField id="pd-doors" label="Doors" topic="doors" lang={lang}>
+            <PdField id="pd-doors" label={cmsValue("home.panelDesigner", "label_Doors", "Doors")} topic="doors" lang={lang}>
               <Select value={fields.doors} onValueChange={(value) => setField('doors', value)}>
                 <SelectTrigger id="pd-doors" className={pdInputClass}><SelectValue /></SelectTrigger>
                 <SelectContent>{['1', '2', '3', '4'].map((d) => <SelectItem key={d} value={d}>{d}</SelectItem>)}</SelectContent>
@@ -443,9 +440,9 @@ export function PanelDesignerSection() {
         </StepCard>
 
         {/* 2 — weight & fabrication */}
-        <StepCard id="pd-step-2" n={2} title="Weight & fabrication">
+        <StepCard id="pd-step-2" n={2} title={cmsValue("home.panelDesigner", "title_Weight_fabrication", "Weight & fabrication")}>
           <div className="grid gap-3.5 sm:grid-cols-2">
-            <PdField id="pd-wf" label="Wastage factor" topic="wf" lang={lang} unit="×">
+            <PdField id="pd-wf" label={cmsValue("home.panelDesigner", "label_Wastage_factor", "Wastage factor")} topic="wf" lang={lang} unit="×">
               <Input
                 id="pd-wf"
                 type="number"
@@ -459,15 +456,14 @@ export function PanelDesignerSection() {
             </PdField>
             <PdField
               id="pd-fab"
-              label="Fabrication rate"
+              label={cmsValue("home.panelDesigner", "label_Fabrication_rate", "Fabrication rate")}
               topic="fab"
               lang={lang}
               unit="₹/kg"
               badge={
                 input.fabRate <= 0 ? (
                   <span className="rounded-full bg-destructive px-2 py-0.5 font-display text-[11px] font-semibold tracking-[0.06em] text-white">
-                    Enter rate
-                  </span>
+                    {cmsValue("home.panelDesigner", "text_Enter_rate", "Enter rate")}</span>
                 ) : null
               }
             >
@@ -477,7 +473,7 @@ export function PanelDesignerSection() {
                 min={0}
                 step={1}
                 inputMode="decimal"
-                placeholder="e.g. 180"
+                placeholder={cmsValue("home.panelDesigner", "placeholder_eg_180", "e.g. 180")}
                 value={fields.fabRate}
                 onChange={(e) => setField('fabRate', e.target.value)}
                 className={cn(pdInputClass, 'pr-14')}
@@ -495,22 +491,19 @@ export function PanelDesignerSection() {
                     <tr key={r.label}>
                       <td className="border-b border-line py-2">{r.label}</td>
                       <td className="border-b border-line py-2 text-right font-display font-semibold text-ink tabular">
-                        {r.kg.toFixed(1)} kg
-                      </td>
+                        {r.kg.toFixed(1)} {cmsValue("home.panelDesigner", "text_kg", " kg")}</td>
                     </tr>
                   ))}
                   <tr>
-                    <td className="pt-3 font-bold text-ink">Net sheet weight</td>
+                    <td className="pt-3 font-bold text-ink">{cmsValue("home.panelDesigner", "text_Net_sheet_weight", "Net sheet weight")}</td>
                     <td className="pt-3 text-right font-display font-bold text-ink tabular">
-                      {result.net.toFixed(1)} kg
-                    </td>
+                      {result.net.toFixed(1)} {cmsValue("home.panelDesigner", "text_kg", " kg")}</td>
                   </tr>
                 </>
               ) : (
                 <tr>
                   <td className="py-2 text-sub">
-                    Enter your panel inputs, then submit to see the weight.
-                  </td>
+                    {cmsValue("home.panelDesigner", "text_Enter_your_panel_inputs_then", "Enter your panel inputs, then submit to see the weight.")}</td>
                   <td />
                 </tr>
               )}
@@ -519,25 +512,25 @@ export function PanelDesignerSection() {
 
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
             <PdOut
-              value={result.sizeOk ? `${result.billed.toFixed(1)} kg` : '—'}
-              label="Billed weight per panel"
+              value={result.sizeOk ? cmsTemplate("home.panelDesigner", "template_0_kg", "{0} kg", [result.billed.toFixed(1)]) : '—'}
+              label={cmsValue("home.panelDesigner", "label_Billed_weight_per_panel", "Billed weight per panel")}
             />
             <PdOut
               value={
                 result.sizeOk && !result.rateMissing
                   ? inr(result.fabCost)
                   : result.sizeOk
-                    ? 'Enter rate'
+                    ? cmsValue("home.panelDesigner", "text_Enter_rate", "Enter rate")
                     : '—'
               }
-              label="Fabrication cost per panel"
+              label={cmsValue("home.panelDesigner", "label_Fabrication_cost_per_panel", "Fabrication cost per panel")}
               highlight
             />
           </div>
         </StepCard>
 
         {/* 3 — feeders */}
-        <StepCard id="pd-step-3" n={3} title="Feeders">
+        <StepCard id="pd-step-3" n={3} title={cmsValue("home.panelDesigner", "title_Feeders", "Feeders")}>
           <FeederRows
             feeders={feeders}
             lang={lang}
@@ -545,7 +538,7 @@ export function PanelDesignerSection() {
           />
 
           <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-            <PdField id="pd-div" label="Diversity factor" topic="div" lang={lang}>
+            <PdField id="pd-div" label={cmsValue("home.panelDesigner", "label_Diversity_factor", "Diversity factor")} topic="div" lang={lang}>
               <Input
                 id="pd-div"
                 type="number"
@@ -558,14 +551,14 @@ export function PanelDesignerSection() {
               />
             </PdField>
             <PdSeg
-              label="Busbar material"
+              label={cmsValue("home.panelDesigner", "label_Busbar_material", "Busbar material")}
               topic="mat"
               lang={lang}
               value={material}
               onChange={(v) => setState((s) => ({ ...s, material: v }))}
               options={[
-                { value: 'al', label: 'Aluminium' },
-                { value: 'cu', label: 'Copper' },
+                { value: 'al', label: cmsValue("home.panelDesigner", "label_Aluminium", "Aluminium") },
+                { value: 'cu', label: cmsValue("home.panelDesigner", "label_Copper", "Copper") },
               ]}
             />
           </div>
@@ -576,52 +569,45 @@ export function PanelDesignerSection() {
             {result.rec ? (
               <>
                 <RecCard
-                  title={`Incomer: ${result.rec.incomer} A ${result.rec.kind}, ${result.rec.poles}`}
+                  title={cmsTemplate("home.panelDesigner", "template_Incomer_0_A_1_2", "Incomer: {0} A {1}, {2}", [result.rec.incomer, result.rec.kind, result.rec.poles])}
                 >
-                  Why: connected load {result.rec.connected.toFixed(0)} A per phase × diversity{' '}
-                  {input.diversity > 0 ? input.diversity : 1} = {result.rec.demand.toFixed(0)} A;
-                  largest outgoing {result.rec.largest.toFixed(0)} A. Next standard rating above
-                  both is {result.rec.incomer} A.
-                </RecCard>
+                  {cmsValue("home.panelDesigner", "text_Why_connected_load", "Why: connected load ")}{result.rec.connected.toFixed(0)} {cmsValue("home.panelDesigner", "text_A_per_phase_diversity", " A per phase × diversity")}{' '}
+                  {input.diversity > 0 ? input.diversity : 1} {cmsValue("home.panelDesigner", "text_copy3", " = ")}{result.rec.demand.toFixed(0)} {cmsValue("home.panelDesigner", "text_A_largest_outgoing", " A; largest outgoing ")}{result.rec.largest.toFixed(0)} {cmsValue("home.panelDesigner", "text_A_Next_standard_rating_above", " A. Next standard rating above both is ")}{result.rec.incomer} {cmsValue("home.panelDesigner", "text_A", " A.")}</RecCard>
 
                 {result.rec.bar ? (
                   <RecCard
-                    title={`Busbar: ${describeBusbar(result.rec.bar)} ${result.rec.materialName} per phase${
-                      result.rec.neutralBar
+                    title={cmsTemplate("home.panelDesigner", "template_Busbar_0_1_per_phase2", "Busbar: {0} {1} per phase{2}", [describeBusbar(result.rec.bar), result.rec.materialName, result.rec.neutralBar
                         ? `, neutral ${describeBusbar(result.rec.neutralBar)}`
-                        : ''
-                    }`}
+                        : ''])}
                   >
-                    Why: {result.rec.incomer} A ÷ {material === 'al' ? 0.8 : 1.6} A/mm² ={' '}
-                    {result.rec.area.toFixed(0)} mm² needed;{' '}
-                    {result.rec.bar.runs > 1 ? `${result.rec.bar.runs} runs of ` : ''}
-                    {result.rec.bar.w} × {result.rec.bar.t} gives {result.rec.bar.a} mm².
-                    {result.rec.neutralBar ? ' Neutral sized at half of phase.' : ''}
+                    {cmsValue("home.panelDesigner", "text_Why", "Why: ")}{result.rec.incomer} {cmsValue("home.panelDesigner", "text_A2", " A ÷ ")}{material === 'al' ? 0.8 : 1.6} {cmsValue("home.panelDesigner", "text_Amm", " A/mm² =")}{' '}
+                    {result.rec.area.toFixed(0)} {cmsValue("home.panelDesigner", "text_mm_needed", " mm² needed;")}{' '}
+                    {result.rec.bar.runs > 1 ? cmsTemplate("home.panelDesigner", "template_0_runs_of", "{0} runs of ", [result.rec.bar.runs]) : ''}
+                    {result.rec.bar.w} {cmsValue("home.panelDesigner", "text_copy", " × ")}{result.rec.bar.t} {cmsValue("home.panelDesigner", "text_gives", " gives ")}{result.rec.bar.a} {cmsValue("home.panelDesigner", "text_mm2", " mm².")}{result.rec.neutralBar ? cmsValue("home.panelDesigner", "text_Neutral_sized_at_half_of", " Neutral sized at half of phase.") : ''}
                   </RecCard>
                 ) : (
-                  <RecCard title="Busbar: special design needed">
-                    Above {result.rec.incomer} A, get the busbar designed for your enclosure.
-                  </RecCard>
+                  <RecCard title={cmsValue("home.panelDesigner", "title_Busbar_special_design_needed", "Busbar: special design needed")}>
+                    {cmsValue("home.panelDesigner", "text_Above", "Above ")}{result.rec.incomer} {cmsValue("home.panelDesigner", "text_A_get_the_busbar_designed", " A, get the busbar designed for your enclosure.")}</RecCard>
                 )}
               </>
             ) : (
-              <RecCard title="Incomer and busbar" muted>
-                {submission.result ? 'Add at least one feeder with a rating and submit again to get a suggested incomer and busbar.' : 'Submit your panel inputs to see the suggested incomer and busbar.'}
+              <RecCard title={cmsValue("home.panelDesigner", "title_Incomer_and_busbar", "Incomer and busbar")} muted>
+                {submission.result ? cmsValue("home.panelDesigner", "text_Add_at_least_one_feeder", "Add at least one feeder with a rating and submit again to get a suggested incomer and busbar.") : cmsValue("home.panelDesigner", "text_Submit_your_panel_inputs_to", "Submit your panel inputs to see the suggested incomer and busbar.")}
               </RecCard>
             )}
           </div>
         </StepCard>
 
         {/* 4 — price */}
-        <StepCard id="pd-step-4" n={4} title="Quick price">
+        <StepCard id="pd-step-4" n={4} title={cmsValue("home.panelDesigner", "title_Quick_price", "Quick price")}>
           <div className="grid gap-3.5 sm:grid-cols-3">
             {(
               [
-                ['busbar', 'Busbar', 'cbus'],
-                ['wiring', 'Wiring', 'cwire'],
-                ['switchgear', 'Switchgear', 'csw'],
-                ['accessories', 'Accessories', 'cacc'],
-                ['labour', 'Labour', 'clab'],
+                ['busbar', cmsValue("home.panelDesigner", "text_Busbar", "Busbar"), 'cbus'],
+                ['wiring', cmsValue("home.panelDesigner", "text_Wiring", "Wiring"), 'cwire'],
+                ['switchgear', cmsValue("home.panelDesigner", "text_Switchgear", "Switchgear"), 'csw'],
+                ['accessories', cmsValue("home.panelDesigner", "text_Accessories", "Accessories"), 'cacc'],
+                ['labour', cmsValue("home.panelDesigner", "text_Labour", "Labour"), 'clab'],
               ] as const
             ).map(([key, label, topic]) => (
               <PdField
@@ -639,7 +625,7 @@ export function PanelDesignerSection() {
                   min={0}
                   step={1}
                   inputMode="decimal"
-                  placeholder="0"
+                  placeholder={cmsValue("home.panelDesigner", "placeholder_0", "0")}
                   value={fields[key]}
                   onChange={(e) => setField(key, e.target.value)}
                   className={cn(pdInputClass, 'pl-7')}
@@ -649,7 +635,7 @@ export function PanelDesignerSection() {
 
             <PdField
               id="pd-fabcost"
-              label="Fabrication (from step 2)"
+              label={cmsValue("home.panelDesigner", "label_Fabrication_from_step_2", "Fabrication (from step 2)")}
               lang={lang}
               unit="₹"
               unitSide="start"
@@ -665,7 +651,7 @@ export function PanelDesignerSection() {
           </div>
 
           <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
-            <PdField id="pd-profit" label="Profit" topic="profit" lang={lang} unit="%">
+            <PdField id="pd-profit" label={cmsValue("home.panelDesigner", "label_Profit", "Profit")} topic="profit" lang={lang} unit="%">
               <Input
                 id="pd-profit"
                 type="number"
@@ -677,7 +663,7 @@ export function PanelDesignerSection() {
                 className={cn(pdInputClass, 'pr-10')}
               />
             </PdField>
-            <PdField id="pd-gst" label="GST" topic="gst" lang={lang} unit="%">
+            <PdField id="pd-gst" label={cmsValue("home.panelDesigner", "label_GST", "GST")} topic="gst" lang={lang} unit="%">
               <Input
                 id="pd-gst"
                 type="number"
@@ -696,36 +682,34 @@ export function PanelDesignerSection() {
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
             <PdOut
               value={result.hasCost ? inr(result.cost) : '—'}
-              label="Your cost per panel (internal)"
+              label={cmsValue("home.panelDesigner", "label_Your_cost_per_panel_internal", "Your cost per panel (internal)")}
             />
             <PdOut
               value={result.hasCost ? inr(result.sell) : '—'}
-              label="Selling price per panel, before GST"
+              label={cmsValue("home.panelDesigner", "label_Selling_price_per_panel_before", "Selling price per panel, before GST")}
             />
             <PdOut
               value={result.hasCost ? inr(result.withGst) : '—'}
-              label={`Selling price per panel, with ${input.gstPct}% GST`}
+              label={cmsTemplate("home.panelDesigner", "template_Selling_price_per_panel_with", "Selling price per panel, with {0}% GST", [input.gstPct])}
               highlight
             />
             <PdOut
               value={result.hasCost ? inr(result.total) : '—'}
-              label={`Total for ${qty} panel${qty > 1 ? 's' : ''}, with GST`}
+              label={cmsTemplate("home.panelDesigner", "template_Total_for_0_panel1_with", "Total for {0} panel{1}, with GST", [qty, qty > 1 ? 's' : ''])}
               highlight
             />
           </div>
 
           {result.hasCost && result.rateMissing && (
             <p className="mt-3 rounded-lg bg-[#FDEDED] px-3 py-2.5 text-[13.5px] text-[#7A1F1F]">
-              Fabrication rate is missing in step 2, so this price leaves out fabrication cost.
-            </p>
+              {cmsValue("home.panelDesigner", "text_Fabrication_rate_is_missing_in", "Fabrication rate is missing in step 2, so this price leaves out fabrication cost.")}</p>
           )}
         </StepCard>
 
         {/* 5 — summary */}
-        {submission.result && <StepCard id="pd-step-5" n={5} title="WhatsApp summary">
+        {submission.result && <StepCard id="pd-step-5" n={5} title={cmsValue("home.panelDesigner", "title_WhatsApp_summary", "WhatsApp summary")}>
           <label htmlFor="pd-summary" className="sr-only">
-            Summary to send
-          </label>
+            {cmsValue("home.panelDesigner", "text_Summary_to_send", "Summary to send")}</label>
           <Textarea
             id="pd-summary"
             readOnly
@@ -734,25 +718,21 @@ export function PanelDesignerSection() {
           />
           <div className="mt-3 flex flex-wrap items-center gap-2.5">
             <ToolButton primary onClick={copySummary}>
-              Copy summary
-            </ToolButton>
+              {cmsValue("home.panelDesigner", "text_Copy_summary", "Copy summary")}</ToolButton>
             <ToolButton href={`https://wa.me/?text=${encodeURIComponent(summary)}`}>
-              Open in WhatsApp
-            </ToolButton>
+              {cmsValue("home.panelDesigner", "text_Open_in_WhatsApp", "Open in WhatsApp")}</ToolButton>
             <span className="text-[13.5px] text-[#14532D]" aria-live="polite">
               {copied}
             </span>
           </div>
           <p className="mt-2.5 text-[13px] text-sub">
-            Your costs and profit never appear in this summary.
-          </p>
+            {cmsValue("home.panelDesigner", "text_Your_costs_and_profit_never", "Your costs and profit never appear in this summary.")}</p>
         </StepCard>}
 
         {/* 6 — saved jobs */}
-        <StepCard id="pd-step-6" n={6} title="Saved jobs">
+        <StepCard id="pd-step-6" n={6} title={cmsValue("home.panelDesigner", "title_Saved_jobs", "Saved jobs")}>
           <p className="-mt-3 mb-3 text-[15px] text-sub">
-            ({jobs.length} of {MAX_JOBS})
-          </p>
+            {cmsValue("home.panelDesigner", "text_copy4", "(")}{jobs.length} {cmsValue("home.panelDesigner", "text_of", " of ")}{MAX_JOBS}{cmsValue("home.panelDesigner", "text_copy5", ")")}</p>
 
           <div className="grid gap-2">
             {jobs.length ? (
@@ -764,13 +744,13 @@ export function PanelDesignerSection() {
                   <span className="min-w-0 flex-1">
                     <b className="font-display text-ink">{j.name}</b>
                     <small className="block text-[12.5px] text-sub">
-                      Saved{' '}
+                      {cmsValue("home.panelDesigner", "text_Saved", "Saved")}{' '}
                       {new Date(j.saved).toLocaleDateString('en-IN', {
                         day: 'numeric',
                         month: 'short',
                         year: 'numeric',
                       })}
-                      {j.id === jobId ? ' · open now' : ''}
+                      {j.id === jobId ? cmsValue("home.panelDesigner", "text_open_now", " · open now") : ''}
                     </small>
                   </span>
                   <ToolButton
@@ -783,31 +763,26 @@ export function PanelDesignerSection() {
                       document.getElementById('pd-step-1')?.scrollIntoView({ behavior: 'smooth' })
                     }}
                   >
-                    Open
-                  </ToolButton>
+                    {cmsValue("home.panelDesigner", "text_Open", "Open")}</ToolButton>
                   <ToolButton small danger onClick={() => remove(j.id)}>
-                    Delete
-                  </ToolButton>
+                    {cmsValue("home.panelDesigner", "text_Delete", "Delete")}</ToolButton>
                 </div>
               ))
             ) : (
               <div className="rounded-lg border border-dashed border-line p-3.5 text-sm text-sub">
-                No saved jobs yet. Fill in a panel and tap “Save this job”.
-              </div>
+                {cmsValue("home.panelDesigner", "text_No_saved_jobs_yet_Fill", "No saved jobs yet. Fill in a panel and tap “Save this job”.")}</div>
             )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2.5">
             <ToolButton primary onClick={onSave}>
-              Save this job
-            </ToolButton>
+              {cmsValue("home.panelDesigner", "text_Save_this_job", "Save this job")}</ToolButton>
             <span className="text-[13.5px] text-[#14532D]" aria-live="polite">
               {savedMsg}
             </span>
           </div>
           <p className="mt-2.5 text-[13px] text-sub">
-            Jobs are saved in this browser on this device.
-          </p>
+            {cmsValue("home.panelDesigner", "text_Jobs_are_saved_in_this", "Jobs are saved in this browser on this device.")}</p>
         </StepCard>
 
         <ProUpgrade />

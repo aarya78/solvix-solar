@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import type { ReactNode } from 'react'
 import { MoreLink } from '@/components/common/MoreLink'
 import { Picture } from '@/components/common/Picture'
@@ -15,64 +16,73 @@ type Impact = {
   alt: string
 }
 
-const IMPACTS: Impact[] = [
+function getIMPACTS(): Impact[] {
+  const cards = cmsValue("home.impact", 'cards', [
   {
-    tag: 'Clean Energy',
-    kicker: 'Rooftop & commercial solar',
-    stat: (
-      <>
-        <b className="font-bold">250+</b> households
-        <br />
-        and <b className="font-bold">~1 MW</b> installed
-      </>
-    ),
-    description:
-      'Residential and commercial solar plants across Chhattisgarh, built as EPC partner under PM Surya Ghar, PM Suryoday and CSPDCL.',
-    link: { label: 'See what solar can save you', href: '/tools' },
-    photo: 'scene_solar',
-    alt: 'Ground-mounted solar plant at sunrise',
+    "tag": "Clean Energy",
+    "kicker": "Rooftop & commercial solar",
+    "description": "Residential and commercial solar plants across Chhattisgarh, built as EPC partner under PM Surya Ghar, PM Suryoday and CSPDCL.",
+    "link": {
+      "label": "See what solar can save you",
+      "href": "/tools"
+    },
+    "photo": "scene_solar",
+    "alt": "Ground-mounted solar plant at sunrise",
+    "stats": {
+      "strong": "250+",
+      "after": " households",
+      "secondPrefix": "and ",
+      "secondStrong": "~1 MW",
+      "secondAfter": " installed"
+    }
   },
   {
-    tag: 'Research',
-    kicker: 'Peer-reviewed engineering',
-    stat: (
-      <>
-        <b className="font-bold">2</b> published
-        <br />
-        research papers
-      </>
-    ),
-    description:
-      'On cooling lithium-ion batteries and solar PV panels — the two biggest levers on plant life in Indian heat.',
-    link: { label: 'Read our research', href: '#research' },
-    photo: 'scene_bess',
-    alt: 'Battery energy storage containers',
+    "tag": "Research",
+    "kicker": "Peer-reviewed engineering",
+    "description": "On cooling lithium-ion batteries and solar PV panels — the two biggest levers on plant life in Indian heat.",
+    "link": {
+      "label": "Read our research",
+      "href": "#research"
+    },
+    "photo": "scene_bess",
+    "alt": "Battery energy storage containers",
+    "stats": {
+      "strong": "2",
+      "after": " published",
+      "secondPrefix": "research papers",
+      "secondStrong": "",
+      "secondAfter": ""
+    }
   },
   {
-    tag: 'Industry',
-    kicker: 'Trusted by business',
-    stat: (
-      <>
-        <b className="font-bold">11+</b> corporate
-        <br />
-        clients served
-      </>
-    ),
-    description:
-      'Panels, power equipment, lighting and software for manufacturers, hotels and businesses across the region.',
-    link: { label: 'See our clients', href: '#clients' },
-    photo: 'scene_industrial',
-    alt: 'Engineers reviewing a factory rooftop solar installation',
-  },
-]
+    "tag": "Industry",
+    "kicker": "Trusted by business",
+    "description": "Panels, power equipment, lighting and software for manufacturers, hotels and businesses across the region.",
+    "link": {
+      "label": "See our clients",
+      "href": "#clients"
+    },
+    "photo": "scene_industrial",
+    "alt": "Engineers reviewing a factory rooftop solar installation",
+    "stats": {
+      "strong": "11+",
+      "after": " corporate",
+      "secondPrefix": "clients served",
+      "secondStrong": "",
+      "secondAfter": ""
+    }
+  }
+])
+  return cards.map(card => ({ ...card, stat: <><b className="font-bold">{card.stats.strong}</b> {card.stats.after}<br />{card.stats.secondPrefix}{card.stats.secondStrong && <b className="font-bold">{card.stats.secondStrong}</b>}{card.stats.secondAfter && <> {card.stats.secondAfter}</>}</> }))
+}
 
 export function ImpactSection() {
   return (
     <Section id="impact">
-      <SectionHeading eyebrow="Impact" title={['For a ', 'sustainable tomorrow.']} />
+      <SectionHeading eyebrow={cmsValue("home.impact", "eyebrow_Impact", "Impact")} title={[cmsValue("home.impact", "text_For_a", "For a "), cmsValue("home.impact", "text_sustainable_tomorrow", "sustainable tomorrow.")]} />
 
       <div className="grid gap-[clamp(48px,6vw,88px)]">
-        {IMPACTS.map((item, i) => (
+        {getIMPACTS().map((item, i) => (
           <Reveal
             key={item.tag}
             className="grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-2"
@@ -80,9 +90,7 @@ export function ImpactSection() {
           >
             {/* Alternate sides so the eye zig-zags down the column. */}
             <div
-              className={`aspect-[16/10] overflow-hidden rounded-lg ${
-                i % 2 === 1 ? 'md:order-2' : ''
-              }`}
+              className={`aspect-[16/10] overflow-hidden rounded-lg ${i % 2 === 1 ? 'md:order-2' : ''}`}
             >
               <Picture
                 name={item.photo}

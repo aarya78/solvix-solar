@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { Search, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { searchSite } from '@/data/searchIndex'
@@ -46,27 +47,26 @@ export function SearchOverlay({ open, onClose }: Props) {
       className="fixed inset-0 z-70 bg-white/98 pt-[calc(env(safe-area-inset-top,0px)+90px)] backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="Search Solvix"
+      aria-label={cmsValue("site.search", "aria_label_Search_Solvix", "Search Solvix")}
     >
       <div className="wrap">
         <div className="flex items-center gap-3.5 border-b-2 border-ink pb-3.5">
           <Search className="size-[22px] shrink-0 text-ink" aria-hidden="true" />
           <label htmlFor="site-search" className="sr-only">
-            Search Solvix
-          </label>
+            {cmsValue("site.search", "text_Search_Solvix", "Search Solvix")}</label>
           <input
             ref={inputRef}
             id="site-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search solar, panels, street lights, AMC…"
+            placeholder={cmsValue("site.search", "placeholder_Search_solar_panels_street_lights", "Search solar, panels, street lights, AMC…")}
             autoComplete="off"
             className="min-w-0 flex-1 bg-transparent font-display text-[clamp(22px,3vw,36px)] font-light text-ink outline-none placeholder:text-sub/60"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={cmsValue("site.search", "aria_label_Close_search", "Close search")}
             className="grid size-[42px] shrink-0 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink"
           >
             <X className="size-[22px]" aria-hidden="true" />
@@ -90,8 +90,7 @@ export function SearchOverlay({ open, onClose }: Props) {
 
         {query.trim().length >= 2 && results.length === 0 && (
           <p className="mt-6 text-sub">
-            Nothing matched “{query.trim()}”. Try “solar”, “battery”, “panel” or “AMC”.
-          </p>
+            {cmsValue("site.search", "text_Nothing_matched", "Nothing matched “")}{query.trim()}{cmsValue("site.search", "text_Try_solar_battery_panel_or", "”. Try “solar”, “battery”, “panel” or “AMC”.")}</p>
         )}
       </div>
     </div>

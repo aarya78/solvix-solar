@@ -1,3 +1,4 @@
+import { cmsValue, publicMessage } from '@/lib/cms'
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiBase, ApiError } from '@/lib/api'
@@ -17,7 +18,7 @@ export async function accountRequest<T>(path: string, body?: unknown, csrfToken?
   })
   if (!response.ok) {
     const data = await response.json().catch(() => ({}))
-    throw new ApiError(data.error ?? 'Account service is unavailable. Please retry.', response.status)
+    throw new ApiError(publicMessage(data.error ?? cmsValue("site.messages", "accountError", "Account service is unavailable. Please retry.")), response.status)
   }
   return response.status === 204 ? undefined as T : response.json()
 }

@@ -26,18 +26,19 @@ export function Picture({
   sizes,
 }: Props) {
   const base = `/assets/web/${name}`
+  const direct = /^(?:\/|https?:\/\/)/.test(name)
 
   return (
     <picture className={className}>
-      <source srcSet={`${base}.avif`} type="image/avif" sizes={sizes} />
-      <source srcSet={`${base}.webp`} type="image/webp" sizes={sizes} />
+      {!direct && <source srcSet={`${base}.avif`} type="image/avif" sizes={sizes} />}
+      {!direct && <source srcSet={`${base}.webp`} type="image/webp" sizes={sizes} />}
       <img
-        src={`${base}.jpg`}
+        src={direct ? name : `${base}.jpg`}
         alt={alt}
         loading={priority ? 'eager' : loading}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : undefined}
-        className={cn('size-full object-cover', imgClassName)}
+        className={cn("size-full object-cover", imgClassName)}
       />
     </picture>
   )

@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { ApiError } from '@/lib/api'
@@ -29,7 +30,7 @@ export function useToolSubmission<T>(tool: 'solar' | 'wind' | 'battery' | 'panel
       setRetryKey('')
       retry.current = null
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Submission failed. Please retry.')
+      setError(failure instanceof Error ? failure.message : cmsValue("site.messages", "submissionError", "Submission failed. Please retry."))
       setRetryKey(!(failure instanceof ApiError) || failure.status >= 500 ? key : '')
       if (failure instanceof ApiError && [401, 402, 403].includes(failure.status)) void account.refetch()
       if (failure instanceof ApiError && failure.status === 409) retry.current = null

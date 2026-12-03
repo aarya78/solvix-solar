@@ -1,3 +1,4 @@
+import { cmsBlock, cmsValue } from '@/lib/cms'
 import { ChevronDown, Menu } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MegaPanel } from "@/components/layout/MegaPanel";
@@ -183,14 +184,14 @@ export function Header() {
           {/* Brand */}
           <a
             href={homeHref("#top")}
-            aria-label="Solvix Group home"
+            aria-label={cmsValue("navigation.labels", "aria_label_Solvix_Group_home", "Solvix Group home")}
             data-header-item
             data-header-brand
             className="flex items-center gap-3 self-center text-ink no-underline"
           >
             <img
-              src="/assets/logo/logo.png"
-              alt=""
+              src={cmsValue("site.logo", "headerImage", "/assets/logo/logo.png")}
+              alt={cmsValue("navigation.labels", "alt_copy", "")}
               width={44}
               height={46}
               className="logo-flicker h-[46px] w-full object-contain"
@@ -201,9 +202,9 @@ export function Header() {
           <nav
             data-header-item
             className="hidden h-full items-stretch gap-1 xl:flex"
-            aria-label="Main"
+            aria-label={cmsValue("navigation.labels", "aria_label_Main", "Main")}
           >
-            {MEGA_MENUS.map((menu) => {
+            {cmsBlock("navigation.megaMenus", MEGA_MENUS).map((menu) => {
               const isOpen = openMenu === menu.id;
               return (
                 <div key={menu.id} className="flex items-stretch">
@@ -235,7 +236,7 @@ export function Header() {
               );
             })}
 
-            {NAV_LINKS.map((link) => (
+            {cmsBlock("navigation.links", NAV_LINKS).map((link) => (
               <a
                 key={link.href}
                 href={homeHref(link.href)}
@@ -258,7 +259,7 @@ export function Header() {
               <SheetTrigger asChild>
                 <button
                   type="button"
-                  aria-label="Open menu"
+                  aria-label={cmsValue("navigation.labels", "aria_label_Open_menu", "Open menu")}
                   className="grid size-[42px] cursor-pointer place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink xl:hidden"
                 >
                   <Menu className="size-[22px]" aria-hidden="true" />
@@ -268,25 +269,23 @@ export function Header() {
                 side="right"
                 className="w-full max-w-sm overflow-y-auto"
               >
-                <SheetTitle className="sr-only">Menu</SheetTitle>
+                <SheetTitle className="sr-only">{cmsValue("navigation.labels", "text_Menu", "Menu")}</SheetTitle>
                 <div className="flex items-center gap-3 border-b border-line px-6 pt-5 pb-5">
                   <img
-                    src="/assets/logo.png"
-                    alt=""
+                    src={cmsValue("site.logo", "markImage", "/assets/logo.png")}
+                    alt={cmsValue("navigation.labels", "alt_copy", "")}
                     width={38}
                     height={40}
                     className="h-10 w-[38px] object-contain"
                   />
                   <span>
                     <b className="block font-display text-[17px] leading-[1.05] font-bold tracking-[0.14em] text-ink">
-                      SOLVIX
-                    </b>
+                      {cmsValue("navigation.labels", "text_SOLVIX", "SOLVIX")}</b>
                     <small className="text-[10px] font-semibold tracking-[0.2em] text-sub">
-                      GROUP
-                    </small>
+                      {cmsValue("navigation.labels", "text_GROUP", "GROUP")}</small>
                   </span>
                 </div>
-                <nav className="grid px-6 pt-2 pb-10" aria-label="Mobile">
+                <nav className="grid px-6 pt-2 pb-10" aria-label={cmsValue("navigation.labels", "aria_label_Mobile", "Mobile")}>
                   <Button
                     asChild
                     variant="outline"
@@ -296,7 +295,7 @@ export function Header() {
                       to={account.data?.user ? "/account" : "/login"}
                       onClick={() => setDrawerOpen(false)}
                     >
-                      {account.data?.user ? "My account" : "Register / Login"}
+                      {account.data?.user ? cmsValue("navigation.labels", "text_My_account", "My account") : cmsValue("navigation.labels", "text_Register_Login", "Register / Login")}
                     </Link>
                   </Button>
                   {account.data?.user && (
@@ -305,9 +304,8 @@ export function Header() {
                       variant="outline"
                       className="mt-2 rounded-full"
                     >
-                      <Link to="/tools" onClick={() => setDrawerOpen(false)}>
-                        Engineering tools
-                      </Link>
+                      <Link to={cmsValue("navigation.labels", "to_tools", "/tools")} onClick={() => setDrawerOpen(false)}>
+                        {cmsValue("navigation.labels", "text_Engineering_tools", "Engineering tools")}</Link>
                     </Button>
                   )}
                   {account.data?.user &&
@@ -318,15 +316,14 @@ export function Header() {
                         className="mt-2 rounded-full"
                       >
                         <Link
-                          to="/panel-designer"
+                          to={cmsValue("navigation.labels", "to_paneldesigner", "/panel-designer")}
                           onClick={() => setDrawerOpen(false)}
                         >
-                          Panel designer
-                        </Link>
+                          {cmsValue("navigation.labels", "text_Panel_designer", "Panel designer")}</Link>
                       </Button>
                     )}
                   <div className="mb-4" />
-                  {MOBILE_LINKS.map((link) => (
+                  {cmsBlock("navigation.mobileLinks", MOBILE_LINKS).map((link) => (
                     <a
                       key={link.href + link.label}
                       href={homeHref(link.href)}
@@ -343,7 +340,7 @@ export function Header() {
           </div>
         </div>
 
-        {MEGA_MENUS.map((menu) => (
+        {cmsBlock("navigation.megaMenus", MEGA_MENUS).map((menu) => (
           <MegaPanel
             key={menu.id}
             menu={menu}

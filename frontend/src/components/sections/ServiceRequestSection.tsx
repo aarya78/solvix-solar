@@ -1,3 +1,4 @@
+import { cmsBlock, cmsValue, cmsTemplate } from '@/lib/cms'
 "use client"
 
 import { useEffect, useState, type FormEvent } from 'react'
@@ -14,20 +15,21 @@ import { Textarea } from '@/components/ui/textarea'
 import { CONTACT } from '@/data/navigation'
 import {
   CUSTOMER_TYPE,
-  SERVICE_FORMS,
+  getSERVICE_FORMS,
   URGENCY,
   type ServiceKind,
 } from '@/data/serviceRequest'
 import { api, type SubmissionReceipt } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
-const SERVICES: { id: ServiceKind; label: string }[] = [
-  { id: 'solar', label: 'Solar' },
-  { id: 'electrical', label: 'Electrical' },
-  { id: 'electronics', label: 'Electronics & Lighting' },
-  { id: 'bess', label: 'Battery / BESS' },
-  { id: 'wind', label: 'Wind / Hybrid' },
+function getSERVICES(): { id: ServiceKind; label: string }[] { return [
+  { id: 'solar', label: cmsValue("home.serviceRequest", "label_Solar", "Solar") },
+  { id: 'electrical', label: cmsValue("home.serviceRequest", "label_Electrical", "Electrical") },
+  { id: 'electronics', label: cmsValue("home.serviceRequest", "label_Electronics_Lighting", "Electronics & Lighting") },
+  { id: 'bess', label: cmsValue("home.serviceRequest", "label_Battery_BESS", "Battery / BESS") },
+  { id: 'wind', label: cmsValue("home.serviceRequest", "label_Wind_Hybrid", "Wind / Hybrid") },
 ]
+}
 
 export function ServiceRequestSection() {
   const [service, setService] = useState<ServiceKind>('solar')
@@ -36,7 +38,7 @@ export function ServiceRequestSection() {
   const [pending, setPending] = useState(false)
   const [sent, setSent] = useState<{ ref: string; url: string } | null>(null)
 
-  const form = SERVICE_FORMS[service]
+  const form = getSERVICE_FORMS()[service]
 
   // The "Book solar service →" links in the Services section carry a
   // data-service attribute; clicking one should preselect that service here.
@@ -44,7 +46,7 @@ export function ServiceRequestSection() {
     const onClick = (e: MouseEvent) => {
       const link = (e.target as HTMLElement | null)?.closest('[data-service]')
       const kind = link?.getAttribute('data-service') as ServiceKind | undefined
-      if (kind && kind in SERVICE_FORMS) {
+      if (kind && kind in getSERVICE_FORMS()) {
         setService(kind)
         setDetails({})
       }
@@ -63,8 +65,8 @@ export function ServiceRequestSection() {
     const name = get('name')
     const phone = get('phone')
     if (!name || !phone) {
-      setError('Please enter your name and phone number.')
-      toast.error('Please enter your name and phone number.')
+      setError(cmsValue("home.serviceRequest", "text_Please_enter_your_name_and", "Please enter your name and phone number."))
+      toast.error(cmsValue("home.serviceRequest", "text_Please_enter_your_name_and", "Please enter your name and phone number."))
       return
     }
     setError('')
@@ -87,39 +89,39 @@ export function ServiceRequestSection() {
         message: get('message'),
       })
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Could not save your request. Please try again.'
+      const message = err instanceof Error ? err.message : cmsValue("home.serviceRequest", "saveError", "Could not save your request. Please try again.")
       setError(message)
-      toast.error('Service request not saved', { description: message })
+      toast.error(cmsValue("home.serviceRequest", "text_Service_request_not_saved", "Service request not saved"), { description: message })
       return
     } finally {
       setPending(false)
     }
     const { ref } = receipt
-    const lines = [`*Service request ${ref}*`, `Service: ${form.name}`]
+    const lines = [cmsTemplate("home.serviceRequest", "template_Service_request_0", "*Service request {0}*", [ref]), cmsTemplate("home.serviceRequest", "template_Service_0", "Service: {0}", [form.name])]
 
     for (const field of form.fields) {
       const value = submittedDetails[field.id]
       if (value) lines.push(`${field.label.replace(/,.*$/, '')}: ${value}`)
     }
 
-    lines.push(`Name: ${name}`, `Phone: ${phone}`)
-    if (get('address')) lines.push(`Site: ${get('address')}`)
-    if (get('visitDate')) lines.push(`Preferred date: ${get('visitDate')}`)
-    lines.push(`Urgency: ${get('urgency')}`, `Customer: ${get('customerType')}`)
-    if (get('message')) lines.push(`Problem: ${get('message')}`)
+    lines.push(cmsTemplate("home.serviceRequest", "template_Name_0", "Name: {0}", [name]), cmsTemplate("home.serviceRequest", "template_Phone_0", "Phone: {0}", [phone]))
+    if (get('address')) lines.push(cmsTemplate("home.serviceRequest", "template_Site_0", "Site: {0}", [get('address')]))
+    if (get('visitDate')) lines.push(cmsTemplate("home.serviceRequest", "template_Preferred_date_0", "Preferred date: {0}", [get('visitDate')]))
+    lines.push(cmsTemplate("home.serviceRequest", "template_Urgency_0", "Urgency: {0}", [get('urgency')]), cmsTemplate("home.serviceRequest", "template_Customer_0", "Customer: {0}", [get('customerType')]))
+    if (get('message')) lines.push(cmsTemplate("home.serviceRequest", "template_Problem_0", "Problem: {0}", [get('message')]))
 
-    const url = `${CONTACT.whatsappUrl}?text=${encodeURIComponent(lines.join('\n'))}`
+    const url = `${cmsBlock("contact.details", CONTACT).whatsappUrl}?text=${encodeURIComponent(lines.join('\n'))}`
 
     setSent({ ref, url })
-    toast.success('Service request saved', { description: `Reference ${ref}` })
+    toast.success(cmsValue("home.serviceRequest", "text_Service_request_saved", "Service request saved"), { description: cmsTemplate("home.serviceRequest", "template_Reference_0", "Reference {0}", [ref]) })
   }
 
   return (
     <Section id="service-request">
       <SectionHeading
-        eyebrow="Request a Service"
-        title={['Tell us what needs fixing. ', "We'll take it from there."]}
-        lede="Pick your service and answer a few quick questions. We'll save your request with a reference number. You can then share photos or follow up on WhatsApp."
+        eyebrow={cmsValue("home.serviceRequest", "eyebrow_Request_a_Service", "Request a Service")}
+        title={[cmsValue("home.serviceRequest", "text_Tell_us_what_needs_fixing", "Tell us what needs fixing. "), cmsValue("home.serviceRequest", "text_Well_take_it_from_there", "We'll take it from there.")]}
+        lede={cmsValue("home.serviceRequest", "lede_Pick_your_service_and_answer", "Pick your service and answer a few quick questions. We'll save your request with a reference number. You can then share photos or follow up on WhatsApp.")}
       />
 
       <Reveal>
@@ -133,10 +135,9 @@ export function ServiceRequestSection() {
           {/* service picker */}
           <div className="mb-6.5 flex flex-col gap-2.5">
             <span id="svc-label" className="font-display text-[15px] font-semibold text-ink">
-              Service needed
-            </span>
+              {cmsValue("home.serviceRequest", "text_Service_needed", "Service needed")}</span>
             <div className="flex flex-wrap gap-2" role="group" aria-labelledby="svc-label">
-              {SERVICES.map((s) => (
+              {getSERVICES().map((s) => (
                 <Button
                   key={s.id}
                   type="button"
@@ -195,30 +196,29 @@ export function ServiceRequestSection() {
 
           {/* contact details */}
           <div className="grid gap-x-4.5 md:grid-cols-3">
-            <Field id="name" label="Your name *" autoComplete="name" />
-            <Field id="phone" label="Phone / WhatsApp *" autoComplete="tel" inputMode="tel" />
-            <Field id="address" label="Site address / city" autoComplete="street-address" />
-            <Field id="visitDate" label="Preferred visit date" type="date" />
-            <SelectField id="urgency" label="Urgency" options={URGENCY} />
-            <SelectField id="customerType" label="Customer type" options={CUSTOMER_TYPE} />
+            <Field id="name" label={cmsValue("home.serviceRequest", "label_Your_name", "Your name *")} autoComplete="name" />
+            <Field id="phone" label={cmsValue("home.serviceRequest", "label_Phone_WhatsApp", "Phone / WhatsApp *")} autoComplete="tel" inputMode="tel" />
+            <Field id="address" label={cmsValue("home.serviceRequest", "label_Site_address_city", "Site address / city")} autoComplete="street-address" />
+            <Field id="visitDate" label={cmsValue("home.serviceRequest", "label_Preferred_visit_date", "Preferred visit date")} type="date" />
+            <SelectField id="urgency" label={cmsValue("home.serviceRequest", "label_Urgency", "Urgency")} options={URGENCY} />
+            <SelectField id="customerType" label={cmsValue("home.serviceRequest", "label_Customer_type", "Customer type")} options={CUSTOMER_TYPE} />
           </div>
 
           <div className="mb-5.5 flex flex-col gap-2.5">
             <Label htmlFor="sr-message" className="font-display text-[15px] font-semibold text-ink">
-              Describe the problem
-            </Label>
+              {cmsValue("home.serviceRequest", "text_Describe_the_problem", "Describe the problem")}</Label>
             <Textarea
               id="sr-message"
               name="message"
-              placeholder="What happened, since when, any error code shown…"
-              className={cn(inputClass, 'h-auto min-h-24 resize-y')}
+              placeholder={cmsValue("home.serviceRequest", "placeholder_What_happened_since_when_any", "What happened, since when, any error code shown…")}
+              className={cn(inputClass, "h-auto min-h-24 resize-y")}
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-4.5">
             <Button type="submit" disabled={pending} className="rounded-full px-6 py-6 text-[15px]">
               {pending && <Spinner aria-hidden="true" />}
-              {pending ? 'Saving…' : 'Submit service request'}
+              {pending ? cmsValue("home.serviceRequest", "text_Saving", "Saving…") : cmsValue("home.serviceRequest", "text_Submit_service_request", "Submit service request")}
             </Button>
             <span aria-live="polite" className={cn('text-[13px]', error ? 'font-semibold text-destructive' : 'text-sub')}>
               {error || 'You can send photos of the problem in the same WhatsApp chat.'}
@@ -230,19 +230,17 @@ export function ServiceRequestSection() {
               role="status"
               className="mt-5 rounded-lg border-[1.5px] border-[#2E9D5B] bg-[#EFFAF3] px-5 py-4.5 text-[#14532D]"
             >
-              <b className="font-display">Reference {sent.ref}</b>
+              <b className="font-display">{cmsValue("home.serviceRequest", "text_Reference", "Reference ")}{sent.ref}</b>
               <br />
-              Your request has been saved. To share photos or follow up,{' '}
+              {cmsValue("home.serviceRequest", "text_Your_request_has_been_saved", "Your request has been saved. To share photos or follow up,")}{' '}
               <a
                 href={sent.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold underline"
               >
-                open WhatsApp
-              </a>{' '}
-              or call {CONTACT.phoneSecondary} and quote your reference.
-            </div>
+                {cmsValue("home.serviceRequest", "text_open_WhatsApp", "open WhatsApp")}</a>{' '}
+              {cmsValue("home.serviceRequest", "text_or_call", "or call ")}{cmsBlock("contact.details", CONTACT).phoneSecondary} {cmsValue("home.serviceRequest", "text_and_quote_your_reference", " and quote your reference.")}</div>
           )}
           </FormFields>
         </form>
