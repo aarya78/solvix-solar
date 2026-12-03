@@ -1,4 +1,4 @@
-import { and, desc, eq, getTableColumns, gt, lt, sql } from 'drizzle-orm'
+import { and, desc, eq, getTableColumns, gt, isNull, lt, sql } from 'drizzle-orm'
 import { randomBytes } from 'node:crypto'
 import { db as productionDb } from '../db/index.js'
 import {
@@ -16,6 +16,8 @@ import {
 } from '../db/schema.js'
 import type { AdminStore, RequestFilters } from './types.js'
 import { panelData } from '../panels/validation.js'
+import { createMediaStore } from '../cms/media.js'
+import { safeUrl } from '../cms/catalog.js'
 
 const tables = { service: serviceRequests, investor: investorRequests, enquiry: contactEnquiries }
 const userFields = {
@@ -84,6 +86,7 @@ export function createAdminStore(db: typeof productionDb = productionDb): AdminS
   }
 
   return {
+    media: createMediaStore(db),
     async createUser(data, actor) {
       return db.transaction(async (tx) => {
         const [user] = await tx
@@ -186,7 +189,7 @@ export function createAdminStore(db: typeof productionDb = productionDb): AdminS
           .from(cmsRevisions)
           .where(eq(cmsRevisions.key, key))
           .orderBy(desc(cmsRevisions.createdAt))
-          .limit(30),
+          .limit(100),
       }
     },
     async saveContent(key, value, published, expectedUpdatedAt, actor) {
@@ -198,20 +201,20 @@ export function createAdminStore(db: typeof productionDb = productionDb): AdminS
           .for('update')
         if (existing) {
           if (
-            !expectedUpdatedAt ||
+            existing.deletedAt || !expectedUpdatedAt ||
             existing.updatedAt.toISOString() !== new Date(expectedUpdatedAt).toISOString()
           )
             return false
-          await tx.insert(cmsRevisions).values({ key, value: existing.value, updatedBy: actor })
+          await tx.insert(cmsRevisions).values({ key, value: existing.value, updatedBy: existing.updatedBy })
           await tx
             .update(cmsBlocks)
-            .set({ value, published, updatedBy: actor, updatedAt: new Date() })
+            .set({ value, ...(published ? { published: true, publishedValue: value, publishedAt: new Date() } : {}), updatedBy: actor, updatedAt: new Date(Math.max(Date.now(), existing.updatedAt.getTime() + 1)) })
             .where(eq(cmsBlocks.id, existing.id))
         } else {
           if (expectedUpdatedAt) return false
           const added = await tx
             .insert(cmsBlocks)
-            .values({ key, value, published, updatedBy: actor })
+            .values({ key, value, published, publishedValue: published ? value : null, publishedAt: published ? new Date() : null, updatedBy: actor })
             .onConflictDoNothing()
             .returning({ id: cmsBlocks.id })
           if (!added.length) return false
@@ -219,6 +222,38 @@ export function createAdminStore(db: typeof productionDb = productionDb): AdminS
         await tx
           .insert(adminAuditEvents)
           .values({ actor, action: 'content.saved', entity: key, data: { published } })
+        return true
+      })
+    },
+    async publishedContent() {
+      return db.select({ key: cmsBlocks.key, value: cmsBlocks.publishedValue }).from(cmsBlocks)
+        .where(and(eq(cmsBlocks.published, true), isNull(cmsBlocks.deletedAt)))
+    },
+    async publishedNews(topic) {
+      const rows=await db.select({title:newsItems.title,link:newsItems.url,publishedAt:newsItems.publishedAt,source:newsItems.source}).from(newsItems)
+        .where(and(eq(newsItems.topic,topic),eq(newsItems.active,true))).orderBy(newsItems.sortOrder,desc(newsItems.publishedAt)).limit(50)
+      return rows.filter(r=>safeUrl(r.link)&&/^https?:/.test(r.link)).map(r=>({title:r.title,link:r.link,date:r.publishedAt?.toISOString()??'',source:r.source??''}))
+    },
+    async contentAction(key, action, expectedUpdatedAt, actor, revisionId) {
+      return db.transaction(async tx => {
+        const [existing] = await tx.select().from(cmsBlocks).where(eq(cmsBlocks.key, key)).for('update')
+        if (!existing || existing.updatedAt.toISOString() !== new Date(expectedUpdatedAt).toISOString()) return false
+        if (existing.deletedAt && action !== 'restore') return false
+        let value = existing.value
+        if (action === 'restore' && revisionId) {
+          const [revision] = await tx.select().from(cmsRevisions).where(and(eq(cmsRevisions.key, key), eq(cmsRevisions.id, revisionId)))
+          if (!revision) return false
+          value = revision.value
+        }
+        await tx.insert(cmsRevisions).values({ key, value: existing.value, updatedBy: existing.updatedBy })
+        await tx.update(cmsBlocks).set({
+          value, updatedBy: actor, updatedAt: new Date(Math.max(Date.now(), existing.updatedAt.getTime() + 1)),
+          ...(action === 'delete' ? { deletedAt: new Date(), published: false, publishedValue: null, publishedAt: null } : {}),
+          ...(action === 'unpublish' ? { published: false, publishedValue: null, publishedAt: null } : {}),
+          ...(action === 'publish' ? { published: true, publishedValue: value, publishedAt: new Date() } : {}),
+          ...(action === 'restore' ? { deletedAt: null } : {}),
+        }).where(eq(cmsBlocks.id, existing.id))
+        await tx.insert(adminAuditEvents).values({ actor, action: `content.${action}`, entity: key, data: { revisionId: revisionId ?? null } })
         return true
       })
     },

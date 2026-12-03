@@ -1,8 +1,9 @@
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
 import type { db as productionDb } from './index.js'
-import { calculatorRuns, cmsBlocks, newsItems } from './schema.js'
-import { CALCULATOR_EXAMPLES, CONTENT_BLOCKS } from './seed-data.js'
+import { calculatorRuns, cmsBlocks, cmsRevisions, newsItems } from './schema.js'
+import { CALCULATOR_EXAMPLES } from './seed-data.js'
+import { contentDefaults } from '../cms/catalog.js'
 
 // Keep IDs and queries aligned with frontend/src/lib/news.ts.
 export const NEWS_TOPICS = [
@@ -66,11 +67,13 @@ export async function seedNews(database: typeof productionDb, fetchFeed: typeof 
 }
 
 export async function seedContent(database: typeof productionDb) {
-  const inserted = await database.insert(cmsBlocks)
-    .values(CONTENT_BLOCKS.map((block) => ({ ...block, published: true, updatedBy: 'seed' })))
-    .onConflictDoNothing({ target: cmsBlocks.key })
-    .returning({ id: cmsBlocks.id })
-  return { inserted: inserted.length, skipped: CONTENT_BLOCKS.length - inserted.length }
+  return database.transaction(async tx => {
+    const inserted = await tx.insert(cmsBlocks)
+      .values(Object.entries(contentDefaults).map(([key,value]) => ({ key, value, published:true, publishedValue:value, publishedAt:new Date(), updatedBy:'seed' })))
+      .onConflictDoNothing({ target:cmsBlocks.key }).returning({ key:cmsBlocks.key, value:cmsBlocks.value })
+    if (inserted.length) await tx.insert(cmsRevisions).values(inserted.map(row => ({ ...row, updatedBy:'seed' })))
+    return { inserted:inserted.length, skipped:Object.keys(contentDefaults).length - inserted.length }
+  })
 }
 
 export async function seedCalculators(database: typeof productionDb) {

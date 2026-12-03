@@ -3,6 +3,7 @@ import test from 'node:test'
 import { eq } from 'drizzle-orm'
 import { NEWS_TOPICS, seedCalculators, seedContent, seedNews } from '../src/db/seed.js'
 import { CALCULATOR_EXAMPLES, CONTENT_BLOCKS } from '../src/db/seed-data.js'
+import { blockKeys } from '../src/cms/catalog.js'
 import { calculatorRuns, cmsBlocks, cmsRevisions, newsItems } from '../src/db/schema.js'
 import { testDatabase } from './database.js'
 import { HERO_SLIDES } from '../../frontend/src/data/heroSlides.ts'
@@ -95,14 +96,14 @@ test('content and calculator seeds are repeatable and preserve edited and unrela
     await db.insert(cmsBlocks).values({ key: 'hero.slides', value: ['Editor slide'], published: false, updatedBy: 'editor' })
     await db.insert(cmsBlocks).values({ key: 'custom.block', value: { keep: true } })
     const [visitor] = await db.insert(calculatorRuns).values({ kind: 'solar', inputs: { bill: 2000 }, results: { kw: 3 } }).returning()
-    assert.deepEqual(await seedContent(database), { inserted: 5, skipped: 1 })
+    assert.deepEqual(await seedContent(database), { inserted: blockKeys.length - 1, skipped: 1 })
     assert.deepEqual(await seedCalculators(database), { inserted: 3, skipped: 0 })
     const [original] = await db.select().from(calculatorRuns).where(eq(calculatorRuns.id, CALCULATOR_EXAMPLES[0]!.id))
     await db.update(calculatorRuns).set({ results: { edited: true } }).where(eq(calculatorRuns.id, original!.id))
-    assert.deepEqual(await seedContent(database), { inserted: 0, skipped: 6 })
+    assert.deepEqual(await seedContent(database), { inserted: 0, skipped: blockKeys.length })
     assert.deepEqual(await seedCalculators(database), { inserted: 0, skipped: 3 })
     const blocks = await db.select().from(cmsBlocks)
-    assert.equal(blocks.length, 7)
+    assert.equal(blocks.length, blockKeys.length + 1)
     const hero = blocks.find((block) => block.key === 'hero.slides')!
     assert.deepEqual(hero.value, ['Editor slide'])
     assert.equal(hero.published, false)
@@ -111,7 +112,7 @@ test('content and calculator seeds are repeatable and preserve edited and unrela
     assert.deepEqual(business.value, VERTICALS)
     assert.equal(business.published, true)
     assert.equal(business.updatedBy, 'seed')
-    assert.equal((await db.select().from(cmsRevisions)).length, 0)
+    assert.equal((await db.select().from(cmsRevisions)).length, blockKeys.length - 1)
     const runs = await db.select().from(calculatorRuns)
     assert.equal(runs.length, 4)
     assert.deepEqual(runs.find((run) => run.id === visitor!.id), visitor)

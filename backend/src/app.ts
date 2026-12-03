@@ -12,6 +12,10 @@ import type { AdminStore } from './admin/types.js'
 import { createPanelsRouter } from './panels/router.js'
 import { createAccountRouter } from './account/router.js'
 import { accountStore, type AccountStore } from './account/store.js'
+import { createCmsRouter } from './cms/router.js'
+import { createPublicMediaRouter } from './cms/media.js'
+import { createSiteRouter, siteDist } from './cms/site.js'
+import path from 'node:path'
 
 export function createApp(store: SubmissionStore = submissionStore, admin: AdminStore = adminStore, account: AccountStore = accountStore) {
   const app = express()
@@ -24,7 +28,12 @@ export function createApp(store: SubmissionStore = submissionStore, admin: Admin
       credentials: true,
     }),
   )
-  app.use(express.json({ limit: '32kb' }))
+  const jsonBody=express.json({ limit:'32kb' })
+  app.use((req,res,next)=>{
+    // Large CMS bodies are parsed only after administrator authentication and CSRF checks.
+    if(/^\/api\/admin\/(?:media|content)(?:\/|$)/.test(req.path)){next();return}
+    jsonBody(req,res,next)
+  })
   app.use(express.urlencoded({ extended: false, limit: '32kb' }))
   app.use(morgan(env.isProd ? 'combined' : 'dev'))
 
@@ -43,6 +52,14 @@ export function createApp(store: SubmissionStore = submissionStore, admin: Admin
   app.use('/api/admin', createAdminRouter(admin))
   app.use('/api/account', createAccountRouter(account))
   app.use('/api/panel-jobs', createPanelsRouter(() => admin.publishedPanels()))
+  app.use('/api/cms', createCmsRouter(admin))
+  app.use('/api/media', createPublicMediaRouter(admin.media))
+  app.use('/api/site', createSiteRouter(admin))
+  app.use('/api/site-assets', express.static(path.join(siteDist,'assets'), { immutable:true, maxAge:'1y', fallthrough:false }))
+  app.get('/api/news',async(req,res)=>{
+    if(typeof req.query.topic!=='string'||req.query.topic.length>48){res.status(400).json({error:'Invalid news topic.'});return}
+    res.set('Cache-Control','public, max-age=0, must-revalidate').json(await admin.publishedNews(req.query.topic))
+  })
 
   // Other feature routers are mounted as each section is ported:
   //   app.use('/api/cms', cmsRouter)

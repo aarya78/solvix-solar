@@ -13,6 +13,7 @@ export type RequestFilters = {
 }
 
 export interface AdminStore {
+  media: import('../cms/media.js').MediaStore
   createUser(
     data: { email: string; displayName: string; passwordHash: string },
     actor: string,
@@ -44,6 +45,9 @@ export interface AdminStore {
     actor: string,
   ): Promise<boolean>
   revisions(key: string): Promise<unknown>
+  publishedContent(): Promise<{ key: string; value: unknown }[]>
+  publishedNews(topic:string): Promise<{title:string;link:string;date:string;source:string}[]>
+  contentAction(key: string, action: 'publish' | 'unpublish' | 'delete' | 'restore', expectedUpdatedAt: string, actor: string, revisionId?: string): Promise<boolean>
   resources(kind: 'news' | 'calculator' | 'panels' | 'team'): Promise<unknown>
   saveNews(
     id: string | null,

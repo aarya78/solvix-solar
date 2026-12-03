@@ -1,5 +1,5 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
-import { Router, type Request, type Response, type NextFunction } from 'express'
+import { json, Router, type Request, type Response, type NextFunction } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { env } from '../env.js'
@@ -7,6 +7,8 @@ import { verifyPassword, hashPassword } from './password.js'
 import type { AdminSession, AdminStore } from './types.js'
 import { calculatorInput, newsInput, recordVersion } from './resource-validation.js'
 import { panelJobInput } from '../panels/validation.js'
+import { validateBlock, isBlockKey } from '../cms/catalog.js'
+import { createAdminMediaRouter } from '../cms/media.js'
 
 const kind = z.enum(['service', 'investor', 'enquiry'])
 const status = z.enum(['new', 'contacted', 'scheduled', 'closed', 'spam'])
@@ -121,6 +123,8 @@ export function createAdminRouter(store: AdminStore) {
   router.get('/session', (_req, res) => {
     res.json(res.locals.session)
   })
+  router.use('/media', json({limit:'12mb'}), createAdminMediaRouter(store.media))
+  router.use('/content', json({limit:'512kb'}))
   router.post('/users', async (req, res) => {
     if (res.locals.session.user.role !== 'admin') {
       res.status(403).json({ error: 'Only administrators can add admin users.' })
@@ -218,7 +222,7 @@ export function createAdminRouter(store: AdminStore) {
     const body = z
       .object({
         value: z.json(),
-        published: z.boolean(),
+        published: z.literal(false),
         expectedUpdatedAt: z.iso.datetime({ offset: true }).nullable(),
       })
       .strict()
@@ -229,6 +233,15 @@ export function createAdminRouter(store: AdminStore) {
     }
     if (res.locals.session.user.role !== 'admin') {
       res.status(403).json({ error: 'Only administrators can change content.' })
+      return
+    }
+    const content = validateBlock(key.data, body.data.value)
+    if (isBlockKey(key.data) && !content.success) {
+      res.status(400).json({ error: content.error.issues[0]?.message ?? 'Invalid block content.' })
+      return
+    }
+    if (!isBlockKey(key.data) && body.data.published) {
+      res.status(400).json({ error: 'Unregistered blocks can only be saved as legacy drafts.' })
       return
     }
     const saved = await store.saveContent(
@@ -243,6 +256,26 @@ export function createAdminRouter(store: AdminStore) {
       return
     }
     res.json({ ok: true })
+  })
+  router.post('/content/:key/:action', async (req, res) => {
+    if (res.locals.session.user.role !== 'admin') { res.status(403).json({ error:'Only administrators can change content.' }); return }
+    const params = z.object({ key:z.string().max(160), action:z.enum(['publish','unpublish','restore']) }).safeParse(req.params)
+    const body = z.object({ expectedUpdatedAt:z.iso.datetime({ offset:true }), revisionId:z.uuid().optional() }).strict().safeParse(req.body)
+    if (!params.success || !body.success) { res.status(400).json({ error:'Invalid content action.' }); return }
+    if (params.data.action === 'publish') {
+      const library = await store.content() as { items: { key:string; value:unknown }[] }
+      const block = library.items.find(b => b.key === params.data.key)
+      if (!block || !validateBlock(block.key, block.value).success) { res.status(400).json({ error:'This block is not valid for publication.' }); return }
+    }
+    const saved = await store.contentAction(params.data.key, params.data.action, body.data.expectedUpdatedAt, res.locals.session.user.email, body.data.revisionId)
+    res.status(saved ? 200 : 409).json(saved ? { ok:true } : { error:'Content changed. Refresh before continuing.' })
+  })
+  router.delete('/content/:key', async (req, res) => {
+    if (res.locals.session.user.role !== 'admin') { res.status(403).json({ error:'Only administrators can delete content.' }); return }
+    const body = z.object({ expectedUpdatedAt:z.iso.datetime({ offset:true }), confirm:z.literal(true) }).strict().safeParse(req.body)
+    if (!body.success || String(req.params.key).length > 160) { res.status(400).json({ error:'Confirm deletion and supply the current version.' }); return }
+    const saved = await store.contentAction(String(req.params.key), 'delete', body.data.expectedUpdatedAt, res.locals.session.user.email)
+    res.status(saved ? 200 : 409).json(saved ? { ok:true } : { error:'Content changed. Refresh before deleting.' })
   })
   router.get('/resources/:kind', async (req, res) => {
     const parsed = z.enum(['news', 'calculator', 'panels', 'team']).safeParse(req.params.kind)

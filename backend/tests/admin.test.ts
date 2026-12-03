@@ -132,7 +132,7 @@ test('admin API against disposable PostgreSQL: auth, permissions, queries, edits
           await send('/content/hero.title', 'PUT', {
             ...initial,
             value: { title: 'Second version' },
-            published: true,
+            published: false,
             expectedUpdatedAt: block.updatedAt,
           })
         ).status,
