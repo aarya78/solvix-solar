@@ -1,6 +1,16 @@
 # Admin removal audit
 
-Date: 2026-12-03. Status: **audit complete; removal paused for the UNSURE decision below**.
+Date: 2026-12-03. Status: **code-only removal approved; implementation in progress**.
+
+## Superseding scope (user update)
+
+The user resolved the existing-work decision and explicitly prohibited all database changes. Checkpoint commit `3233344` preserves all 16 pre-existing files. The original classifications below are historical audit findings, **not authorization to alter database artifacts**.
+
+- Do not create a migration or SQL cleanup file; do not edit schema, seed files, existing migrations or migration metadata; do not run database commands.
+- Keep public published content/media, news and templates reading the same tables through read-only public repositories, separate from removed operations code. Keep shared calculator/panel/internal work.
+- Leave all tables/data intact, including retired accounts, sessions, audit events, revisions and snapshots. Report orphaned data instead of deleting it.
+- Run only no-database tests and mocked browser checks during this task. Retain public database-backed regression tests for later execution, but do not execute them under this restriction.
+- The earlier pending-migration proposal and public-content fallback transition are cancelled. Existing schema declarations remain unchanged, including unused declarations for retired tables.
 
 This is a source audit of tracked and visible untracked project files, not an inspection of production data. Classifications describe the proposed removal, not changes already made. No application files have been deleted or modified by this task. No database commands, migrations, seeders, or application startup have been run.
 

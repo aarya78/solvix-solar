@@ -1,11 +1,30 @@
 import path from 'node:path'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
+// Retired URLs must return an HTTP 404 before Vite's SPA fallback.
+function retiredRoute(req: IncomingMessage, res: ServerResponse, next: () => void) {
+  const pathname = new URL(req.url ?? '/', 'http://localhost').pathname
+  if (/^\/admin(?:\/|$)/i.test(decodeURIComponent(pathname))) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
+    res.end('Not found')
+    return
+  }
+  next()
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(), tailwindcss(),
+    {
+      name: 'retired-route-404',
+      configureServer(server) { server.middlewares.use(retiredRoute) },
+      configurePreviewServer(server) { server.middlewares.use(retiredRoute) },
+    },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

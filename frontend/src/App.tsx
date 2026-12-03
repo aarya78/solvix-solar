@@ -4,7 +4,6 @@ import { Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 
-const AdminPage = lazy(() => import('./pages/AdminPage'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
@@ -22,7 +21,6 @@ export default function App() {
       <Route path="/subscription" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_plan", "Loading plan…")}</div>}><SubscriptionPage /></Suspense>} />
       <Route path="/panel-designer" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_panel_designer", "Loading panel designer…")}</div>}><PanelDesignerPage /></Suspense>} />
       <Route path="/tools" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_tools", "Loading tools…")}</div>}><ToolsPage /></Suspense>} />
-      <Route path="/admin/*" element={<Suspense fallback={<div className="p-8 text-sm text-sub">{cmsValue("site.app", "text_Loading_workspace", "Loading workspace…")}</div>}><AdminPage /></Suspense>} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
