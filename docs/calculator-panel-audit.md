@@ -1,5 +1,7 @@
 # Calculator and panel audit
 
+> Historical calculator audit: management screens below were removed. Shared calculator/panel work and baselines were checkpointed and preserved. Proposed database/public-template contract changes were not performed. See [the removal report](admin-removal-report.md).
+
 ## Baseline findings
 
 Audit of the React routes, shared server functions, account submission/credit path, saved activity, template API and validators. This is a source audit, not a production-database inspection.

@@ -1,5 +1,7 @@
 # Editing the Solvix website
 
+> Historical editor instructions: the editing interface has been removed. Do not follow the provisioning, editing, database or rollout steps below. Public published-data reads remain available. See [the removal report](admin-removal-report.md).
+
 ## Make a change
 
 1. Sign in to **Solvix Group Workspace → Content library** as an Administrator.

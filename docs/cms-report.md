@@ -1,5 +1,7 @@
 # CMS implementation and rollout report
 
+> Historical rollout report: editing/provisioning workflows below no longer exist. Do not apply these rollout/database instructions for the code-only removal. See [the removal report](admin-removal-report.md).
+
 ## Outcome and editable content
 
 The React site reads validated published Postgres content, with typed original-content fallbacks. The workspace now has schema-driven forms, separate draft/publish actions, comparison, history restore, block Trash, page links, grouped search and an image library. Existing public markup, layout classes, colours, spacing and animation definitions were retained rather than redesigned.

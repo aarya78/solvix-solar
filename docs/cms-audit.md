@@ -1,5 +1,7 @@
 # CMS audit — Solvix Group
 
+> Historical pre-removal inventory: references to deleted editor files/routes are intentional, not a description of the current application. See [the code-only removal report](admin-removal-report.md); schema, seeds and migration history remain unchanged.
+
 > The route/literal/media inventory is the **pre-migration Phase 1 baseline**. The **Implemented block registry (post-migration)** and **Baseline data-owner resolution** sections at the end give the current keys and consumers. This is not a production-database crawl.
 
 ## Scope and method

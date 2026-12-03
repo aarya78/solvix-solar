@@ -1,6 +1,6 @@
 # Admin removal audit
 
-Date: 2026-12-03. Status: **code-only removal approved; implementation in progress**.
+Date: 2026-12-03. Status: **code-only removal complete; see [verification report](admin-removal-report.md)**.
 
 ## Superseding scope (user update)
 
@@ -12,7 +12,7 @@ The user resolved the existing-work decision and explicitly prohibited all datab
 - Run only no-database tests and mocked browser checks during this task. Retain public database-backed regression tests for later execution, but do not execute them under this restriction.
 - The earlier pending-migration proposal and public-content fallback transition are cancelled. Existing schema declarations remain unchanged, including unused declarations for retired tables.
 
-This is a source audit of tracked and visible untracked project files, not an inspection of production data. Classifications describe the proposed removal, not changes already made. No application files have been deleted or modified by this task. No database commands, migrations, seeders, or application startup have been run.
+This is the original source audit of tracked and visible untracked project files, not an inspection of production data. At its initial commit, no application files had been deleted or modified and no database commands, migrations, seeders or application startup had been run. The original inventory below is retained for recovery context; the superseding scope above and final report describe what was actually done.
 
 ## Recovery and existing work
 
@@ -27,7 +27,7 @@ This is a source audit of tracked and visible untracked project files, not an in
 
 The React operations interface and legacy editor are removable. Public functionality is currently mixed into `AdminStore`: published content, images, news, and panel templates must be separated before that store can disappear. The public customer account system is separate, but imports the password helper from the admin directory.
 
-### UNSURE — pre-existing calculator/CMS refactor
+### Original UNSURE item — resolved by code-only update and checkpoint
 
 The following files were already modified or untracked when this task started:
 
@@ -42,7 +42,7 @@ The following files were already modified or untracked when this task started:
 | Untracked | `backend/tests/tool-config.test.ts` | New public formula/configuration regression coverage. |
 | Untracked | `scripts/extract-tool-templates.mjs`, `scripts/wire-tool-maths.mjs` | One-time source transformation scripts for the same refactor. |
 
-**Decision requested:** may the removal be layered on top of this in-progress work, preserving its public calculation logic and regression tests while removing its editing/database-configuration coupling? Recommended: yes. These changes will not be reset, discarded, or silently included in a removal commit. If they belong to another active task, finish/checkpoint that task first and then resume removal.
+**Decision resolved:** the user instructed a separate checkpoint commit of these files first, then code-only removal preserving public/internal calculator/panel work. Commit `3233344` is that checkpoint. No pre-existing work was reset or discarded; public configuration readers were retained, not detached from existing data.
 
 No other source-level ambiguity currently requires a product decision. Database contents and deployment state are unverified; see operational cautions below.
 
@@ -117,7 +117,7 @@ No independent cron/scheduled-job, controller, repository, model, middleware, Fi
 | KEEP | `0003_acoustic_chronomancer.sql`, `0004_customer_password_login.sql` | Public customer/credit tables and password login migration. |
 | KEEP | `0005_content_publishing_media.sql`, `backend/drizzle/meta/{0000..0005}_snapshot.json`, `meta/_journal.json` | Existing migration chain/checkpoints, including public content/media schema. Historical admin names are expected residual hits, not executable routes. |
 
-**Pending migration:** not written yet because implementation is paused at the audit decision gate. Proposed file: `backend/pending-migrations/remove-retired-workspace-tables.sql`, intentionally outside Drizzle's auto-applied directory and journal. It will list explicit drops without CASCADE, be marked approval-required, and will not be executed. Keeping it outside `backend/drizzle/` also prevents `tests/database.ts` (which executes every SQL file in that directory) from applying it accidentally. Exact table set depends on the final public data detachment. Existing migration history will remain as a documented exception to keyword removal.
+**No pending migration:** the user's code-only update cancels the original data-removal proposal. Every table, schema declaration, seed and existing migration stays unchanged. No SQL cleanup file will be created. REMOVE classifications in the original database inventory mean retired functionality only, not permission to alter those tables.
 
 ## Legacy Firebase
 
@@ -180,4 +180,4 @@ Published production edits may differ from bundled originals. The user explicitl
 - Confirm HTTP 404 for `/admin`, nested retired routes and every old `/api/admin` route, including deployment rewrite handling. A React not-found screen with HTTP 200 is not sufficient.
 - Full keyword sweep for `admin`, `workspace`, `content library`, `panel designs`, `calculator activity`, `team & access`, `firebase`; explain each remaining hit. Expected legitimate categories: this audit/approval SQL, immutable migration history, public engineering workspace and plan text, public panel-template copy and the separate legacy customer designer's Firebase branches. Lockfile `workspaces` metadata is package metadata, not the operations UI.
 
-Builds, tests, browser checks and the final post-removal keyword sweep have **not** been run: no removal has happened yet. No SQL file has been executed or queued for automatic application.
+The checklist above was written before removal. Completed builds, permitted tests, browser checks and the final keyword sweep are recorded in [admin-removal-report.md](admin-removal-report.md). No SQL file was created, executed or queued for application.
