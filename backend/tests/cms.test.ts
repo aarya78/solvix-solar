@@ -15,6 +15,7 @@ import {
 } from '../src/cms/catalog.js'
 import { cmsBlocks, cmsRevisions, adminAuditEvents } from '../src/db/schema.js'
 import { renderSiteHead } from '../src/cms/site.js'
+import { imageFocus, imageFocusStyle, withImageFocus } from '../../frontend/src/lib/media.ts'
 
 process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost/test'
@@ -85,6 +86,13 @@ test('every registered default validates; missing and invalid content safely fal
   )
 })
 test('URLs, nested media and numbered message placeholders are validated', () => {
+  const focused = withImageFocus('/api/media/example/image.webp', { x: 25, y: 75 })
+  assert.deepEqual(imageFocus(focused), { x: 25, y: 75 })
+  assert.deepEqual(imageFocusStyle(focused), { objectPosition: '25% 75%' })
+  assert.equal(withImageFocus(focused, null), '/api/media/example/image.webp')
+  assert.equal(safeUrl(focused, true), true)
+  assert.equal(safeUrl('/image.webp?focusX=999&focusY=50', true), false)
+  assert.equal(imageFocus('/image.webp?focusX=not-a-number&focusY=50'), null)
   const help = structuredClone(contentDefaults['site.panelDesignerText'])
   help.panelText.en.tour[0]![4] = 'invalid[selector'
   assert.equal(validateBlock('site.panelDesignerText', help).success, false)

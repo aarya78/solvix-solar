@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { CmsImage } from './CmsImage'
 
 type Props = {
   /** Base name under /assets/web, without extension, e.g. "scene_solar". */
@@ -32,7 +33,7 @@ export function Picture({
     <picture className={className}>
       {!direct && <source srcSet={`${base}.avif`} type="image/avif" sizes={sizes} />}
       {!direct && <source srcSet={`${base}.webp`} type="image/webp" sizes={sizes} />}
-      <img
+      <CmsImage
         src={direct ? name : `${base}.jpg`}
         alt={alt}
         loading={priority ? 'eager' : loading}

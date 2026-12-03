@@ -153,13 +153,41 @@ with sync_playwright() as p:
         media_dialog.get_by_role('button', name='Choose', exact=True).click()
         # The poster picker must use a direct URL, never an asset basename construction.
         assert '/api/media/' in page.get_by_role('dialog').inner_text() or page.locator('input').evaluate_all("els => els.some(el => el.value.includes('/api/media/'))")
+        page.get_by_role('button', name='Crop focus (optional)', exact=True).first.click()
+        page.get_by_label('Horizontal focus (%)', exact=True).fill('25')
+        page.get_by_label('Vertical focus (%)', exact=True).fill('75')
+        page.get_by_role('button', name='Save draft', exact=True).click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
+        open_hero()
+        page.get_by_role('button', name='Publish', exact=True).click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
+        open_public()
+        expect(public.locator('video').first).to_have_css('object-position', '25% 75%')
+
+        def legacy_library(route):
+            response = route.fetch(url=API + '/api/admin/content')
+            data = response.json()
+            data['items'].append({'id':'00000000-0000-4000-8000-000000000001','key':'home.clients','value':None,'published':False,'publishedValue':None,'updatedBy':'legacy','updatedAt':'2026-12-03T00:00:00.000Z'})
+            route.fulfill(response=response, json=data)
+        context.route('**/api/admin/content', legacy_library)
+        page.reload()
+        page.wait_for_load_state('networkidle')
+        page.get_by_label('Search content', exact=True).fill('home.clients')
+        page.get_by_role('button', name='Edit block', exact=True).click()
+        expect(page.get_by_role('textbox', name='JSON content', exact=True)).to_have_value('null')
+        page.get_by_role('button', name='Back to form', exact=True).click()
+        expect(page.get_by_role('textbox', name='JSON content', exact=True)).to_be_visible()
+        page.get_by_role('button', name='Use original defaults', exact=True).click()
+        expect(page.get_by_role('textbox', name='JSON content', exact=True)).to_have_count(0)
         page.get_by_role('button', name='Cancel', exact=True).click()
+        context.unroute('**/api/admin/content', legacy_library)
+        page.get_by_label('Search content', exact=True).fill('hero.slides')
 
         page.set_viewport_size({'width': 390, 'height': 844})
         page.screenshot(path=str(OUT / 'cms-mobile.png'), full_page=True)
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Admin must not overflow horizontally'
         assert not errors, errors
-        print(json.dumps({'result':'PASS','checks':['schema forms','draft isolation','publish to public React','live/draft comparison','version restore','list reorder','soft delete/default fallback','trash restore','image upload and picker','mobile layout','no runtime errors'],'screenshots':str(OUT)}))
+        print(json.dumps({'result':'PASS','checks':['schema forms','draft isolation','publish to public React and focus refresh','live/draft comparison','version restore','list reorder','soft delete/default fallback','trash restore','image upload, picker and crop focus','legacy schema recovery','server SEO and assets','public route smoke checks','mobile layout','no runtime errors'],'screenshots':str(OUT)}))
     except Exception:
         print(json.dumps({'url': page.url, 'publicUrl': public.url, 'errors': errors, 'body': public.locator('body').inner_text()[:5000]}))
         page.screenshot(path=str(OUT / 'cms-failure.png'), full_page=True)

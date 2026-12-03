@@ -1,4 +1,5 @@
 import { cmsValue } from '@/lib/cms'
+import { CmsImage } from '@/components/common/CmsImage'
 import { Reveal } from '@/components/common/Reveal'
 import { Section } from '@/components/common/Section'
 import { SectionHeading } from '@/components/common/SectionHeading'
@@ -44,7 +45,7 @@ export function ProjectsSection() {
             className="group m-0 overflow-hidden rounded-lg border border-line bg-white"
           >
             <div className="overflow-hidden">
-              <img
+              <CmsImage
                 src={/^(?:\/|https?:\/\/)/.test(d.src) ? d.src : `/assets/${d.src}.jpg`}
                 alt={d.caption}
                 loading="lazy"

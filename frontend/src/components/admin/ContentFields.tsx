@@ -12,6 +12,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 import { MediaLibrary } from './MediaLibrary'
+import { imageFocus, withImageFocus } from '@/lib/media'
 
 export function ContentFields({
   schema,
@@ -25,7 +26,8 @@ export function ContentFields({
   disabled?: boolean
 }) {
   const id = useId(),
-    [picker, setPicker] = useState(false)
+    [picker, setPicker] = useState(false),
+    [focusOpen, setFocusOpen] = useState(false)
   if (value === undefined)
     return (
       <Button
@@ -188,7 +190,8 @@ export function ContentFields({
         onChange={(e) => onChange(Number(e.target.value))}
       />
     )
-  if (schema.kind === 'image')
+  if (schema.kind === 'image') {
+    const focus = imageFocus(text) ?? { x: 50, y: 50 }
     return (
       <div className="space-y-2">
         <div className="flex gap-2">
@@ -211,6 +214,62 @@ export function ContentFields({
           Use an existing asset basename, a site path, or an HTTPS URL. Edit the associated alt text
           in this group.
         </p>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          disabled={disabled || !/^(?:\/|https?:\/\/)/.test(text)}
+          onClick={() => setFocusOpen(!focusOpen)}
+        >
+          Crop focus (optional)
+        </Button>
+        {focusOpen && (
+          <div className="space-y-2 rounded border p-3">
+            <p className="text-xs text-sub">
+              Choose which part stays visible in cropped photos/hero media. 0 = left/top, 100 =
+              right/bottom. The original file is unchanged; uncropped logos are unaffected.
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label htmlFor={`${id}-focus-x`}>Horizontal focus (%)</Label>
+                <Input
+                  id={`${id}-focus-x`}
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={focus.x}
+                  disabled={disabled}
+                  onChange={(e) =>
+                    onChange(withImageFocus(text, { ...focus, x: Number(e.target.value) }))
+                  }
+                />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor={`${id}-focus-y`}>Vertical focus (%)</Label>
+                <Input
+                  id={`${id}-focus-y`}
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={focus.y}
+                  disabled={disabled}
+                  onChange={(e) =>
+                    onChange(withImageFocus(text, { ...focus, y: Number(e.target.value) }))
+                  }
+                />
+              </div>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={disabled}
+              onClick={() => onChange(withImageFocus(text, null))}
+            >
+              Reset to centre
+            </Button>
+          </div>
+        )}
         {picker && (
           <Dialog open onOpenChange={setPicker}>
             <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-4xl">
@@ -229,6 +288,7 @@ export function ContentFields({
         )}
       </div>
     )
+  }
   if (schema.kind === 'url')
     return (
       <div className="space-y-2">

@@ -1,4 +1,6 @@
 import { cmsBlock, cmsValue, cmsTemplate } from '@/lib/cms'
+import { CmsImage } from '@/components/common/CmsImage'
+import { imageFocusStyle } from '@/lib/media'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { Play } from 'lucide-react'
@@ -74,7 +76,7 @@ function DepthStack({ slides, activeIndex, locked, onSelect }: {
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-navy-800 to-navy-900" />
                   {/* Posters avoid decoding four videos at once and load only near the viewport. */}
-                  <img src={slide.video.poster} alt={cmsValue("home.hero", "alt_copy", "")} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover opacity-85" />
+                  <CmsImage src={slide.video.poster} alt={cmsValue("home.hero", "alt_copy", "")} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover opacity-85" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/10 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 lg:p-7">
                     <span className="mb-3 block text-xs font-semibold tracking-[0.2em] text-gold">{String(index + 1).padStart(2, '0')}</span>
@@ -426,6 +428,7 @@ export function HeroSection() {
             // an undecoded video.
             preload={index === activeIndex || reachable.has(index) ? 'metadata' : 'none'}
             poster={slide.video.poster} tabIndex={-1}
+            style={imageFocusStyle(slide.video.poster)}
             className="absolute inset-0 size-full scale-[1.06] object-cover"
             onEnded={() => { if (index === activeRef.current && !pauseRef.current) go(index + 1) }}
             onTimeUpdate={(event) => {
@@ -444,7 +447,7 @@ export function HeroSection() {
       <div data-grade-warm aria-hidden="true" className="pointer-events-none absolute inset-0 z-3 bg-gold/20 mix-blend-soft-light" />
       <div data-grade-night aria-hidden="true" className="pointer-events-none absolute inset-0 z-3 bg-navy-800 opacity-0" />
       <div data-promotion aria-hidden="true" className="pointer-events-none absolute z-4 overflow-hidden rounded-2xl border border-gold/40 bg-navy-800 opacity-0 shadow-2xl motion-reduce:hidden">
-        <img src={slides[activeIndex]!.video.poster} alt={cmsValue("home.hero", "alt_copy", "")} className="size-full object-cover" />
+        <CmsImage src={slides[activeIndex]!.video.poster} alt={cmsValue("home.hero", "alt_copy", "")} className="size-full object-cover" />
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-navy-900/65 md:bg-navy-900/30" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-navy-900/90 via-navy-900/50 to-transparent" />

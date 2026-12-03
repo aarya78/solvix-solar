@@ -12,6 +12,7 @@ export {
   blockPage,
   blockGroup,
   contentDefaults,
+  validateBlock,
   type BlockKey,
   type FieldSchema,
 } from '../../../backend/src/cms/catalog'

@@ -3,7 +3,7 @@ import test from 'node:test'
 import { eq } from 'drizzle-orm'
 import { NEWS_TOPICS, seedCalculators, seedContent, seedNews } from '../src/db/seed.js'
 import { CALCULATOR_EXAMPLES, CONTENT_BLOCKS } from '../src/db/seed-data.js'
-import { blockKeys } from '../src/cms/catalog.js'
+import { blockKeys, contentDefaults } from '../src/cms/catalog.js'
 import { calculatorRuns, cmsBlocks, cmsRevisions, newsItems } from '../src/db/schema.js'
 import { testDatabase } from './database.js'
 import { HERO_SLIDES } from '../../frontend/src/data/heroSlides.ts'
@@ -71,6 +71,7 @@ test('failed or invalid news feeds leave the cache untouched', async () => {
 })
 
 test('seed snapshots match the existing website content and calculator formulas', () => {
+  for(const block of CONTENT_BLOCKS) assert.deepEqual(contentDefaults[block.key as keyof typeof contentDefaults],block.value,block.key)
   assert.deepEqual(CONTENT_BLOCKS, [
     { key: 'hero.slides', value: HERO_SLIDES },
     { key: 'businesses.verticals', value: VERTICALS },

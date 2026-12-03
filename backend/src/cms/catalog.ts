@@ -6,6 +6,26 @@ export const blockKeys = Object.keys(contentDefaults) as BlockKey[]
 export const isBlockKey = (key: string): key is BlockKey => Object.hasOwn(contentDefaults, key)
 export function safeUrl(value: string, media = false, allowBase = media): boolean {
   if (!value) return true
+  if (media && /[?&]focus[XY]=/.test(value)) {
+    try {
+      const url = new URL(value, 'https://media.invalid')
+      if (
+        !['focusX', 'focusY'].every((key) => {
+          const value = url.searchParams.get(key)
+          return (
+            value !== null &&
+            !!value.trim() &&
+            Number.isFinite(Number(value)) &&
+            Number(value) >= 0 &&
+            Number(value) <= 100
+          )
+        })
+      )
+        return false
+    } catch {
+      return false
+    }
+  }
   if (/[\u0000-\u0020\u007f\\]/.test(value) || value.startsWith('//')) return false
   if (/^\/(?!\/)/.test(value) || (!media && /^#[a-zA-Z0-9_-]*$/.test(value))) return true
   if (media && allowBase && /^[a-zA-Z0-9_-]+$/.test(value)) return true

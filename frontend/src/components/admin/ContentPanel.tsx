@@ -10,6 +10,7 @@ import {
   blockPage,
   blockGroup,
   contentDefaults,
+  validateBlock,
   type BlockKey,
 } from '@/lib/cms'
 import { Button } from '@/components/ui/button'
@@ -33,7 +34,7 @@ const pretty = (value: unknown) => JSON.stringify(value, null, 2) ?? 'null'
 function ContentEditor({ block, onClose }: { block: EditableBlock; onClose: () => void }) {
   const client = useQueryClient()
   const [value, setValue] = useState(block.value),
-    [raw, setRaw] = useState(false),
+    [raw, setRaw] = useState(!validateBlock(block.key, block.value).success),
     [json, setJson] = useState(pretty(block.value)),
     [diff, setDiff] = useState(false)
   const schema = blockFields[block.key as BlockKey]
@@ -108,7 +109,14 @@ function ContentEditor({ block, onClose }: { block: EditableBlock; onClose: () =
               onClick={() => {
                 if (raw) {
                   try {
-                    setValue(JSON.parse(json))
+                    const parsed: unknown = JSON.parse(json)
+                    if (schema && !validateBlock(block.key, parsed).success) {
+                      toast.error(
+                        'This JSON does not match the current block format. Fix it or load the original defaults.',
+                      )
+                      return
+                    }
+                    setValue(parsed)
                     setRaw(false)
                   } catch {
                     toast.error('Fix the JSON before returning to the form.')
@@ -124,6 +132,29 @@ function ContentEditor({ block, onClose }: { block: EditableBlock; onClose: () =
             <Button type="button" size="sm" variant="outline" onClick={() => setDiff(!diff)}>
               Compare live / draft
             </Button>
+            {schema && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={save.isPending}
+                onClick={() => {
+                  if (
+                    !dirty ||
+                    window.confirm(
+                      'Replace unsaved form values with original defaults? Nothing is saved until you choose Save draft.',
+                    )
+                  ) {
+                    const defaults = structuredClone(contentDefaults[block.key as BlockKey])
+                    setValue(defaults)
+                    setJson(pretty(defaults))
+                    setRaw(false)
+                  }
+                }}
+              >
+                Use original defaults
+              </Button>
+            )}
           </div>
           {diff && (
             <section className="grid gap-3 sm:grid-cols-2">
@@ -175,7 +206,7 @@ function ContentEditor({ block, onClose }: { block: EditableBlock; onClose: () =
             {!!block.id && !!schema && (
               <Button
                 type="button"
-                disabled={save.isPending || dirty}
+                disabled={save.isPending || dirty || !validateBlock(block.key, block.value).success}
                 onClick={() => {
                   setDiff(true)
                   if (window.confirm('Publish this saved draft to the public website?'))
@@ -257,6 +288,7 @@ function ContentEditor({ block, onClose }: { block: EditableBlock; onClose: () =
                         onClick={() => {
                           setValue(r.value)
                           setJson(pretty(r.value))
+                          setRaw(!validateBlock(block.key, r.value).success)
                           setDiff(true)
                         }}
                       >
