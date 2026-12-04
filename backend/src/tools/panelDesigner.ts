@@ -1,3 +1,4 @@
+import {panelConfig,renderText,behavior,type PanelConfig} from './config.js'
 /**
  * Shared Solvix Panel Designer (Basic) engineering and costing maths.
  *
@@ -5,10 +6,10 @@
  * busbar sizes and prices stay identical. Pure functions, no DOM.
  */
 
-export type Mount = 'wall' | 'floor'
-export type BusbarMaterial = 'al' | 'cu'
-export type FeederType = 'MCB' | 'MCCB' | 'Motor'
-export type Poles = 'SP' | 'DP' | 'TP' | 'TPN' | 'FP'
+export type Mount = string
+export type BusbarMaterial = string
+export type FeederType = string
+export type Poles = string
 
 export const POLES: Poles[] = ['SP', 'DP', 'TP', 'TPN', 'FP']
 export const FEEDER_TYPES: FeederType[] = ['MCB', 'MCCB', 'Motor']
@@ -23,22 +24,8 @@ export type Feeder = {
 export const EXAMPLE_FEEDER: Feeder = { type: 'MCB', poles: 'TPN', rating: 32, qty: 4 }
 
 /** Standard breaker ratings, in amps. */
-const STD = [
-  6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000,
-  1250, 1600, 2000, 2500, 3200, 4000,
-]
 
 /** Stock busbar sections as [width, thickness] in mm. */
-const BARS: Record<BusbarMaterial, [number, number][]> = {
-  al: [
-    [20, 5], [25, 5], [25, 10], [30, 10], [40, 10],
-    [50, 10], [60, 10], [80, 10], [100, 10],
-  ],
-  cu: [
-    [15, 3], [20, 3], [20, 5], [25, 5], [25, 10], [30, 10],
-    [40, 10], [50, 10], [60, 10], [80, 10], [100, 10],
-  ],
-}
 
 /** Current density in A/mm². */
 export const DENSITY: Record<BusbarMaterial, number> = { al: 0.8, cu: 1.6 }
@@ -62,39 +49,43 @@ export function sheetWeight(
   t: number,
   doors: number,
   mount: Mount,
+  c:PanelConfig=panelConfig,
+  density=c.enclosureMaterials[0]!.density,
 ): WeightRow[] {
-  const f = 25
-  const kg = (areaMm2: number) => (areaMm2 / 1e6) * t * 7.85
+  mount=behavior(c.mounts,mount)
+  const p=c.parameters
+  const f = p.flangeMm
+  const kg = (areaMm2: number) => (areaMm2 / 1e6) * t * density
 
-  const glandW = Math.max(0, W - 100)
-  const glandD = Math.max(0, D - 60)
+  const glandW = Math.max(0, W - p.glandWidthClearanceMm)
+  const glandD = Math.max(0, D - p.glandDepthClearanceMm)
   // A floor panel is open top and bottom; a wall panel only at the bottom.
   const glandCount = mount === 'floor' ? 2 : 1
-  const cutout = Math.max(0, glandW - 40) * Math.max(0, glandD - 40)
+  const cutout = Math.max(0, glandW - p.glandCutoutClearanceMm) * Math.max(0, glandD - p.glandCutoutClearanceMm)
 
   const rows: WeightRow[] = [
-    { label: 'Body: back', kg: kg((H + 2 * f) * (W + 2 * f)) },
-    { label: 'Body: 2 sides', kg: kg(2 * (H + 2 * f) * (D + 2 * f)) },
+    { label: c.text.label_Body_back, kg: kg((H + 2 * f) * (W + 2 * f)) },
+    { label: c.text.label_Body_2_sides, kg: kg(2 * (H + 2 * f) * (D + 2 * f)) },
     {
-      label: 'Body: top and bottom',
+      label: c.text.label_Body_top_and_bottom,
       kg: kg(2 * (W + 2 * f) * (D + 2 * f) - glandCount * cutout),
     },
     {
-      label: `${doors} door${doors > 1 ? 's' : ''}`,
+      label: renderText(c.text.label_0_door1, [doors, doors > 1 ? c.text.label_s : '']),
       kg: kg(doors * (H + 2 * f) * (W / doors + 2 * f)),
     },
     {
-      label: 'Mounting plate',
-      kg: kg(Math.max(0, H - 100 + 40) * Math.max(0, W - 100 + 40)),
+      label: c.text.label_Mounting_plate,
+      kg: kg(Math.max(0, H - p.plateClearanceMm + p.plateFlangeMm) * Math.max(0, W - p.plateClearanceMm + p.plateFlangeMm)),
     },
     {
-      label: `${glandCount} gland plate${glandCount > 1 ? 's' : ''}`,
+      label: renderText(c.text.label_0_gland_plate1, [glandCount, glandCount > 1 ? c.text.label_s : '']),
       kg: kg(glandCount * glandW * glandD),
     },
   ]
 
   if (mount === 'floor') {
-    rows.push({ label: 'Base frame (100 mm)', kg: kg(2 * (W + D) * 150) })
+    rows.push({ label: c.text.label_Base_frame_100_mm, kg: kg(2 * (W + D) * p.baseDevelopedMm) })
   }
 
   return rows
@@ -104,7 +95,8 @@ export function sheetWeight(
 
 type FeederLoad = { eq: number; dev: number; neutral: boolean }
 
-export function feederLoad(f: Feeder): FeederLoad | null {
+export function feederLoad(f: Feeder,c:PanelConfig=panelConfig): FeederLoad | null {
+  f={...f,type:behavior(c.options['feeders.type'],f.type),poles:behavior(c.options['feeders.poles'],f.poles)}
   const rating = Number(f.rating) || 0
   const qty = Math.max(0, Math.round(Number(f.qty) || 0))
   if (!rating || !qty) return null
@@ -114,8 +106,8 @@ export function feederLoad(f: Feeder): FeederLoad | null {
 
   if (f.type === 'Motor') {
     // ~1.4 A per HP on three phase, ~5 A per HP single phase; 125% for starting.
-    current = threePhase(f.poles) ? rating * 1.4 : rating * 5
-    device = current * 1.25
+    current = threePhase(f.poles) ? rating * c.parameters.motorThreePhaseAmpsPerHp : rating * c.parameters.motorSinglePhaseAmpsPerHp
+    device = current * c.parameters.motorStartFactor
   } else {
     current = rating
     device = rating
@@ -134,10 +126,10 @@ export function feederLoad(f: Feeder): FeederLoad | null {
 export type Busbar = { w: number; t: number; runs: number; a: number }
 
 /** Smallest stock section (allowing up to 4 parallel runs) meeting the area. */
-export function pickBusbar(area: number, material: BusbarMaterial): Busbar | null {
+export function pickBusbar(area: number, material: BusbarMaterial,c:PanelConfig=panelConfig): Busbar | null {
   let best: Busbar | null = null
-  for (const runs of [1, 2, 3, 4]) {
-    for (const [w, t] of BARS[material]) {
+  for (const runs of Array.from({length:Math.floor(c.parameters.maxBusbarRuns)},(_,index)=>index+1)) {
+    for (const {width:w,thickness:t} of c.busbarMaterials.find(row=>row.value===material)!.sections) {
       const a = w * t * runs
       if (a >= area && (!best || a < best.a - 1e-9 || (a === best.a && runs < best.runs))) {
         best = { w, t, runs, a }
@@ -166,8 +158,9 @@ export function recommend(
   feeders: Feeder[],
   diversity: number,
   material: BusbarMaterial,
+  c:PanelConfig=panelConfig,
 ): Recommendation | null {
-  const loads = feeders.map(feederLoad).filter((x): x is FeederLoad => x !== null)
+  const loads = feeders.map(feeder=>feederLoad(feeder,c)).filter((x): x is FeederLoad => x !== null)
   if (!loads.length) return null
 
   const connected = loads.reduce((s, x) => s + x.eq, 0)
@@ -175,15 +168,18 @@ export function recommend(
   const largest = Math.max(...loads.map((x) => x.dev))
 
   // Must clear both the diversified demand and the biggest single outgoing.
-  const incomer = STD.find((s) => s >= demand && s > largest) ?? STD[STD.length - 1]!
+  const ratings=[...c.standardRatings].sort((a,b)=>a-b)
+  const incomer = ratings.find((s) => s >= demand && s > largest) ?? ratings[ratings.length - 1]!
   const fourPole = loads.some((x) => x.neutral)
-  const kind = incomer <= 63 ? 'MCB / isolator' : incomer <= 630 ? 'MCCB' : 'ACB'
+  const kind = incomer <= c.parameters.mcbMaxAmps ? c.text.kind_MCB_isolator : incomer <= c.parameters.mccbMaxAmps ? c.text.kind_MCCB : c.text.kind_ACB
 
-  const area = incomer / DENSITY[material]
-  const bar = pickBusbar(area, material)
-  const neutralBar = fourPole && bar ? pickBusbar(area / 2, material) : null
+  const metal=c.busbarMaterials.find(row=>row.value===material)!
+  const area = incomer / metal.currentDensity
+  const bar = pickBusbar(area, material,c)
+  const neutralBar = fourPole && bar ? pickBusbar(area / 2, material,c) : null
 
-  const minDepth = kind === 'ACB' ? 400 : incomer > 250 ? 250 : kind === 'MCCB' ? 200 : 150
+  const p=c.parameters
+  const minDepth = incomer>p.mccbMaxAmps ? p.acbDepthMm : incomer>p.largeDepthThresholdAmps ? p.largeDepthMm : incomer>p.mcbMaxAmps ? p.mccbDepthMm : p.smallDepthMm
 
   return {
     incomer,
@@ -194,7 +190,7 @@ export function recommend(
     largest,
     bar,
     neutralBar,
-    materialName: material === 'al' ? 'Al' : 'Cu',
+    materialName: metal.abbreviation,
     area,
     minDepth,
   }
@@ -222,6 +218,11 @@ export type PanelInput = {
   costs: { busbar: number; wiring: number; switchgear: number; accessories: number; labour: number }
   profitPct: number
   gstPct: number
+  enclosureMaterial?:string
+  finish?:string
+  sheetRate?:number
+  finishRate?:number
+  features?:{id:string;label:string;qty:number;unitCost:number}[]
 }
 
 export type PanelResult = {
@@ -238,37 +239,41 @@ export type PanelResult = {
   total: number
   hasCost: boolean
   warnings: { size: string[]; weight: string[]; feeders: string[]; price: string[] }
+  breakdown:{material:number;fabrication:number;finish:number;features:number;components:number;wastageKg:number;profit:number;gst:number;total:number}
 }
 
-export function calcPanel(i: PanelInput): PanelResult {
+export function calcPanel(i: PanelInput,c:PanelConfig=panelConfig): PanelResult {
+  const p=c.parameters
+  const mountBehavior=behavior(c.mounts,i.mount)
+  const density=c.enclosureMaterials.find(row=>row.value===i.enclosureMaterial)?.density??c.enclosureMaterials[0]!.density
   const sizeOk = i.H > 0 && i.W > 0 && i.D > 0 && i.t > 0
   const qty = Math.max(1, Math.round(i.qty || 1))
 
   /* step 1 */
   const sizeWarnings: string[] = []
-  if (i.t > 0 && (i.t < 0.8 || i.t > 4)) {
+  if (i.t > 0 && (i.t < p.usualThicknessMin || i.t > p.usualThicknessMax)) {
     sizeWarnings.push(
-      `Sheet thickness ${i.t} mm is outside the usual 0.8–4 mm. Check the value is in mm.`,
+      renderText(c.text.text_Sheet_thickness_0_mm, [i.t]),
     )
   }
-  if (sizeOk && i.mount === 'wall' && i.H > 1400) {
-    sizeWarnings.push(`A wall panel ${i.H} mm high is unusual. Consider floor mounting.`)
+  if (sizeOk && mountBehavior === 'wall' && i.H > p.wallHeightWarningMm) {
+    sizeWarnings.push(renderText(c.text.text_A_wall_panel_0, [i.H]))
   }
-  if (sizeOk && (i.H < 200 || i.W < 200)) {
-    sizeWarnings.push('Height or width below 200 mm is very small for a panel. Check the value is in mm.')
+  if (sizeOk && (i.H < p.smallDimensionWarningMm || i.W < p.smallDimensionWarningMm)) {
+    sizeWarnings.push(c.text.text_Height_or_width_below)
   }
 
   /* step 2 */
-  const rows = sizeOk ? sheetWeight(i.H, i.W, i.D, i.t, i.doors, i.mount) : []
+  const rows = sizeOk ? sheetWeight(i.H, i.W, i.D, i.t, i.doors, i.mount,c,density) : []
   const net = rows.reduce((s, r) => s + r.kg, 0)
 
   const weightWarnings: string[] = []
-  if (i.wastage > 0 && (i.wastage < 1 || i.wastage > 2)) {
-    weightWarnings.push(`Wastage factor ${i.wastage} is outside 1.0–2.0. 1.2–1.5 is typical.`)
+  if (i.wastage > 0 && (i.wastage < p.wastageWarningMin || i.wastage > p.wastageWarningMax)) {
+    weightWarnings.push(renderText(c.text.text_Wastage_factor_0_is, [i.wastage]))
   }
   const rateMissing = !(i.fabRate > 0)
   if (rateMissing) {
-    weightWarnings.push('Fabrication rate not entered. Fabrication cost and price will be understated.')
+    weightWarnings.push(c.text.text_Fabrication_rate_not_entered)
   }
 
   const billed = sizeOk ? net * (i.wastage > 0 ? i.wastage : 1) : 0
@@ -276,15 +281,15 @@ export function calcPanel(i: PanelInput): PanelResult {
 
   /* step 3 */
   const feederWarnings: string[] = []
-  if (i.diversity > 0 && (i.diversity < 0.4 || i.diversity > 1)) {
+  if (i.diversity > 0 && (i.diversity < p.diversityWarningMin || i.diversity > p.diversityWarningMax)) {
     feederWarnings.push(
-      `Diversity ${i.diversity} is outside 0.4–1.0. 0.6–0.8 is typical for distribution boards.`,
+      renderText(c.text.text_Diversity_0_is_outside, [i.diversity]),
     )
   }
-  const rec = recommend(i.feeders, i.diversity, i.material)
+  const rec = recommend(i.feeders, i.diversity, i.material,c)
   if (rec && sizeOk && i.D < rec.minDepth) {
     feederWarnings.push(
-      `Depth ${i.D} mm may be less than the deepest device (${rec.kind} ${rec.incomer} A needs about ${rec.minDepth} mm). Check before cutting sheet.`,
+      renderText(c.text.text_Depth_0_mm_may, [i.D, rec.kind, rec.incomer, rec.minDepth]),
     )
   }
 
@@ -296,7 +301,10 @@ export function calcPanel(i: PanelInput): PanelResult {
     Math.max(0, i.costs.accessories) +
     Math.max(0, i.costs.labour)
 
-  const cost = fabCost + lineTotal
+  const materialCost=billed*Math.max(0,i.sheetRate??0)
+  const finishCost=sizeOk?net/(density*i.t)*Math.max(0,i.finishRate??0):0
+  const featureCost=(i.features??[]).reduce((sum,row)=>sum+Math.max(0,row.qty)*Math.max(0,row.unitCost),0)
+  const cost = fabCost + lineTotal + materialCost + finishCost + featureCost
   const profit = Math.max(0, i.profitPct || 0)
   const gst = Math.max(0, i.gstPct || 0)
   const sell = cost * (1 + profit / 100)
@@ -304,11 +312,11 @@ export function calcPanel(i: PanelInput): PanelResult {
   const total = withGst * qty
 
   const priceWarnings: string[] = []
-  if (profit > 60) {
-    priceWarnings.push(`Profit ${profit}% is above 60%. Check you haven't typed the selling price.`)
+  if (profit > p.profitWarningPct) {
+    priceWarnings.push(renderText(c.text.text_Profit_0_is_above, [profit]))
   }
-  if (gst && ![18, 12, 5, 28].includes(gst)) {
-    priceWarnings.push(`GST ${gst}% is not a standard slab. Panels are usually 18%.`)
+  if (gst && !c.gstSlabs.includes(gst)) {
+    priceWarnings.push(renderText(c.text.text_GST_0_is_not, [gst]))
   }
 
   return {
@@ -323,6 +331,7 @@ export function calcPanel(i: PanelInput): PanelResult {
     sell,
     withGst,
     total,
+    breakdown:{material:materialCost,fabrication:fabCost,finish:finishCost,features:featureCost,components:lineTotal,wastageKg:billed-net,profit:sell-cost,gst:withGst-sell,total},
     hasCost: cost > 0,
     warnings: {
       size: sizeWarnings,
@@ -336,44 +345,44 @@ export function calcPanel(i: PanelInput): PanelResult {
 /* ---------- WhatsApp summary ---------- */
 
 /** Customer-facing summary. Costs and profit are deliberately left out. */
-export function buildSummary(i: PanelInput, r: PanelResult): string {
+export function buildSummary(i: PanelInput, r: PanelResult,c:PanelConfig=panelConfig): string {
   const qty = Math.max(1, Math.round(i.qty || 1))
-  const name = i.name.trim() || 'LT panel'
-  const L: string[] = [`*${name}*${qty > 1 ? ` × ${qty} nos` : ''}`]
+  const name = i.name.trim() || c.text.name_LT_panel
+  const L: string[] = [renderText(c.text.L_01, [name, qty > 1 ? renderText(c.text.L_0_nos, [qty]) : ''])]
 
   if (r.sizeOk) {
     L.push(
-      `Size: ${i.H} H × ${i.W} W × ${i.D} D mm, ${i.mount === 'floor' ? 'floor' : 'wall'} mounted`,
-      `Sheet: ${i.t} mm CRCA, ${i.doors} door${i.doors > 1 ? 's' : ''}`,
-      `Approx. sheet weight: ${r.billed.toFixed(0)} kg per panel`,
+      renderText(c.text.text_Size_0_H_1, [i.H, i.W, i.D, i.mount === 'floor' ? c.text.text_floor : c.text.text_wall]),
+      renderText(c.text.text_Sheet_0_mm_CRCA, [i.t, i.doors, i.doors > 1 ? c.text.text_s : '']),
+      renderText(c.text.text_Approx_sheet_weight_0, [r.billed.toFixed(0)]),
     )
   }
 
   const listed = i.feeders.filter((f) => Number(f.rating) > 0 && Number(f.qty) > 0)
   if (listed.length) {
-    L.push('', 'Outgoing feeders:')
+    L.push('', c.text.text_Outgoing_feeders)
     for (const f of listed) {
-      L.push(`• ${f.type} ${f.poles} ${f.rating}${f.type === 'Motor' ? ' HP' : ' A'} × ${f.qty}`)
+      L.push(renderText(c.text.text_0_1_23_4, [f.type, f.poles, f.rating, f.type === 'Motor' ? c.text.text_HP : c.text.text_A, f.qty]))
     }
   }
 
   if (r.rec) {
-    L.push('', `Incomer: ${r.rec.incomer} A ${r.rec.kind}, ${r.rec.poles}`)
+    L.push('', renderText(c.text.text_Incomer_0_A_1, [r.rec.incomer, r.rec.kind, r.rec.poles]))
     if (r.rec.bar) {
       L.push(
-        `Busbar: ${describeBusbar(r.rec.bar)} ${r.rec.materialName}` +
+        renderText(c.text.text_Busbar_0_1, [describeBusbar(r.rec.bar), r.rec.materialName]) +
           (r.rec.neutralBar
-            ? ` (neutral ${r.rec.neutralBar.w} × ${r.rec.neutralBar.t} mm)`
+            ? renderText(c.text.text_neutral_0_1_mm, [r.rec.neutralBar.w, r.rec.neutralBar.t])
             : ''),
       )
     }
   }
 
   if (r.hasCost) {
-    L.push('', `Price per panel: ${inr(r.sell)} + GST ${i.gstPct}% = ${inr(r.withGst)}`)
-    if (qty > 1) L.push(`Total for ${qty} panels: ${inr(r.total)} (incl. GST)`)
+    L.push('', renderText(c.text.text_Price_per_panel_0, [inr(r.sell), i.gstPct, inr(r.withGst)]))
+    if (qty > 1) L.push(renderText(c.text.text_Total_for_0_panels, [qty, inr(r.total)]))
   }
 
-  L.push('', '_Made with Solvix Panel Designer · solvixgroup.in_')
+  L.push('', c.text.text_Made_with_Solvix_Panel)
   return L.join('\n')
 }

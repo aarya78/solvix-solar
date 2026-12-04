@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -54,7 +55,7 @@ export default function AccountPage() {
     setError("");
     setSaved(false);
     if (newPassword !== String(data.get("confirmPassword"))) {
-      setError("New passwords do not match.");
+      setError(cmsValue("account.page", "text_New_passwords_do_not_match", "New passwords do not match."));
       return;
     }
     setBusy(true);
@@ -92,7 +93,7 @@ export default function AccountPage() {
       setError(
         error instanceof Error
           ? error.message
-          : "Could not save your details. Please try again.",
+          : cmsValue("account.page", "saveError", "Could not save your details. Please try again."),
       );
       if (error instanceof ApiError && error.status === 401)
         void account.refetch();
@@ -101,9 +102,9 @@ export default function AccountPage() {
     }
   }
 
-  if (reauthenticate) return <Navigate to="/login?updated=1" replace />;
+  if (reauthenticate) return <Navigate to={cmsValue("account.page", "to_loginupdated1", "/login?updated=1")} replace />;
   if (!busy && !account.isPending && !account.isError && !account.data)
-    return <Navigate to="/login" replace />;
+    return <Navigate to={cmsValue("account.page", "to_login", "/login")} replace />;
   const user = account.data?.user;
   const ended = user
     ? trialEnded(user) ||
@@ -116,51 +117,47 @@ export default function AccountPage() {
     <div className="min-h-screen bg-soft text-ink">
       <header className="border-b border-line bg-white">
         <nav
-          aria-label="Account"
+          aria-label={cmsValue("account.page", "aria_label_Account", "Account")}
           className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8"
         >
           <Link
-            to="/"
+            to={cmsValue("account.page", "to_copy", "/")}
             className="flex items-center gap-3 font-display text-lg font-bold"
           >
             <img
-              src="/assets/logo.png"
-              alt=""
+              src={cmsValue("site.logo", "markImage", "/assets/logo.png")}
+              alt={cmsValue("account.page", "alt_copy", "")}
               className="h-10 w-10 object-contain"
             />
-            <span>Solvix</span>
+            <span>{cmsValue("account.page", "text_Solvix", "Solvix")}</span>
           </Link>
           <AccountMenu />
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         <Button variant="ghost" asChild className="mb-5 -ml-3">
-          <Link to="/">
+          <Link to={cmsValue("account.page", "to_copy", "/")}>
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Back to Solvix
-          </Link>
+            {cmsValue("account.page", "text_Back_to_Solvix", "Back to Solvix")}</Link>
         </Button>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-3xl font-bold sm:text-4xl">
-              My account
-            </h1>
+              {cmsValue("account.page", "text_My_account", "My account")}</h1>
             <p className="mt-2 text-sub">
-              Your profile, account security and Solvix trial.
-            </p>
+              {cmsValue("account.page", "text_Your_profile_account_security_and", "Your profile, account security and Solvix trial.")}</p>
           </div>
           <Button asChild variant="outline" className="bg-white">
-            <Link to="/tools">Open engineering tools</Link>
+            <Link to={cmsValue("account.page", "to_tools", "/tools")}>{cmsValue("account.page", "text_Open_engineering_tools", "Open engineering tools")}</Link>
           </Button>
         </div>
         {account.isPending ? (
-          <p role="status">Loading your account…</p>
+          <p role="status">{cmsValue("account.page", "text_Loading_your_account", "Loading your account…")}</p>
         ) : account.isError ? (
           <div>
-            <p role="alert">Unable to load your account.</p>
+            <p role="alert">{cmsValue("account.page", "text_Unable_to_load_your_account", "Unable to load your account.")}</p>
             <Button onClick={() => void account.refetch()} className="mt-3">
-              Retry
-            </Button>
+              {cmsValue("account.page", "text_Retry", "Retry")}</Button>
           </div>
         ) : (
           user &&
@@ -169,12 +166,9 @@ export default function AccountPage() {
               <Card className="min-w-0 border-line shadow-none">
                 <CardHeader className="border-b border-line">
                   <CardTitle className="font-display text-xl">
-                    Profile details
-                  </CardTitle>
+                    {cmsValue("account.page", "text_Profile_details", "Profile details")}</CardTitle>
                   <CardDescription>
-                    Keep your contact details up to date. Confirm changes with
-                    your current password.
-                  </CardDescription>
+                    {cmsValue("account.page", "text_Keep_your_contact_details_up", "Keep your contact details up to date. Confirm changes with your current password.")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <form
@@ -185,7 +179,7 @@ export default function AccountPage() {
                   >
                     <fieldset disabled={busy} className="space-y-5">
                       <div className="space-y-2">
-                        <Label htmlFor="profile-name">Name</Label>
+                        <Label htmlFor="profile-name">{cmsValue("account.page", "text_Name", "Name")}</Label>
                         <Input
                           id="profile-name"
                           name="name"
@@ -196,7 +190,7 @@ export default function AccountPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="profile-email">Email</Label>
+                        <Label htmlFor="profile-email">{cmsValue("account.page", "text_Email", "Email")}</Label>
                         <Input
                           id="profile-email"
                           name="email"
@@ -208,14 +202,14 @@ export default function AccountPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="profile-mobile">Mobile number</Label>
+                        <Label htmlFor="profile-mobile">{cmsValue("account.page", "text_Mobile_number", "Mobile number")}</Label>
                         <Input
                           id="profile-mobile"
                           name="mobile"
                           type="tel"
                           autoComplete="tel"
                           defaultValue={user.mobile ?? ""}
-                          placeholder="+91 98765 43210"
+                          placeholder={cmsValue("account.page", "placeholder_91_98765_43210", "+91 98765 43210")}
                           maxLength={32}
                           required
                         />
@@ -226,15 +220,12 @@ export default function AccountPage() {
                             className="size-4 text-blue"
                             aria-hidden="true"
                           />
-                          Account security
-                        </h2>
+                          {cmsValue("account.page", "text_Account_security", "Account security")}</h2>
                         <p className="mt-2 text-sm text-sub">
-                          Your existing password is never displayed. Leave the
-                          new password fields blank to keep it.
-                        </p>
+                          {cmsValue("account.page", "text_Your_existing_password_is_never", "Your existing password is never displayed. Leave the new password fields blank to keep it.")}</p>
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="profile-password">New password</Label>
+                        <Label htmlFor="profile-password">{cmsValue("account.page", "text_New_password", "New password")}</Label>
                         <Input
                           id="profile-password"
                           name="newPassword"
@@ -244,13 +235,11 @@ export default function AccountPage() {
                           maxLength={256}
                         />
                         <p className="text-xs text-sub">
-                          At least 12 characters.
-                        </p>
+                          {cmsValue("account.page", "text_At_least_12_characters", "At least 12 characters.")}</p>
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="profile-confirm">
-                          Confirm new password
-                        </Label>
+                          {cmsValue("account.page", "text_Confirm_new_password", "Confirm new password")}</Label>
                         <Input
                           id="profile-confirm"
                           name="confirmPassword"
@@ -261,8 +250,7 @@ export default function AccountPage() {
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="profile-current">
-                          Current password
-                        </Label>
+                          {cmsValue("account.page", "text_Current_password", "Current password")}</Label>
                         <Input
                           id="profile-current"
                           name="currentPassword"
@@ -273,9 +261,7 @@ export default function AccountPage() {
                         />
                       </div>
                       <p className="text-sm text-sub">
-                        Changing your email or password logs out all devices.
-                        Log in again with your updated details.
-                      </p>
+                        {cmsValue("account.page", "text_Changing_your_email_or_password", "Changing your email or password logs out all devices. Log in again with your updated details.")}</p>
                       {error && (
                         <p role="alert" className="text-sm text-destructive">
                           {error}
@@ -283,11 +269,10 @@ export default function AccountPage() {
                       )}
                       {saved && (
                         <p role="status" className="text-sm text-blue">
-                          Your profile has been updated.
-                        </p>
+                          {cmsValue("account.page", "text_Your_profile_has_been_updated", "Your profile has been updated.")}</p>
                       )}
                       <Button type="submit" className="w-full sm:w-auto">
-                        {busy ? "Saving…" : "Save changes"}
+                        {busy ? cmsValue("account.page", "text_Saving", "Saving…") : cmsValue("account.page", "text_Save_changes", "Save changes")}
                       </Button>
                     </fieldset>
                   </form>
@@ -298,70 +283,65 @@ export default function AccountPage() {
                   <CardHeader>
                     <div className="flex items-center justify-between gap-2">
                       <CardTitle className="font-display text-xl">
-                        Your plan
-                      </CardTitle>
+                        {cmsValue("account.page", "text_Your_plan", "Your plan")}</CardTitle>
                       <Badge variant="secondary">
-                        {ended ? "Trial ended" : "Free trial"}
+                        {ended ? cmsValue("account.page", "text_Trial_ended", "Trial ended") : cmsValue("account.page", "text_Free_trial", "Free trial")}
                       </Badge>
                     </div>
                     <CardDescription>
-                      Shared across your engineering tools.
-                    </CardDescription>
+                      {cmsValue("account.page", "text_Shared_across_your_engineering_tools", "Shared across your engineering tools.")}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-5">
                     <div>
                       <p className="font-display text-3xl font-bold">
                         {user.credits}
                         <span className="ml-2 text-sm font-normal text-sub">
-                          trial credits left
-                        </span>
+                          {cmsValue("account.page", "text_trial_credits_left", "trial credits left")}</span>
                       </p>
                       <p className="mt-2 text-sm text-sub">
-                        5 credits per submitted calculation.
-                      </p>
+                        {cmsValue("account.page", "text_5_credits_per_submitted_calculation", "5 credits per submitted calculation.")}</p>
                     </div>
                     <dl className="grid gap-4 border-y border-line py-5 text-sm">
                       <div className="flex flex-wrap justify-between gap-2">
-                        <dt className="text-sub">Account created</dt>
+                        <dt className="text-sub">{cmsValue("account.page", "text_Account_created", "Account created")}</dt>
                         <dd>{date(user.createdAt)}</dd>
                       </div>
                       <div className="flex flex-wrap justify-between gap-2">
-                        <dt className="text-sub">Trial ends</dt>
+                        <dt className="text-sub">{cmsValue("account.page", "text_Trial_ends", "Trial ends")}</dt>
                         <dd>
                           {user.trialEndsAt
                             ? date(user.trialEndsAt)
-                            : "On credit exhaustion"}
+                            : cmsValue("account.page", "text_On_credit_exhaustion", "On credit exhaustion")}
                         </dd>
                       </div>
                       <div className="flex flex-wrap justify-between gap-2">
-                        <dt className="text-sub">Days remaining</dt>
+                        <dt className="text-sub">{cmsValue("account.page", "text_Days_remaining", "Days remaining")}</dt>
                         <dd>
                           {ended
-                            ? "0 — trial ended"
+                            ? cmsValue("account.page", "text_0_trial_ended", "0 — trial ended")
                             : days === null
-                              ? "No time limit"
+                              ? cmsValue("account.page", "text_No_time_limit", "No time limit")
                               : `${days} ${days === 1 ? "day" : "days"}`}
                         </dd>
                       </div>
                       <div className="flex flex-wrap justify-between gap-2">
-                        <dt className="text-sub">Last payment status</dt>
-                        <dd>No payments yet</dd>
+                        <dt className="text-sub">{cmsValue("account.page", "text_Last_payment_status", "Last payment status")}</dt>
+                        <dd>{cmsValue("account.page", "text_No_payments_yet", "No payments yet")}</dd>
                       </div>
                       <div className="flex flex-wrap justify-between gap-2">
-                        <dt className="text-sub">Paid plan days remaining</dt>
-                        <dd>No paid plan</dd>
+                        <dt className="text-sub">{cmsValue("account.page", "text_Paid_plan_days_remaining", "Paid plan days remaining")}</dt>
+                        <dd>{cmsValue("account.page", "text_No_paid_plan", "No paid plan")}</dd>
                       </div>
                     </dl>
                     <p className="text-sm text-sub">
                       {ended
-                        ? "Your free trial has ended. "
+                        ? cmsValue("account.page", "text_Your_free_trial_has_ended", "Your free trial has ended. ")
                         : user.trialEndsAt
-                          ? "Your trial ends on the date above or when credits run out. "
-                          : "Your trial is credit-limited, with no calendar expiry. "}
-                      Paid checkout is not enabled yet.
-                    </p>
+                          ? cmsValue("account.page", "text_Your_trial_ends_on_the", "Your trial ends on the date above or when credits run out. ")
+                          : cmsValue("account.page", "text_Your_trial_is_creditlimited_with", "Your trial is credit-limited, with no calendar expiry. ")}
+                      {cmsValue("account.page", "text_Paid_checkout_is_not_enabled", "Paid checkout is not enabled yet.")}</p>
                     <Button asChild variant="outline" className="w-full">
-                      <Link to="/subscription">View subscription plans</Link>
+                      <Link to={cmsValue("account.page", "to_subscription", "/subscription")}>{cmsValue("account.page", "text_View_subscription_plans", "View subscription plans")}</Link>
                     </Button>
                   </CardContent>
                 </Card>

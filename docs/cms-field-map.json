@@ -1,0 +1,6332 @@
+[
+  {
+    "block": "site.app",
+    "field": "text_Loading_contact",
+    "file": "frontend/src/App.tsx",
+    "line": 19
+  },
+  {
+    "block": "site.app",
+    "field": "text_Loading_signin",
+    "file": "frontend/src/App.tsx",
+    "line": 20
+  },
+  {
+    "block": "site.app",
+    "field": "text_Loading_account",
+    "file": "frontend/src/App.tsx",
+    "line": 21
+  },
+  {
+    "block": "site.app",
+    "field": "text_Loading_plan",
+    "file": "frontend/src/App.tsx",
+    "line": 22
+  },
+  {
+    "block": "site.app",
+    "field": "text_Loading_panel_designer",
+    "file": "frontend/src/App.tsx",
+    "line": 23
+  },
+  {
+    "block": "site.app",
+    "field": "text_Loading_tools",
+    "file": "frontend/src/App.tsx",
+    "line": 24
+  },
+  {
+    "block": "site.app",
+    "field": "text_Loading_workspace",
+    "file": "frontend/src/App.tsx",
+    "line": 25
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "to_login",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 14
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "text_Register_Login",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 14
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "template_Account_menu_for_0",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 17
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "to_account",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 25
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "text_My_account",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 25
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "to_tools",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 26
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "text_Engineering_tools",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 26
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "to_paneldesigner",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 27
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "text_Panel_designer",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 27
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "text_Could_not_log_out_Please",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 29
+  },
+  {
+    "block": "account.accountMenu",
+    "field": "text_Logout",
+    "file": "frontend/src/components/account/AccountMenu.tsx",
+    "line": 29
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "aria_label_Premium_pricing_plans",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 16
+  },
+  {
+    "block": "site.pricing",
+    "field": "premiumPlans",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 17
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Save",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 23
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_copy",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 29
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Planned_Premium_features",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 34
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_The_same_Premium_roadmap_with",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 35
+  },
+  {
+    "block": "site.pricing",
+    "field": "premiumFeatures",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 37
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "template_Billed_yearly_at_0_Save",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 42
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "template_Billed_monthly_at_0_when",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 42
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Choose",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 45
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "to_paneldesigner",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 45
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "template_Upgrade_Now_0_plan",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 45
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Upgrade_Now",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 45
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Start_with_20_free_credits",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 51
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Premium_plan",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 56
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "template_0_per_1",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 57
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Checkout_is_not_available_yet",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 57
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Premium_features_credit_allowances_payment",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 59
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Checkout_coming_soon",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 60
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "to_tools",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 61
+  },
+  {
+    "block": "account.pricingPlans",
+    "field": "text_Open_trial_tools",
+    "file": "frontend/src/components/account/PricingPlans.tsx",
+    "line": 61
+  },
+  {
+    "block": "account.submitCalculation",
+    "field": "text_Submitting",
+    "file": "frontend/src/components/account/SubmitCalculation.tsx",
+    "line": 9
+  },
+  {
+    "block": "account.submitCalculation",
+    "field": "text_Submit_5_credits",
+    "file": "frontend/src/components/account/SubmitCalculation.tsx",
+    "line": 9
+  },
+  {
+    "block": "account.submitCalculation",
+    "field": "text_Only_submitted_calculations_use_credits",
+    "file": "frontend/src/components/account/SubmitCalculation.tsx",
+    "line": 11
+  },
+  {
+    "block": "account.submitCalculation",
+    "field": "text_Submitted_inputs_and_results_are",
+    "file": "frontend/src/components/account/SubmitCalculation.tsx",
+    "line": 12
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "aria_label_Loading_your_trial",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 14
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Your_trial_status_couldnt_be",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 15
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Retry",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 15
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Your_next_project_starts_with",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 20
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Log_in_or_register_to",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 21
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "to_login",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 24
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Start_free_trial",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 24
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "to_paneldesigner",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 25
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Upgrade_Now",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 25
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_4_submissions_No_card_required",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 26
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_20_credits",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 36
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "template_0_trial_credits_remaining",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 37
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Your_free_trial_credits_have",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 38
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_Your_free_trial_has_ended",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 38
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "template_5_credits_per_submission0",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 38
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "to_subscription",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 40
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_View_upgrade_plans",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 40
+  },
+  {
+    "block": "account.toolAccess",
+    "field": "text_View_Premium",
+    "file": "frontend/src/components/account/ToolAccess.tsx",
+    "line": 40
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 30
+  },
+  {
+    "block": "tools.battery",
+    "field": "template_Hi_Solvix_I_need_battery",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 31
+  },
+  {
+    "block": "tools.battery",
+    "field": "text_Load_to_back_up_kW",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 39
+  },
+  {
+    "block": "tools.battery",
+    "field": "text_kW",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 51
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Backup_needed",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 57
+  },
+  {
+    "block": "tools.battery",
+    "field": "template_0_hrs",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 62
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Average_load_during_backup",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 68
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Hours_the_same_load_also",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 80
+  },
+  {
+    "block": "tools.battery",
+    "field": "template_0_hrs",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 85
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Charge_the_battery_from",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 91
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Solar",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 95
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Wind",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 96
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Solar_Wind",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 97
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Average_wind_speed_at_site",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 104
+  },
+  {
+    "block": "tools.battery",
+    "field": "template_0_ms",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 109
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Share_of_energy_from_wind",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 117
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Battery_type",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 129
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Lithium_LFP",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 133
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Leadacid",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 134
+  },
+  {
+    "block": "tools.battery",
+    "field": "text_Get_a_battery_quotation",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 141
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Battery_capacity_to_install",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 148
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Energy_the_load_uses_in",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 150
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Inverter_PCS_rating",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 151
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Capacity_just_to_recharge_the",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 154
+  },
+  {
+    "block": "tools.battery",
+    "field": "label_Discharge_rate_Crate",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 158
+  },
+  {
+    "block": "tools.battery",
+    "field": "text_Choose_your_inputs_then_submit",
+    "file": "frontend/src/components/calculator/BatteryPanel.tsx",
+    "line": 162
+  },
+  {
+    "block": "tools.solar",
+    "field": "text_CG",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 34
+  },
+  {
+    "block": "tools.solar",
+    "field": "template_monthly_bill_about_0",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 42
+  },
+  {
+    "block": "tools.solar",
+    "field": "template_0_1_of_2",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 43
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 45
+  },
+  {
+    "block": "tools.solar",
+    "field": "template_Hi_Solvix_Id_like_a",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 46
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Calculate_by",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 53
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Monthly_bill",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 57
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Land_roof_area",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 58
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Property_type",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 63
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Residential",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 67
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Commercial_Industrial",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 68
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Average_monthly_electricity_bill",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 75
+  },
+  {
+    "block": "tools.solar",
+    "field": "text_Available_area",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 87
+  },
+  {
+    "block": "tools.solar",
+    "field": "aria_label_Area_unit",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 100
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Installation",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 107
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Rooftop",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 111
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Groundmounted_open_land",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 112
+  },
+  {
+    "block": "tools.solar",
+    "field": "text_State_for_state_topup_subsidy",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 121
+  },
+  {
+    "block": "tools.solar",
+    "field": "text_Other_state_central_subsidy_only",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 124
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Electricity_tariff_per_unit",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 131
+  },
+  {
+    "block": "tools.solar",
+    "field": "aria_label_Include_recommended_battery_storage",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 144
+  },
+  {
+    "block": "tools.solar",
+    "field": "text_Include_recommended_battery_storage_BESS",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 146
+  },
+  {
+    "block": "tools.solar",
+    "field": "text_Book_a_free_site_survey",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 151
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Recommended_solar_size",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 158
+  },
+  {
+    "block": "tools.solar",
+    "field": "label_Units_generated_month",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 159
+  },
+  {
+    "block": "tools.solar",
+    "field": "text_Choose_your_inputs_then_submit",
+    "file": "frontend/src/components/calculator/SolarPanel.tsx",
+    "line": 168
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 47
+  },
+  {
+    "block": "tools.wind",
+    "field": "template_Hi_Solvix_Id_like_a",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 48
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Property_type",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 55
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Residential",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 59
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Commercial_Industrial",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 60
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Calculate_by",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 65
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Monthly_bill",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 69
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Turbine_size",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 70
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Average_monthly_electricity_bill",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 77
+  },
+  {
+    "block": "tools.wind",
+    "field": "text_Turbine_size",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 88
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Average_wind_speed_at_hub",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 98
+  },
+  {
+    "block": "tools.wind",
+    "field": "template_0_ms",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 103
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Electricity_tariff_per_unit",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 110
+  },
+  {
+    "block": "tools.wind",
+    "field": "aria_label_Include_recommended_battery_storage",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 123
+  },
+  {
+    "block": "tools.wind",
+    "field": "text_Include_recommended_battery_storage_BESS",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 125
+  },
+  {
+    "block": "tools.wind",
+    "field": "text_Book_a_wind_site_assessment",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 130
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Units_generated_month",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 138
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Estimated_savings_month",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 139
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Estimated_savings_year",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 140
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Capacity_factor_at_your_wind",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 142
+  },
+  {
+    "block": "tools.wind",
+    "field": "label_Solar_needed_for_the_same",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 144
+  },
+  {
+    "block": "tools.wind",
+    "field": "text_Estimate_uses_a_standard_windspeed",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 157
+  },
+  {
+    "block": "tools.wind",
+    "field": "text_Choose_your_inputs_then_submit",
+    "file": "frontend/src/components/calculator/WindPanel.tsx",
+    "line": 158
+  },
+  {
+    "block": "site.settings",
+    "field": "(whole block)",
+    "file": "frontend/src/components/common/CmsContent.tsx",
+    "line": 73
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/common/CmsContent.tsx",
+    "line": 74
+  },
+  {
+    "block": "site.formOptions",
+    "field": "(runtime option label)",
+    "file": "frontend/src/components/forms/FormControls.tsx",
+    "line": 95
+  },
+  {
+    "block": "site.formControls",
+    "field": "text_Pick_a_date",
+    "file": "frontend/src/components/forms/FormControls.tsx",
+    "line": 141
+  },
+  {
+    "block": "site.formControls",
+    "field": "aria_label_Choose_preferred_date",
+    "file": "frontend/src/components/forms/FormControls.tsx",
+    "line": 148
+  },
+  {
+    "block": "site.formControls",
+    "field": "text_Optional_date",
+    "file": "frontend/src/components/forms/FormControls.tsx",
+    "line": 161
+  },
+  {
+    "block": "site.formControls",
+    "field": "text_Clear_date",
+    "file": "frontend/src/components/forms/FormControls.tsx",
+    "line": 172
+  },
+  {
+    "block": "site.assistant",
+    "field": "greeting",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 24
+  },
+  {
+    "block": "site.assistant",
+    "field": "greeting",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 24
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 66
+  },
+  {
+    "block": "site.assistant",
+    "field": "aria_label_Chat_on_WhatsApp",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 69
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Ask_Solvix",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 97
+  },
+  {
+    "block": "site.assistant",
+    "field": "aria_label_Ask_Solvix_assistant",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 105
+  },
+  {
+    "block": "site.logo",
+    "field": "markImage",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 116
+  },
+  {
+    "block": "site.assistant",
+    "field": "alt_copy",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 117
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Ask_Solvix",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 122
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Instant_answers_Team_on_WhatsApp",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 124
+  },
+  {
+    "block": "site.assistant",
+    "field": "aria_label_Close_assistant",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 129
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_copy",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 163
+  },
+  {
+    "block": "site.assistant",
+    "field": "quickChips",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 171
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Ask_a_question",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 185
+  },
+  {
+    "block": "site.assistant",
+    "field": "placeholder_Ask_about_subsidy_battery_cost",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 191
+  },
+  {
+    "block": "site.assistant",
+    "field": "aria_label_Send",
+    "file": "frontend/src/components/layout/AskSolvix.tsx",
+    "line": 197
+  },
+  {
+    "block": "footer.content",
+    "field": "columns",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 39
+  },
+  {
+    "block": "footer.content",
+    "field": "columns",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 40
+  },
+  {
+    "block": "footer.content",
+    "field": "aria_label_Solvix_Group_footer",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 65
+  },
+  {
+    "block": "footer.content",
+    "field": "text_Good_energy",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 69
+  },
+  {
+    "block": "footer.content",
+    "field": "text_Great_things_ahead",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 69
+  },
+  {
+    "block": "footer.content",
+    "field": "text_Solar_storage_electrical_engineering",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 70
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 72
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 72
+  },
+  {
+    "block": "footer.content",
+    "field": "aria_label_Reach_us",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 74
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 76
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 76
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 77
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 77
+  },
+  {
+    "block": "footer.content",
+    "field": "text_WhatsApp",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 77
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 79
+  },
+  {
+    "block": "footer.content",
+    "field": "text_copy",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 79
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 79
+  },
+  {
+    "block": "footer.content",
+    "field": "template_Footer_0",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 84
+  },
+  {
+    "block": "footer.content",
+    "field": "text_copy2",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 93
+  },
+  {
+    "block": "footer.content",
+    "field": "text_Solvix_Group_All_rights_reserved",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 93
+  },
+  {
+    "block": "footer.content",
+    "field": "text_Solar_EPC_technical_consultants_Made",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 93
+  },
+  {
+    "block": "footer.content",
+    "field": "href_top",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 94
+  },
+  {
+    "block": "footer.content",
+    "field": "text_Back_to_top",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 94
+  },
+  {
+    "block": "footer.content",
+    "field": "href_top",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 101
+  },
+  {
+    "block": "footer.content",
+    "field": "aria_label_Solvix_Group_back_to_top",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 101
+  },
+  {
+    "block": "footer.content",
+    "field": "text_SOLVIX",
+    "file": "frontend/src/components/layout/Footer.tsx",
+    "line": 103
+  },
+  {
+    "block": "navigation.labels",
+    "field": "aria_label_Solvix_Group_home",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 187
+  },
+  {
+    "block": "site.logo",
+    "field": "headerImage",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 193
+  },
+  {
+    "block": "navigation.labels",
+    "field": "alt_copy",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 194
+  },
+  {
+    "block": "navigation.labels",
+    "field": "aria_label_Main",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 205
+  },
+  {
+    "block": "navigation.megaMenus",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 207
+  },
+  {
+    "block": "navigation.links",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 239
+  },
+  {
+    "block": "navigation.labels",
+    "field": "aria_label_Open_menu",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 262
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_Menu",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 272
+  },
+  {
+    "block": "site.logo",
+    "field": "markImage",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 275
+  },
+  {
+    "block": "navigation.labels",
+    "field": "alt_copy",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 276
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_SOLVIX",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 283
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_GROUP",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 285
+  },
+  {
+    "block": "navigation.labels",
+    "field": "aria_label_Mobile",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 288
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_My_account",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 298
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_Register_Login",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 298
+  },
+  {
+    "block": "navigation.labels",
+    "field": "to_tools",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 307
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_Engineering_tools",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 308
+  },
+  {
+    "block": "navigation.labels",
+    "field": "to_paneldesigner",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 319
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_Panel_designer",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 322
+  },
+  {
+    "block": "navigation.mobileLinks",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 326
+  },
+  {
+    "block": "navigation.megaMenus",
+    "field": "(whole block)",
+    "file": "frontend/src/components/layout/Header.tsx",
+    "line": 343
+  },
+  {
+    "block": "navigation.labels",
+    "field": "text_grid_contentstart_gap1",
+    "file": "frontend/src/components/layout/MegaPanel.tsx",
+    "line": 68
+  },
+  {
+    "block": "site.search",
+    "field": "aria_label_Search_Solvix",
+    "file": "frontend/src/components/layout/SearchOverlay.tsx",
+    "line": 50
+  },
+  {
+    "block": "site.search",
+    "field": "text_Search_Solvix",
+    "file": "frontend/src/components/layout/SearchOverlay.tsx",
+    "line": 56
+  },
+  {
+    "block": "site.search",
+    "field": "placeholder_Search_solar_panels_street_lights",
+    "file": "frontend/src/components/layout/SearchOverlay.tsx",
+    "line": 62
+  },
+  {
+    "block": "site.search",
+    "field": "aria_label_Close_search",
+    "file": "frontend/src/components/layout/SearchOverlay.tsx",
+    "line": 69
+  },
+  {
+    "block": "site.search",
+    "field": "text_Nothing_matched",
+    "file": "frontend/src/components/layout/SearchOverlay.tsx",
+    "line": 93
+  },
+  {
+    "block": "site.search",
+    "field": "text_Try_solar_battery_panel_or",
+    "file": "frontend/src/components/layout/SearchOverlay.tsx",
+    "line": 93
+  },
+  {
+    "block": "site.panelDesignerText",
+    "field": "panelText",
+    "file": "frontend/src/components/panel-designer/controls.tsx",
+    "line": 12
+  },
+  {
+    "block": "designer.controls",
+    "field": "template_Help_0",
+    "file": "frontend/src/components/panel-designer/controls.tsx",
+    "line": 21
+  },
+  {
+    "block": "designer.controls",
+    "field": "text_copy",
+    "file": "frontend/src/components/panel-designer/controls.tsx",
+    "line": 24
+  },
+  {
+    "block": "designer.controls",
+    "field": "text_DEMO",
+    "file": "frontend/src/components/panel-designer/controls.tsx",
+    "line": 163
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_Type",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 62
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_Poles",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 64
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_Rating",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 66
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_Qty",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 68
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "template_Feeder_0_type",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 79
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "template_Feeder_0_poles",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 84
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "template_Feeder_0_rating",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 91
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_HP",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 103
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "template_Feeder_0_quantity",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 109
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "template_Remove_feeder_0",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 126
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_No_feeders_yet_Example_row",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 136
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_Use_this_example",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 143
+  },
+  {
+    "block": "designer.feederRows",
+    "field": "text_Add_feeder",
+    "file": "frontend/src/components/panel-designer/FeederRows.tsx",
+    "line": 154
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_Solvix_Premium_From_1299month",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 24
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_More_tools_for_your_next",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 26
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_20_trial_credits_5_credits",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 28
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "features",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 30
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "to_subscription",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 46
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_View_Premium",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 46
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_Your_Basic_designer_is_included",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 50
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_GA_DRAWING_SPDB1",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 58
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_800_600_250_mm",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 71
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_SHEET_84_FT_CUTTING_PLAN",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 74
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_Used_86_Offcut_24_1220",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 95
+  },
+  {
+    "block": "designer.proUpgrade",
+    "field": "text_QUOTATION_PDF",
+    "file": "frontend/src/components/panel-designer/ProUpgrade.tsx",
+    "line": 98
+  },
+  {
+    "block": "home.about",
+    "field": "quote",
+    "file": "frontend/src/components/sections/AboutSection.tsx",
+    "line": 8
+  },
+  {
+    "block": "home.about",
+    "field": "text_Founders_Message",
+    "file": "frontend/src/components/sections/AboutSection.tsx",
+    "line": 87
+  },
+  {
+    "block": "home.about",
+    "field": "paragraphs",
+    "file": "frontend/src/components/sections/AboutSection.tsx",
+    "line": 99
+  },
+  {
+    "block": "home.about",
+    "field": "paragraphs",
+    "file": "frontend/src/components/sections/AboutSection.tsx",
+    "line": 101
+  },
+  {
+    "block": "home.about",
+    "field": "text_Founder_Solvix_Group",
+    "file": "frontend/src/components/sections/AboutSection.tsx",
+    "line": 102
+  },
+  {
+    "block": "businesses.verticals",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 21
+  },
+  {
+    "block": "businesses.verticals",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 68
+  },
+  {
+    "block": "home.businesses",
+    "field": "eyebrow_Businesses",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 84
+  },
+  {
+    "block": "home.businesses",
+    "field": "text_One_group",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 85
+  },
+  {
+    "block": "home.businesses",
+    "field": "text_Every_part_of_the_energy",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 85
+  },
+  {
+    "block": "home.businesses",
+    "field": "href_contact",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 86
+  },
+  {
+    "block": "home.businesses",
+    "field": "text_Talk_to_our_team",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 86
+  },
+  {
+    "block": "businesses.verticals",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 94
+  },
+  {
+    "block": "home.businesses",
+    "field": "alt_copy",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 109
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 213
+  },
+  {
+    "block": "home.businesses",
+    "field": "template_Hi_Solvix_I_would_like",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 214
+  },
+  {
+    "block": "home.businesses",
+    "field": "text_Enquire_now",
+    "file": "frontend/src/components/sections/BusinessesSection.tsx",
+    "line": 219
+  },
+  {
+    "block": "home.calculator",
+    "field": "label_Solar_BESS",
+    "file": "frontend/src/components/sections/CalculatorSection.tsx",
+    "line": 8
+  },
+  {
+    "block": "home.calculator",
+    "field": "label_Wind_turbine",
+    "file": "frontend/src/components/sections/CalculatorSection.tsx",
+    "line": 9
+  },
+  {
+    "block": "home.calculator",
+    "field": "label_Battery_backup",
+    "file": "frontend/src/components/sections/CalculatorSection.tsx",
+    "line": 10
+  },
+  {
+    "block": "home.calculator",
+    "field": "aria_label_Calculator_type",
+    "file": "frontend/src/components/sections/CalculatorSection.tsx",
+    "line": 19
+  },
+  {
+    "block": "home.careers",
+    "field": "eyebrow_Join_Us",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 20
+  },
+  {
+    "block": "home.careers",
+    "field": "text_Build_Indias",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 21
+  },
+  {
+    "block": "home.careers",
+    "field": "text_cleanenergy_future",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 21
+  },
+  {
+    "block": "home.careers",
+    "field": "text_with_us",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 21
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 24
+  },
+  {
+    "block": "home.careers",
+    "field": "text_Career_at_Solvix",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 24
+  },
+  {
+    "block": "home.careers",
+    "field": "text_Send_your_CV",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 26
+  },
+  {
+    "block": "home.careers",
+    "field": "tiles",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 31
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 34
+  },
+  {
+    "block": "home.careers",
+    "field": "text_Send_your_CV_to",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 59
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 60
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/CareersSection.tsx",
+    "line": 61
+  },
+  {
+    "block": "home.clients",
+    "field": "eyebrow_Customers_Served",
+    "file": "frontend/src/components/sections/ClientsSection.tsx",
+    "line": 10
+  },
+  {
+    "block": "home.clients",
+    "field": "text_Trusted_by_businesses",
+    "file": "frontend/src/components/sections/ClientsSection.tsx",
+    "line": 11
+  },
+  {
+    "block": "home.clients",
+    "field": "text_that_matter",
+    "file": "frontend/src/components/sections/ClientsSection.tsx",
+    "line": 11
+  },
+  {
+    "block": "home.clients",
+    "field": "src_assetsclientspng",
+    "file": "frontend/src/components/sections/ClientsSection.tsx",
+    "line": 17
+  },
+  {
+    "block": "home.clients",
+    "field": "alt_Client_logos_ABIS_IB_Group",
+    "file": "frontend/src/components/sections/ClientsSection.tsx",
+    "line": 18
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Your_enquiry_is_saved_securely",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 33
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Please_enter_your_name_and",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 48
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Please_enter_your_name_and",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 49
+  },
+  {
+    "block": "home.contact",
+    "field": "template_Enquiry_0Hi_Solvix_Im_1",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 65
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 66
+  },
+  {
+    "block": "home.contact",
+    "field": "template_Your_enquiry_has_been_saved",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 67
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Enquiry_saved",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 68
+  },
+  {
+    "block": "home.contact",
+    "field": "template_Reference_0",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 68
+  },
+  {
+    "block": "home.contact",
+    "field": "saveError",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 71
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Enquiry_not_saved",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 73
+  },
+  {
+    "block": "home.contact",
+    "field": "eyebrow_Contact_Us",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 81
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Lets_power",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 81
+  },
+  {
+    "block": "home.contact",
+    "field": "text_your_tomorrow",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 81
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Call_WhatsApp",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 88
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 90
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 91
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 94
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 95
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Email",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 101
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 103
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 103
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Office",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 108
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 110
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 112
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Your_name",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 128
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Phone",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 134
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Im_interested_in",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 146
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Message",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 152
+  },
+  {
+    "block": "home.contact",
+    "field": "placeholder_City_roof_size_monthly_bill",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 156
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Saving",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 163
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Send_enquiry",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 163
+  },
+  {
+    "block": "home.contact",
+    "field": "text_Follow_up_on_WhatsApp",
+    "file": "frontend/src/components/sections/ContactSection.tsx",
+    "line": 177
+  },
+  {
+    "block": "home.film",
+    "field": "image_bgdarkgrid",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 28
+  },
+  {
+    "block": "home.film",
+    "field": "alt_copy",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 29
+  },
+  {
+    "block": "home.film",
+    "field": "eyebrow_Watch",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 39
+  },
+  {
+    "block": "home.film",
+    "field": "text_Solvix",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 40
+  },
+  {
+    "block": "home.film",
+    "field": "text_in_30_seconds",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 40
+  },
+  {
+    "block": "home.film",
+    "field": "lede_Solar_storage_wind_electrical_and",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 41
+  },
+  {
+    "block": "home.film",
+    "field": "poster",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 52
+  },
+  {
+    "block": "home.film",
+    "field": "film",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 57
+  },
+  {
+    "block": "home.film",
+    "field": "text_Your_browser_cant_play_this",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 58
+  },
+  {
+    "block": "home.film",
+    "field": "aria_label_Play_the_Solvix_film",
+    "file": "frontend/src/components/sections/FilmSection.tsx",
+    "line": 64
+  },
+  {
+    "block": "home.future",
+    "field": "image_bgdarkgrid",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 65
+  },
+  {
+    "block": "home.future",
+    "field": "alt_copy",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 66
+  },
+  {
+    "block": "home.future",
+    "field": "eyebrow_Energy_of_Tomorrow",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 76
+  },
+  {
+    "block": "home.future",
+    "field": "text_Where_Indias_energy_is_going",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 77
+  },
+  {
+    "block": "home.future",
+    "field": "text_and_how_we_get_you",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 77
+  },
+  {
+    "block": "home.future",
+    "field": "lede_Six_shifts_that_will_reshape",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 78
+  },
+  {
+    "block": "home.future",
+    "field": "milestones",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 87
+  },
+  {
+    "block": "home.future",
+    "field": "shifts",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 100
+  },
+  {
+    "block": "home.future",
+    "field": "text_Solvix",
+    "file": "frontend/src/components/sections/FutureSection.tsx",
+    "line": 111
+  },
+  {
+    "block": "home.hero",
+    "field": "aria_label_Upcoming_slides",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 46
+  },
+  {
+    "block": "home.hero",
+    "field": "template_Go_to_slide_0_1",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 60
+  },
+  {
+    "block": "home.hero",
+    "field": "alt_copy",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 79
+  },
+  {
+    "block": "home.hero",
+    "field": "text_Explore_this_story",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 86
+  },
+  {
+    "block": "home.hero",
+    "field": "text_copy",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 86
+  },
+  {
+    "block": "home.hero",
+    "field": "aria_label_Choose_a_slide_along_the",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 146
+  },
+  {
+    "block": "home.hero",
+    "field": "template_0_slide_1",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 170
+  },
+  {
+    "block": "home.hero",
+    "field": "text_copy2",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 184
+  },
+  {
+    "block": "hero.slides",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 212
+  },
+  {
+    "block": "home.hero",
+    "field": "aria_label_Solvix_Group_highlights",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 396
+  },
+  {
+    "block": "home.hero",
+    "field": "alt_copy",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 450
+  },
+  {
+    "block": "home.hero",
+    "field": "template_0_of_1_2",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 457
+  },
+  {
+    "block": "home.hero",
+    "field": "text_Slide",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 490
+  },
+  {
+    "block": "home.hero",
+    "field": "text_of",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 490
+  },
+  {
+    "block": "home.hero",
+    "field": "text_copy3",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 490
+  },
+  {
+    "block": "home.hero",
+    "field": "text_copy4",
+    "file": "frontend/src/components/sections/HeroSection.tsx",
+    "line": 490
+  },
+  {
+    "block": "home.impact",
+    "field": "cards",
+    "file": "frontend/src/components/sections/ImpactSection.tsx",
+    "line": 20
+  },
+  {
+    "block": "home.impact",
+    "field": "eyebrow_Impact",
+    "file": "frontend/src/components/sections/ImpactSection.tsx",
+    "line": 82
+  },
+  {
+    "block": "home.impact",
+    "field": "text_For_a",
+    "file": "frontend/src/components/sections/ImpactSection.tsx",
+    "line": 82
+  },
+  {
+    "block": "home.impact",
+    "field": "text_sustainable_tomorrow",
+    "file": "frontend/src/components/sections/ImpactSection.tsx",
+    "line": 82
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Please_enter_your_name_and",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 118
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Please_enter_your_name_and",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 119
+  },
+  {
+    "block": "home.investors",
+    "field": "saveError",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 141
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Meeting_request_not_saved",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 143
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Meeting_request_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 149
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Name_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 149
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Organisation_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 150
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Phone_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 151
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Email_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 152
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Type_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 153
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Interest_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 153
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Investment_size_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 154
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Meeting_01_2",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 156
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Message_0",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 158
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 161
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 162
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Meeting_request_0_1",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 163
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Meeting_request_saved",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 167
+  },
+  {
+    "block": "home.investors",
+    "field": "template_Reference_0_Well_contact_you",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 167
+  },
+  {
+    "block": "home.investors",
+    "field": "image_bgdarkgrid",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 176
+  },
+  {
+    "block": "home.investors",
+    "field": "alt_copy",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 177
+  },
+  {
+    "block": "home.investors",
+    "field": "eyebrow_Investors_Partnerships",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 187
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Grow_with_us",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 188
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Lets_meet",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 188
+  },
+  {
+    "block": "home.investors",
+    "field": "lede_For_investors_strategic_partners_dealers",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 189
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Why_Solvix",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 196
+  },
+  {
+    "block": "home.investors",
+    "field": "why",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 198
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Growth_areas",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 207
+  },
+  {
+    "block": "home.investors",
+    "field": "growth",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 209
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Ways_to_work_with_us",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 220
+  },
+  {
+    "block": "home.investors",
+    "field": "ways",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 222
+  },
+  {
+    "block": "home.investors",
+    "field": "href_assetssolvixcompanyprofilepdf",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 236
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Company_profile_PDF",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 242
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Request_a_meeting",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 253
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Our_founders_office_replies_within",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 255
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Full_name",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 258
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Organisation",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 259
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Phone_WhatsApp",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 260
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Email",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 261
+  },
+  {
+    "block": "home.investors",
+    "field": "text_I_am_a",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 265
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Area_of_interest",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 274
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Indicative_investment_size",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 276
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Meeting_preference",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 278
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Preferred_date",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 279
+  },
+  {
+    "block": "home.investors",
+    "field": "label_Preferred_time",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 280
+  },
+  {
+    "block": "home.investors",
+    "field": "text_What_would_you_like_to",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 285
+  },
+  {
+    "block": "home.investors",
+    "field": "placeholder_A_few_lines_about_your",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 289
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Saving",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 297
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Request_meeting",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 297
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 300
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Meeting_request_Solvix_Group",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 301
+  },
+  {
+    "block": "home.investors",
+    "field": "text_or_email",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 305
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 305
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Reference",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 316
+  },
+  {
+    "block": "home.investors",
+    "field": "text_Your_meeting_request_has_been",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 318
+  },
+  {
+    "block": "home.investors",
+    "field": "text_send_it_by_email",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 320
+  },
+  {
+    "block": "home.investors",
+    "field": "text_or",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 321
+  },
+  {
+    "block": "home.investors",
+    "field": "text_follow_up_on_WhatsApp",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 328
+  },
+  {
+    "block": "home.investors",
+    "field": "text_copy",
+    "file": "frontend/src/components/sections/InvestorsSection.tsx",
+    "line": 329
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "name_SPDB1_to_32_example",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 89
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Panel_size",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 182
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Fabrication_rate",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 183
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Feeders",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 184
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Price",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 185
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_First_saved_job",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 186
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "copied",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 199
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "copyFallback",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 199
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_The_example_panel_isnt_saved",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 205
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_Panel_012",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 210
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_You_have",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 216
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_saved_jobs_Delete_one_to",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 216
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "href_pdpro",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 217
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_upgrade_to_Pro",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 218
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_to_see_the_upcoming_subscription",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 219
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "saved",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 224
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "saveError",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 224
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_Loaded_0_Customise_it_then",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 244
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "aria_label_Published_panel_designs",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 250
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Start_from_a_Solvix_panel",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 251
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Load_a_published_template_then",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 252
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Loading_panel_designs",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 254
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Published_designs_are_unavailable_You",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 257
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Retry",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 258
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_copy",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 266
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_copy",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 266
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_mm",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 266
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Wallmounted",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 266
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Floorstanding",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 266
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_copy2",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 266
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_feeder_rows",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 266
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_Load_design_0",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 268
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Load_design",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 268
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_No_published_designs_yet_Start",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 272
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_New_job",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 284
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Load_example_panel",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 293
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "aria_label_Help_language",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 300
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_English",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 314
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Hinglish",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 314
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 319
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Hi_Solvix_I_need_help",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 319
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_WhatsApp_help",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 320
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Enter_your_panel_inputs_below",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 324
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Getting_started",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 329
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Panel_name",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 356
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "placeholder_eg_SPDB1_to_32",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 361
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Order_quantity",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 365
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_Panel_size",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 381
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "H_Height",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 387
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "W_Width",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 387
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "D_Depth",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 387
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Mounting",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 409
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Wall",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 415
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Floor",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 416
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Sheet_thickness",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 419
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Doors",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 431
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_Weight_fabrication",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 443
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Wastage_factor",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 445
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Fabrication_rate",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 459
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Enter_rate",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 466
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "placeholder_eg_180",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 476
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_kg",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 494
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Net_sheet_weight",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 498
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_kg",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 500
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Enter_your_panel_inputs_then",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 506
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_0_kg",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 515
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Billed_weight_per_panel",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 516
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Enter_rate",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 523
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Fabrication_cost_per_panel",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 526
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_Feeders",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 533
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Diversity_factor",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 541
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Busbar_material",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 554
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Aluminium",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 560
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Copper",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 561
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_Incomer_0_A_1_2",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 572
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Why_connected_load",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 574
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_A_per_phase_diversity",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 574
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_copy3",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 575
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_A_largest_outgoing",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 575
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_A_Next_standard_rating_above",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 575
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_A",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 575
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_Busbar_0_1_per_phase2",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 579
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Why",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 583
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_A2",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 583
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Amm",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 583
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_mm_needed",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 584
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_0_runs_of",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 585
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_copy",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 586
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_gives",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 586
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_mm2",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 586
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Neutral_sized_at_half_of",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 586
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_Busbar_special_design_needed",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 589
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Above",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 590
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_A_get_the_busbar_designed",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 590
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_Incomer_and_busbar",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 594
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Add_at_least_one_feeder",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 595
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Submit_your_panel_inputs_to",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 595
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_Quick_price",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 602
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Busbar",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 606
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Wiring",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 607
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Switchgear",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 608
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Accessories",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 609
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Labour",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 610
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "placeholder_0",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 628
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Fabrication_from_step_2",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 638
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Profit",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 654
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_GST",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 666
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Your_cost_per_panel_internal",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 685
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "label_Selling_price_per_panel_before",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 689
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_Selling_price_per_panel_with",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 693
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "template_Total_for_0_panel1_with",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 698
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Fabrication_rate_is_missing_in",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 705
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_WhatsApp_summary",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 710
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Summary_to_send",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 712
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Copy_summary",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 721
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Open_in_WhatsApp",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 723
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Your_costs_and_profit_never",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 729
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "title_Saved_jobs",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 733
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_copy4",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 735
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_of",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 735
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_copy5",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 735
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Saved",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 747
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_open_now",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 753
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Open",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 766
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Delete",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 768
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_No_saved_jobs_yet_Fill",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 773
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Save_this_job",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 779
+  },
+  {
+    "block": "home.panelDesigner",
+    "field": "text_Jobs_are_saved_in_this",
+    "file": "frontend/src/components/sections/PanelDesignerSection.tsx",
+    "line": 785
+  },
+  {
+    "block": "home.pricing",
+    "field": "text_Solvix_Premium",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 65
+  },
+  {
+    "block": "home.pricing",
+    "field": "text_Better_tools_for_your_next",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 66
+  },
+  {
+    "block": "home.pricing",
+    "field": "text_From_renewable_energy_planning_to",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 67
+  },
+  {
+    "block": "home.pricing",
+    "field": "to_login",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 69
+  },
+  {
+    "block": "home.pricing",
+    "field": "text_Start_free_trial",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 69
+  },
+  {
+    "block": "home.pricing",
+    "field": "href_premiumplans",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 70
+  },
+  {
+    "block": "home.pricing",
+    "field": "text_Explore_plans",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 70
+  },
+  {
+    "block": "home.pricing",
+    "field": "aria_label_Engineering_disciplines",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 74
+  },
+  {
+    "block": "home.pricing",
+    "field": "label_Solar_energy",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 75
+  },
+  {
+    "block": "home.pricing",
+    "field": "label_Wind_power",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 75
+  },
+  {
+    "block": "home.pricing",
+    "field": "label_Energy_storage",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 75
+  },
+  {
+    "block": "home.pricing",
+    "field": "label_Electrical_panels",
+    "file": "frontend/src/components/sections/PricingSection.tsx",
+    "line": 75
+  },
+  {
+    "block": "home.projects",
+    "field": "eyebrow_Our_Deliverables",
+    "file": "frontend/src/components/sections/ProjectsSection.tsx",
+    "line": 33
+  },
+  {
+    "block": "home.projects",
+    "field": "text_Real_work",
+    "file": "frontend/src/components/sections/ProjectsSection.tsx",
+    "line": 34
+  },
+  {
+    "block": "home.projects",
+    "field": "text_delivered_on_site",
+    "file": "frontend/src/components/sections/ProjectsSection.tsx",
+    "line": 34
+  },
+  {
+    "block": "home.projects",
+    "field": "lede_Photos_from_our_own_project",
+    "file": "frontend/src/components/sections/ProjectsSection.tsx",
+    "line": 35
+  },
+  {
+    "block": "home.projects",
+    "field": "deliverables",
+    "file": "frontend/src/components/sections/ProjectsSection.tsx",
+    "line": 42
+  },
+  {
+    "block": "home.research",
+    "field": "eyebrow_Research_Publications",
+    "file": "frontend/src/components/sections/ResearchSection.tsx",
+    "line": 37
+  },
+  {
+    "block": "home.research",
+    "field": "text_Engineering",
+    "file": "frontend/src/components/sections/ResearchSection.tsx",
+    "line": 38
+  },
+  {
+    "block": "home.research",
+    "field": "text_backed_by_research",
+    "file": "frontend/src/components/sections/ResearchSection.tsx",
+    "line": 38
+  },
+  {
+    "block": "home.research",
+    "field": "papers",
+    "file": "frontend/src/components/sections/ResearchSection.tsx",
+    "line": 42
+  },
+  {
+    "block": "home.research",
+    "field": "text_Read",
+    "file": "frontend/src/components/sections/ResearchSection.tsx",
+    "line": 68
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Solar",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 26
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Electrical",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 27
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Electronics_Lighting",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 28
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Battery_BESS",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 29
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Wind_Hybrid",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 30
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Please_enter_your_name_and",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 68
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Please_enter_your_name_and",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 69
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "saveError",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 92
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Service_request_not_saved",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 94
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Service_request_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 100
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Service_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 100
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Name_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 107
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Phone_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 107
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Site_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 108
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Preferred_date_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 109
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Urgency_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 110
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Customer_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 110
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Problem_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 111
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 113
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Service_request_saved",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 116
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "template_Reference_0",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 116
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "eyebrow_Request_a_Service",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 122
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Tell_us_what_needs_fixing",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 123
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Well_take_it_from_there",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 123
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "lede_Pick_your_service_and_answer",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 124
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Service_needed",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 138
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Your_name",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 199
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Phone_WhatsApp",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 200
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Site_address_city",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 201
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Preferred_visit_date",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 202
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Urgency",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 203
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "label_Customer_type",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 204
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Describe_the_problem",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 209
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "placeholder_What_happened_since_when_any",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 213
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Saving",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 221
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Submit_service_request",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 221
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Reference",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 233
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_Your_request_has_been_saved",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 235
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_open_WhatsApp",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 242
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_or_call",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 243
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 243
+  },
+  {
+    "block": "home.serviceRequest",
+    "field": "text_and_quote_your_reference",
+    "file": "frontend/src/components/sections/ServiceRequestSection.tsx",
+    "line": 243
+  },
+  {
+    "block": "home.services",
+    "field": "cards",
+    "file": "frontend/src/components/sections/ServicesSection.tsx",
+    "line": 18
+  },
+  {
+    "block": "home.services",
+    "field": "eyebrow_Service_Maintenance",
+    "file": "frontend/src/components/sections/ServicesSection.tsx",
+    "line": 66
+  },
+  {
+    "block": "home.services",
+    "field": "text_We_keep_it",
+    "file": "frontend/src/components/sections/ServicesSection.tsx",
+    "line": 67
+  },
+  {
+    "block": "home.services",
+    "field": "running",
+    "file": "frontend/src/components/sections/ServicesSection.tsx",
+    "line": 67
+  },
+  {
+    "block": "home.services",
+    "field": "lede_Repair_servicing_and_annual_maintenance",
+    "file": "frontend/src/components/sections/ServicesSection.tsx",
+    "line": 68
+  },
+  {
+    "block": "home.services",
+    "field": "href_servicerequest",
+    "file": "frontend/src/components/sections/ServicesSection.tsx",
+    "line": 96
+  },
+  {
+    "block": "home.updates",
+    "field": "topics",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 20
+  },
+  {
+    "block": "home.updates",
+    "field": "eyebrow_Recent_Updates",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 35
+  },
+  {
+    "block": "home.updates",
+    "field": "text_Whats_new_in",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 36
+  },
+  {
+    "block": "home.updates",
+    "field": "text_Indias_energy_market",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 36
+  },
+  {
+    "block": "home.updates",
+    "field": "lede_Latest_news_from_across_our",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 37
+  },
+  {
+    "block": "home.updates",
+    "field": "aria_label_Update_topics",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 41
+  },
+  {
+    "block": "home.updates",
+    "field": "text_Live",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 70
+  },
+  {
+    "block": "home.updates",
+    "field": "text_news_appears_here_on_the",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 70
+  },
+  {
+    "block": "home.updates",
+    "field": "text_This_preview_cant_reach_news",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 72
+  },
+  {
+    "block": "home.updates",
+    "field": "text_See_the_latest",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 81
+  },
+  {
+    "block": "home.updates",
+    "field": "text_news",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 81
+  },
+  {
+    "block": "home.updates",
+    "field": "text_Headlines_link_to_the_original",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 110
+  },
+  {
+    "block": "home.updates",
+    "field": "text_Source_feed",
+    "file": "frontend/src/components/sections/UpdatesSection.tsx",
+    "line": 117
+  },
+  {
+    "block": "site.assistant",
+    "field": "lead_Solvix_GreenCarb",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 21
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_supplies_products_recovered_from_endoflife",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 22
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Book_a_free_sample",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 24
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 25
+  },
+  {
+    "block": "site.assistant",
+    "field": "sampleMessage",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 25
+  },
+  {
+    "block": "site.assistant",
+    "field": "lead_Industrial_Solutions",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 33
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_we_design_fabricate_and_install",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 34
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Talk_to_us",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 35
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_contact",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 35
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Under_PM_Surya_Ghar_Muft",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 41
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_See_your_subsidy_in_the",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 42
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_tools",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 42
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Use_the_battery_backup_calculator",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 48
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Size_your_battery",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 49
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_tools",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 49
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Openland_groundmounted_solar_needs_roughly",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 55
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Open_the_land_calculator",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 56
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_tools",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 56
+  },
+  {
+    "block": "site.assistant",
+    "field": "template_Price_depends_on_system_size",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 62
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 62
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Request_a_survey",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 63
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_servicerequest",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 63
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_With_subsidy_home_rooftop_systems",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 69
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Calculate",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 70
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_tools",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 70
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_We_service_solar_electrical_and",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 76
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Raise_a_service_request",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 77
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_servicerequest",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 77
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Yes_we_handle_netmeter_applications",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 83
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Solar_panels_usually_carry_a",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 89
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_A_home_rooftop_system_is",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 95
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Solvix_Wind_builds_wind_and",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 101
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Try_the_wind_turbine_calculator",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 102
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_tools",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 102
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_We_work_on_what_comes",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 108
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_See_Energy_of_Tomorrow",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 109
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_future",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 109
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Try_our_free_Solvix_Panel",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 115
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Open_Panel_Designer",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 116
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_toolstabpaneldesigner",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 116
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Our_Electrical_Capex_team_builds",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 122
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_See_Electrical_Capex",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 123
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_businesses",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 123
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Solvix_Electronics_installs_LED_and",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 129
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_See_our_work",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 130
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_projects",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 130
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Our_founder_has_two_published",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 136
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Read_more",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 137
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_research",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 137
+  },
+  {
+    "block": "site.assistant",
+    "field": "template_We_welcome_investors_strategic_partners",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 143
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 143
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Request_a_meeting",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 144
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_investors",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 144
+  },
+  {
+    "block": "site.assistant",
+    "field": "template_We_hire_engineers_technicians_and",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 150
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 150
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Careers",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 151
+  },
+  {
+    "block": "site.assistant",
+    "field": "href_careers",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 151
+  },
+  {
+    "block": "site.assistant",
+    "field": "template_Solvix_Group_0_1_Call",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 157
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 157
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 157
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 157
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 157
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 157
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Namaste_Ask_me_about_solar",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 163
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Namaste_Im_the_Solvix_assistant",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 179
+  },
+  {
+    "block": "site.assistant",
+    "field": "text_Good_question_our_team_can",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 188
+  },
+  {
+    "block": "site.assistant",
+    "field": "label_Ask_on_WhatsApp",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 190
+  },
+  {
+    "block": "contact.details",
+    "field": "(whole block)",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 191
+  },
+  {
+    "block": "site.assistant",
+    "field": "template_Hi_Solvix_0",
+    "file": "frontend/src/data/askSolvix.ts",
+    "line": 191
+  },
+  {
+    "block": "site.pricing",
+    "field": "premiumPlans",
+    "file": "frontend/src/data/pricing.ts",
+    "line": 7
+  },
+  {
+    "block": "site.search",
+    "field": "searchIndex",
+    "file": "frontend/src/data/searchIndex.ts",
+    "line": 158
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "name_Solar",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 10
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_System_size_kW",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 12
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "placeholder_eg_5",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 12
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Inverter_brand",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 13
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "placeholder_eg_Growatt_Solis",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 13
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Problem",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 16
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "name_Electrical",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 31
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Equipment",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 35
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Problem",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 50
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Rating_kVA_A_if_known",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 64
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "placeholder_eg_125_kVA",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 66
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "name_Electronics_Lighting",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 71
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Item",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 75
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Quantity",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 86
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "placeholder_eg_12",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 86
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Problem",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 89
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "name_Battery_BESS",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 104
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Battery_capacity_kWh",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 106
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "placeholder_eg_10",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 106
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Battery_type",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 109
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Need",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 115
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "name_Wind_Hybrid",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 129
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_System_size_kW",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 131
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "placeholder_eg_3",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 131
+  },
+  {
+    "block": "site.serviceRequest",
+    "field": "label_Need",
+    "file": "frontend/src/data/serviceRequest.ts",
+    "line": 134
+  },
+  {
+    "block": "site.messages",
+    "field": "accountError",
+    "file": "frontend/src/hooks/useAccount.ts",
+    "line": 21
+  },
+  {
+    "block": "site.messages",
+    "field": "submissionError",
+    "file": "frontend/src/hooks/useToolSubmission.ts",
+    "line": 33
+  },
+  {
+    "block": "site.messages",
+    "field": "responses",
+    "file": "frontend/src/lib/cms.ts",
+    "line": 68
+  },
+  {
+    "block": "account.page",
+    "field": "text_New_passwords_do_not_match",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 58
+  },
+  {
+    "block": "account.page",
+    "field": "saveError",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 96
+  },
+  {
+    "block": "account.page",
+    "field": "to_loginupdated1",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 105
+  },
+  {
+    "block": "account.page",
+    "field": "to_login",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 107
+  },
+  {
+    "block": "account.page",
+    "field": "aria_label_Account",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 120
+  },
+  {
+    "block": "account.page",
+    "field": "to_copy",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 124
+  },
+  {
+    "block": "site.logo",
+    "field": "markImage",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 128
+  },
+  {
+    "block": "account.page",
+    "field": "alt_copy",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 129
+  },
+  {
+    "block": "account.page",
+    "field": "text_Solvix",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 132
+  },
+  {
+    "block": "account.page",
+    "field": "to_copy",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 139
+  },
+  {
+    "block": "account.page",
+    "field": "text_Back_to_Solvix",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 141
+  },
+  {
+    "block": "account.page",
+    "field": "text_My_account",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 146
+  },
+  {
+    "block": "account.page",
+    "field": "text_Your_profile_account_security_and",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 148
+  },
+  {
+    "block": "account.page",
+    "field": "to_tools",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 151
+  },
+  {
+    "block": "account.page",
+    "field": "text_Open_engineering_tools",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 151
+  },
+  {
+    "block": "account.page",
+    "field": "text_Loading_your_account",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 155
+  },
+  {
+    "block": "account.page",
+    "field": "text_Unable_to_load_your_account",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 158
+  },
+  {
+    "block": "account.page",
+    "field": "text_Retry",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 160
+  },
+  {
+    "block": "account.page",
+    "field": "text_Profile_details",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 169
+  },
+  {
+    "block": "account.page",
+    "field": "text_Keep_your_contact_details_up",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 171
+  },
+  {
+    "block": "account.page",
+    "field": "text_Name",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 182
+  },
+  {
+    "block": "account.page",
+    "field": "text_Email",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 193
+  },
+  {
+    "block": "account.page",
+    "field": "text_Mobile_number",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 205
+  },
+  {
+    "block": "account.page",
+    "field": "placeholder_91_98765_43210",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 212
+  },
+  {
+    "block": "account.page",
+    "field": "text_Account_security",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 223
+  },
+  {
+    "block": "account.page",
+    "field": "text_Your_existing_password_is_never",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 225
+  },
+  {
+    "block": "account.page",
+    "field": "text_New_password",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 228
+  },
+  {
+    "block": "account.page",
+    "field": "text_At_least_12_characters",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 238
+  },
+  {
+    "block": "account.page",
+    "field": "text_Confirm_new_password",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 242
+  },
+  {
+    "block": "account.page",
+    "field": "text_Current_password",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 253
+  },
+  {
+    "block": "account.page",
+    "field": "text_Changing_your_email_or_password",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 264
+  },
+  {
+    "block": "account.page",
+    "field": "text_Your_profile_has_been_updated",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 272
+  },
+  {
+    "block": "account.page",
+    "field": "text_Saving",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 275
+  },
+  {
+    "block": "account.page",
+    "field": "text_Save_changes",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 275
+  },
+  {
+    "block": "account.page",
+    "field": "text_Your_plan",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 286
+  },
+  {
+    "block": "account.page",
+    "field": "text_Trial_ended",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 288
+  },
+  {
+    "block": "account.page",
+    "field": "text_Free_trial",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 288
+  },
+  {
+    "block": "account.page",
+    "field": "text_Shared_across_your_engineering_tools",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 292
+  },
+  {
+    "block": "account.page",
+    "field": "text_trial_credits_left",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 299
+  },
+  {
+    "block": "account.page",
+    "field": "text_5_credits_per_submitted_calculation",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 302
+  },
+  {
+    "block": "account.page",
+    "field": "text_Account_created",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 306
+  },
+  {
+    "block": "account.page",
+    "field": "text_Trial_ends",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 310
+  },
+  {
+    "block": "account.page",
+    "field": "text_On_credit_exhaustion",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 314
+  },
+  {
+    "block": "account.page",
+    "field": "text_Days_remaining",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 318
+  },
+  {
+    "block": "account.page",
+    "field": "text_0_trial_ended",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 321
+  },
+  {
+    "block": "account.page",
+    "field": "text_No_time_limit",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 323
+  },
+  {
+    "block": "account.page",
+    "field": "text_Last_payment_status",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 328
+  },
+  {
+    "block": "account.page",
+    "field": "text_No_payments_yet",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 329
+  },
+  {
+    "block": "account.page",
+    "field": "text_Paid_plan_days_remaining",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 332
+  },
+  {
+    "block": "account.page",
+    "field": "text_No_paid_plan",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 333
+  },
+  {
+    "block": "account.page",
+    "field": "text_Your_free_trial_has_ended",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 338
+  },
+  {
+    "block": "account.page",
+    "field": "text_Your_trial_ends_on_the",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 340
+  },
+  {
+    "block": "account.page",
+    "field": "text_Your_trial_is_creditlimited_with",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 341
+  },
+  {
+    "block": "account.page",
+    "field": "text_Paid_checkout_is_not_enabled",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 342
+  },
+  {
+    "block": "account.page",
+    "field": "to_subscription",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 344
+  },
+  {
+    "block": "account.page",
+    "field": "text_View_subscription_plans",
+    "file": "frontend/src/pages/AccountPage.tsx",
+    "line": 344
+  },
+  {
+    "block": "contact.page",
+    "field": "text_Contact_Solvix",
+    "file": "frontend/src/pages/ContactPage.tsx",
+    "line": 13
+  },
+  {
+    "block": "home.page",
+    "field": "to_tools",
+    "file": "frontend/src/pages/HomePage.tsx",
+    "line": 33
+  },
+  {
+    "block": "home.page",
+    "field": "to_contact",
+    "file": "frontend/src/pages/HomePage.tsx",
+    "line": 34
+  },
+  {
+    "block": "home.page",
+    "field": "to_toolstabpaneldesigner",
+    "file": "frontend/src/pages/HomePage.tsx",
+    "line": 35
+  },
+  {
+    "block": "login.page",
+    "field": "loginError",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 31
+  },
+  {
+    "block": "login.page",
+    "field": "to_copy",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 37
+  },
+  {
+    "block": "login.page",
+    "field": "text_Back_to_Solvix",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 37
+  },
+  {
+    "block": "site.logo",
+    "field": "markImage",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 40
+  },
+  {
+    "block": "login.page",
+    "field": "alt_Solvix_Group",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 40
+  },
+  {
+    "block": "login.page",
+    "field": "text_Plan_the_plant",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 41
+  },
+  {
+    "block": "login.page",
+    "field": "text_Price_the_panel",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 41
+  },
+  {
+    "block": "login.page",
+    "field": "text_One_account_for_your_Solvix",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 42
+  },
+  {
+    "block": "login.page",
+    "field": "text_Solar_Wind_Storage_Calculator",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 43
+  },
+  {
+    "block": "login.page",
+    "field": "text_Solvix_Panel_Designer_Basic",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 43
+  },
+  {
+    "block": "login.page",
+    "field": "text_20_credits_4_submitted_calculations",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 43
+  },
+  {
+    "block": "login.page",
+    "field": "text_Free_trial",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 47
+  },
+  {
+    "block": "login.page",
+    "field": "text_Create_your_account",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 48
+  },
+  {
+    "block": "login.page",
+    "field": "text_Log_in_to_Solvix",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 48
+  },
+  {
+    "block": "login.page",
+    "field": "text_Register_with_your_name_email",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 49
+  },
+  {
+    "block": "login.page",
+    "field": "text_Enter_your_email_and_password",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 49
+  },
+  {
+    "block": "login.page",
+    "field": "text_Account_updated_Log_in_with",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 52
+  },
+  {
+    "block": "login.page",
+    "field": "text_Account_service_is_unavailable",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 53
+  },
+  {
+    "block": "login.page",
+    "field": "text_Retry",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 53
+  },
+  {
+    "block": "login.page",
+    "field": "text_Checking_your_account",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 53
+  },
+  {
+    "block": "login.page",
+    "field": "text_Name",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 56
+  },
+  {
+    "block": "login.page",
+    "field": "text_Email",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 57
+  },
+  {
+    "block": "login.page",
+    "field": "text_Mobile_number",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 58
+  },
+  {
+    "block": "login.page",
+    "field": "placeholder_91_98765_43210",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 58
+  },
+  {
+    "block": "login.page",
+    "field": "text_815_digits_including_your_country",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 58
+  },
+  {
+    "block": "login.page",
+    "field": "text_Password",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 59
+  },
+  {
+    "block": "login.page",
+    "field": "text_Use_at_least_12_characters",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 59
+  },
+  {
+    "block": "login.page",
+    "field": "text_Please_wait",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 61
+  },
+  {
+    "block": "login.page",
+    "field": "text_Register",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 61
+  },
+  {
+    "block": "login.page",
+    "field": "text_Log_in",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 61
+  },
+  {
+    "block": "login.page",
+    "field": "text_Already_have_an_account",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 64
+  },
+  {
+    "block": "login.page",
+    "field": "text_New_to_Solvix",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 64
+  },
+  {
+    "block": "login.page",
+    "field": "text_Log_in",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 69
+  },
+  {
+    "block": "login.page",
+    "field": "text_Register",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 69
+  },
+  {
+    "block": "login.page",
+    "field": "text_Your_password_is_securely_hashed",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 71
+  },
+  {
+    "block": "login.page",
+    "field": "text_Premium_1299month_or_14999year_Checkout",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 73
+  },
+  {
+    "block": "login.page",
+    "field": "to_subscription",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 73
+  },
+  {
+    "block": "login.page",
+    "field": "text_View_subscription",
+    "file": "frontend/src/pages/LoginPage.tsx",
+    "line": 73
+  },
+  {
+    "block": "notFound.page",
+    "field": "text_Error_404",
+    "file": "frontend/src/pages/NotFoundPage.tsx",
+    "line": 10
+  },
+  {
+    "block": "notFound.page",
+    "field": "text_That_page_isnt",
+    "file": "frontend/src/pages/NotFoundPage.tsx",
+    "line": 12
+  },
+  {
+    "block": "notFound.page",
+    "field": "text_here",
+    "file": "frontend/src/pages/NotFoundPage.tsx",
+    "line": 12
+  },
+  {
+    "block": "notFound.page",
+    "field": "text_The_link_may_be_old",
+    "file": "frontend/src/pages/NotFoundPage.tsx",
+    "line": 16
+  },
+  {
+    "block": "notFound.page",
+    "field": "to_copy",
+    "file": "frontend/src/pages/NotFoundPage.tsx",
+    "line": 18
+  },
+  {
+    "block": "notFound.page",
+    "field": "text_Back_to_Solvix_Group",
+    "file": "frontend/src/pages/NotFoundPage.tsx",
+    "line": 18
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_GA_drawing",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 37
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_SLD",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 38
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Cost_breakup",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 39
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Phase_balance",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 40
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Quotation_PDF",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 41
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_WhatsApp",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 42
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_General_arrangement_front_view_0",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 153
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Gland_plate",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 183
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_mm",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 187
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_mm",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 199
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Depth",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 202
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_mm",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 202
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_FRONT_VIEW_GA",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 204
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Single_line_diagram",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 214
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_SINGLE_LINE_DIAGRAM",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 217
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_A",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 222
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Incomer_MCCB",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 224
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_BUSBAR",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 229
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_A",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 238
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 248
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy2",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 255
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_more_feeder_types_on_sheet",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 255
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_SPDB1_to_32",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 265
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_SPDB",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 267
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "name_ABC_Industries_Pvt_Ltd",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 313
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Transport_to_site",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 323
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_0_panel_quotation12_3_Qty",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 408
+  },
+  {
+    "block": "site.logo",
+    "field": "markImage",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 415
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "alt_Solvix_Group",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 416
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_SOLVIX_PANEL_DESIGNER",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 421
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_LT_panel_sizing_drawings_and",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 423
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_youyourfirmin",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 427
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_PRO",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 429
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Users",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 434
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "to_copy",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 436
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Back_to_site",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 440
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "title_Job",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 448
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Panel_name",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 450
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Quantity",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 453
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Panel_type",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 456
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "panelTypes",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 458
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Diversity",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 461
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Busbar",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 464
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Aluminium_08_Amm",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 466
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Copper_16_Amm",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 467
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "title_Outgoing_feeders",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 473
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Type",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 475
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Poles",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 476
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Rating",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 477
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Qty",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 478
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Feeder_type",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 488
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Poles",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 496
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Rating_in_amps",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 504
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Quantity",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 511
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_Remove_0_feeder",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 519
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Add_feeder",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 538
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_One_row_per_feeder_type",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 540
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "title_Enclosure_sheet",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 543
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Size_mode",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 544
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Auto_size",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 545
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Manual_from_customer_GA",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 545
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Height",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 561
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Width",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 564
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Depth",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 567
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Body",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 572
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Door",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 575
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Mtg_plate",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 578
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Gland_plate",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 581
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Mounting",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 586
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Wall",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 588
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Floor_base_channel",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 589
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Doors",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 592
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Wastage_factor",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 597
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "title_Rates_costing",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 603
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Fabrication",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 605
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Powder_coating",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 608
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_CNC_cutting",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 611
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Busbar_rate",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 614
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Wire_avg",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 617
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Control_wiring",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 620
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Accessories",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 623
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Labour",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 626
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Testing",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 629
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Switchgear_by",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 634
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Customer_excluded",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 636
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Our_firm",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 637
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Switchgear_pnl",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 640
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Switchgear_margin",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 643
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Profit_markup",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 646
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_GST",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 649
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Demo_rates_Replace_them_with",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 653
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "title_Your_firm_printed_on_the",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 656
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_No_logo",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 659
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Upload_logo",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 661
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Remove",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 662
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_PNG_or_JPG_Saved_on",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 665
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Firm_name",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 668
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "placeholder_Your_company_name",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 669
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Phone",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 671
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "placeholder_91",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 672
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Email",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 674
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_GSTIN_optional",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 677
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Address",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 680
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "title_Customer_quotation",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 686
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Customer_company",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 688
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Kind_attention",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 691
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Site_address",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 694
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Quotation_no",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 697
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Date",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 700
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Valid_for",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 703
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Delivery",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 706
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "label_Payment_terms",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 709
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Sample_customer_filled_in_Replace",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 713
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Extra_lines_excl_GST_for",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 716
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Extra_line_description",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 721
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Extra_line_amount",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 727
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_Remove_0",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 735
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Add_line",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 749
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Annexures_in_the_PDF",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 753
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_GA_drawing",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 755
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_SLD",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 755
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Technical_specification",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 755
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Cost_panel",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 780
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Price_panel_GST",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 786
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Order_total_incl_GST",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 792
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_Incomer_for_0_A_design",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 798
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_0_ways",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 799
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_0_feeder_types_1_A",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 799
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_0_kg",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 800
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_CRCA_sheet_at_0_wastage",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 800
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_0_kg",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 801
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "template_0_busbar_3_runs",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 801
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Aluminium",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 801
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Copper",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 801
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_Panel_outputs",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 811
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Cost_breakup_per_panel",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 833
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Fabrication",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 836
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Powder_coating",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 837
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_CNC_cutting",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 838
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Busbar",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 839
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Power_control_wire",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 840
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Accessories",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 841
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Labour",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 842
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Testing",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 843
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Base_channel",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 844
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Switchgear",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 845
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Cost_per_panel",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 855
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Profit",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 861
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy3",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 861
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Price_per_panel",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 867
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_A2",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 890
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Singlepole_feeders_are_spread_RYB",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 895
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy4",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 908
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_QUOTATION",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 912
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_To",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 918
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Kind_attention",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 920
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Description",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 927
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Qty",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 928
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Rate",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 929
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Amount",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 930
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy5",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 936
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy6",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 938
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy6",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 938
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_mm2",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 938
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_door",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 938
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy7",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 938
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_floor_mounted",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 938
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_wall_mounted",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 938
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_A_incomer",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 940
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_outgoing_ways",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 940
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_busbar",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 941
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_1",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 949
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Total_incl",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 956
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_GST",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 956
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Terms",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 963
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Delivery",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 965
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Payment",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 966
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Offer_valid_for",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 967
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_days_from_the_date_above",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 967
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Switchgear2",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 969
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_in_customer_scope",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 969
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_included_in_our_scope",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 969
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_copy8",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 969
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Annexures",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 971
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_GA_drawing",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 973
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Single_line_diagram",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 974
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Technical_specification",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 975
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_None_selected",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 976
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_For",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 979
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Authorised_signatory",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 981
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "aria_label_WhatsApp_summary",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 989
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Copy_message",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 994
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Open_WhatsApp",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 995
+  },
+  {
+    "block": "panelDesigner.page",
+    "field": "text_Example_SPDB_loaded_Sizes_and",
+    "file": "frontend/src/pages/PanelDesignerPage.tsx",
+    "line": 1002
+  },
+  {
+    "block": "subscription.page",
+    "field": "to_copy",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 14
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Back_to_Solvix",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 14
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Your_Solvix_plan",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 15
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Loading_your_plan",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 16
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Unable_to_load_your_plan",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 16
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Retry",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 16
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Register_to_start_your_free",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 17
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Your_free_trial_credits_have",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 18
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Your_free_trial_has_ended",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 18
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Subscribe_to_get_Premium",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 18
+  },
+  {
+    "block": "subscription.page",
+    "field": "template_0_free_trial_credits_left",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 19
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Start_with_20_free_credits",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 19
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_5_credits_per_submitted_calculation",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 19
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Trial_ends",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 19
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_copy",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 19
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Open_tools",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 19
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Start_free_trial",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 19
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Signing_out",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 21
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Sign_out",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 21
+  },
+  {
+    "block": "subscription.page",
+    "field": "text_Could_not_sign_out_Please",
+    "file": "frontend/src/pages/SubscriptionPage.tsx",
+    "line": 22
+  },
+  {
+    "block": "tools.page",
+    "field": "aria_label_Workspace",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 29
+  },
+  {
+    "block": "tools.page",
+    "field": "to_copy",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 30
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Back",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 30
+  },
+  {
+    "block": "tools.page",
+    "field": "to_subscription",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 31
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Your_plan",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 31
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Your_engineering_workspace",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 34
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Plan_renewable_energy_systems_or",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 35
+  },
+  {
+    "block": "tools.page",
+    "field": "aria_label_Engineering_tools",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 38
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Solar_Wind_Storage",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 40
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Panel_Designer_Basic",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 42
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Solar_Wind_Storage_Calculator",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 47
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Estimate_system_size_generation_savings",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 48
+  },
+  {
+    "block": "tools.page",
+    "field": "aria_label_Loading_calculators",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 50
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Electrical_Capex_Free_trial",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 56
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Solvix_Panel_Designer_Basic",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 57
+  },
+  {
+    "block": "tools.page",
+    "field": "text_Size_an_LT_panel_estimate",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 58
+  },
+  {
+    "block": "tools.page",
+    "field": "aria_label_Loading_Panel_Designer",
+    "file": "frontend/src/pages/ToolsPage.tsx",
+    "line": 60
+  }
+]

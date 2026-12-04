@@ -57,15 +57,13 @@ function writeCache(key: string, items: NewsItem[]) {
  */
 export async function fetchTopicNews(topic: Topic): Promise<NewsItem[]> {
   const cacheKey = `solvixNews:${topic.id}`
-  const cached = readCache(cacheKey)
-  if (cached) return cached
 
   // 1. Our own API (server-side cache).
   try {
     const res = await fetch(`/api/news?topic=${encodeURIComponent(topic.id)}`)
     if (res.ok) {
       const items = (await res.json()) as NewsItem[]
-      if (Array.isArray(items) && items.length) {
+      if (Array.isArray(items)) {
         writeCache(cacheKey, items)
         return items
       }
@@ -73,6 +71,9 @@ export async function fetchTopicNews(topic: Topic): Promise<NewsItem[]> {
   } catch {
     // API not reachable yet; fall through to the public readers.
   }
+
+  const cached = readCache(cacheKey)
+  if (cached) return cached
 
   const rss = googleNewsUrl(topic.query)
 

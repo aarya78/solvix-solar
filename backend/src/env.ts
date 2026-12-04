@@ -1,6 +1,5 @@
 import 'dotenv/config'
 import { z } from 'zod'
-import { adminConfigSchema } from './admin/config.js'
 
 const schema = z
   .object({
@@ -26,7 +25,6 @@ const schema = z
   .refine((config) => config.NODE_ENV !== 'production' || !!config.CUSTOMER_JWT_SECRET, {
     path: ['CUSTOMER_JWT_SECRET'], message: 'Set a random JWT signing secret of at least 32 characters in production.',
   })
-  .and(adminConfigSchema)
 
 const parsed = schema.safeParse(process.env)
 

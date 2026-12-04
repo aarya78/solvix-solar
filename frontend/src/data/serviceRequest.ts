@@ -1,18 +1,19 @@
+import { cmsValue } from '@/lib/cms'
 export type Field =
   | { id: string; label: string; kind: 'input'; placeholder: string }
   | { id: string; label: string; kind: 'select'; options: string[] }
 
 export type ServiceKind = 'solar' | 'electrical' | 'electronics' | 'bess' | 'wind'
 
-export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] }> = {
+export function getSERVICE_FORMS(): Record<ServiceKind, { name: string; fields: Field[] }> { return {
   solar: {
-    name: 'Solar',
+    name: cmsValue("site.serviceRequest", "name_Solar", "Solar"),
     fields: [
-      { id: 'systemSize', label: 'System size (kW)', kind: 'input', placeholder: 'e.g. 5' },
-      { id: 'inverter', label: 'Inverter brand', kind: 'input', placeholder: 'e.g. Growatt, Solis' },
+      { id: 'systemSize', label: cmsValue("site.serviceRequest", "label_System_size_kW", "System size (kW)"), kind: 'input', placeholder: cmsValue("site.serviceRequest", "placeholder_eg_5", "e.g. 5") },
+      { id: 'inverter', label: cmsValue("site.serviceRequest", "label_Inverter_brand", "Inverter brand"), kind: 'input', placeholder: cmsValue("site.serviceRequest", "placeholder_eg_Growatt_Solis", "e.g. Growatt, Solis") },
       {
         id: 'issue',
-        label: 'Problem',
+        label: cmsValue("site.serviceRequest", "label_Problem", "Problem"),
         kind: 'select',
         options: [
           'Low generation',
@@ -27,11 +28,11 @@ export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] 
     ],
   },
   electrical: {
-    name: 'Electrical',
+    name: cmsValue("site.serviceRequest", "name_Electrical", "Electrical"),
     fields: [
       {
         id: 'equipment',
-        label: 'Equipment',
+        label: cmsValue("site.serviceRequest", "label_Equipment", "Equipment"),
         kind: 'select',
         options: [
           'LT / HT panel',
@@ -46,7 +47,7 @@ export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] 
       },
       {
         id: 'issue',
-        label: 'Problem',
+        label: cmsValue("site.serviceRequest", "label_Problem", "Problem"),
         kind: 'select',
         options: [
           'Breakdown / no power',
@@ -60,18 +61,18 @@ export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] 
       },
       {
         id: 'rating',
-        label: 'Rating (kVA / A), if known',
+        label: cmsValue("site.serviceRequest", "label_Rating_kVA_A_if_known", "Rating (kVA / A), if known"),
         kind: 'input',
-        placeholder: 'e.g. 125 kVA',
+        placeholder: cmsValue("site.serviceRequest", "placeholder_eg_125_kVA", "e.g. 125 kVA"),
       },
     ],
   },
   electronics: {
-    name: 'Electronics & Lighting',
+    name: cmsValue("site.serviceRequest", "name_Electronics_Lighting", "Electronics & Lighting"),
     fields: [
       {
         id: 'item',
-        label: 'Item',
+        label: cmsValue("site.serviceRequest", "label_Item", "Item"),
         kind: 'select',
         options: [
           'LED street light',
@@ -82,10 +83,10 @@ export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] 
           'Charger / power supply',
         ],
       },
-      { id: 'quantity', label: 'Quantity', kind: 'input', placeholder: 'e.g. 12' },
+      { id: 'quantity', label: cmsValue("site.serviceRequest", "label_Quantity", "Quantity"), kind: 'input', placeholder: cmsValue("site.serviceRequest", "placeholder_eg_12", "e.g. 12") },
       {
         id: 'issue',
-        label: 'Problem',
+        label: cmsValue("site.serviceRequest", "label_Problem", "Problem"),
         kind: 'select',
         options: [
           'Not working',
@@ -100,18 +101,18 @@ export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] 
     ],
   },
   bess: {
-    name: 'Battery / BESS',
+    name: cmsValue("site.serviceRequest", "name_Battery_BESS", "Battery / BESS"),
     fields: [
-      { id: 'capacity', label: 'Battery capacity (kWh)', kind: 'input', placeholder: 'e.g. 10' },
+      { id: 'capacity', label: cmsValue("site.serviceRequest", "label_Battery_capacity_kWh", "Battery capacity (kWh)"), kind: 'input', placeholder: cmsValue("site.serviceRequest", "placeholder_eg_10", "e.g. 10") },
       {
         id: 'chemistry',
-        label: 'Battery type',
+        label: cmsValue("site.serviceRequest", "label_Battery_type", "Battery type"),
         kind: 'select',
         options: ['Lithium', 'Lead-acid', 'Not sure'],
       },
       {
         id: 'issue',
-        label: 'Need',
+        label: cmsValue("site.serviceRequest", "label_Need", "Need"),
         kind: 'select',
         options: [
           'Backup time too low',
@@ -125,12 +126,12 @@ export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] 
     ],
   },
   wind: {
-    name: 'Wind / Hybrid',
+    name: cmsValue("site.serviceRequest", "name_Wind_Hybrid", "Wind / Hybrid"),
     fields: [
-      { id: 'systemSize', label: 'System size (kW)', kind: 'input', placeholder: 'e.g. 3' },
+      { id: 'systemSize', label: cmsValue("site.serviceRequest", "label_System_size_kW", "System size (kW)"), kind: 'input', placeholder: cmsValue("site.serviceRequest", "placeholder_eg_3", "e.g. 3") },
       {
         id: 'issue',
-        label: 'Need',
+        label: cmsValue("site.serviceRequest", "label_Need", "Need"),
         kind: 'select',
         options: [
           'Low output',
@@ -143,6 +144,7 @@ export const SERVICE_FORMS: Record<ServiceKind, { name: string; fields: Field[] 
       },
     ],
   },
+}
 }
 
 export const URGENCY = [

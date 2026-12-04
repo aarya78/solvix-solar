@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Link } from 'react-router-dom'
@@ -20,15 +21,13 @@ export function ProUpgrade() {
     >
       <div>
         <p className="mb-2 font-display text-[12.5px] font-semibold tracking-[0.16em] text-amber-ink uppercase">
-          Solvix Premium · From ₹1,299/month
-        </p>
+          {cmsValue("designer.proUpgrade", "text_Solvix_Premium_From_1299month", "Solvix Premium · From ₹1,299/month")}</p>
         <h3 className="mb-3.5 text-[clamp(22px,2.4vw,28px)] font-normal text-white">
-          More tools for your next panel project.
-        </h3>
+          {cmsValue("designer.proUpgrade", "text_More_tools_for_your_next", "More tools for your next panel project.")}</h3>
 
-        <p className="mb-3 text-sm">20 trial credits. 5 credits per submitted calculation. Planned Premium features:</p>
+        <p className="mb-3 text-sm">{cmsValue("designer.proUpgrade", "text_20_trial_credits_5_credits", "20 trial credits. 5 credits per submitted calculation. Planned Premium features:")}</p>
         <ul className="mb-5 grid gap-[7px] text-[14.5px]">
-          {FEATURES.map((f) => (
+          {cmsValue("designer.proUpgrade", "features", FEATURES).map((f) => (
             <li key={f} className="flex items-start gap-2.5">
               <Check
                 className="mt-1 size-3.5 shrink-0 text-[#7FB4FF]"
@@ -44,12 +43,11 @@ export function ProUpgrade() {
           asChild
           className="rounded-full bg-white px-6 py-6 text-[15px] text-ink hover:bg-[#EAF1FB]"
         >
-          <Link to="/subscription">View Premium</Link>
+          <Link to={cmsValue("designer.proUpgrade", "to_subscription", "/subscription")}>{cmsValue("designer.proUpgrade", "text_View_Premium", "View Premium")}</Link>
         </Button>
 
         <small className="mt-2.5 block text-[12.5px] text-[#9FB0C8]">
-          Your Basic designer is included in the trial. Premium checkout and billing details are coming later.
-        </small>
+          {cmsValue("designer.proUpgrade", "text_Your_Basic_designer_is_included", "Your Basic designer is included in the trial. Premium checkout and billing details are coming later.")}</small>
       </div>
 
       {/* Mock of a Pro output sheet: GA drawing, cutting plan, quotation. */}
@@ -57,8 +55,7 @@ export function ProUpgrade() {
         <svg viewBox="0 0 320 210" className="block h-auto w-full" aria-hidden="true">
           <rect x="0" y="0" width="320" height="210" fill="#fff" />
           <text x="10" y="16" fontSize="9" fontWeight="700" fill="#0A1B33">
-            GA DRAWING · SPDB-1
-          </text>
+            {cmsValue("designer.proUpgrade", "text_GA_DRAWING_SPDB1", "GA DRAWING · SPDB-1")}</text>
           <rect x="10" y="24" width="92" height="140" fill="none" stroke="#0A1B33" strokeWidth="1.5" />
           <rect x="18" y="34" width="76" height="16" fill="#EEF4FC" stroke="#1F6FD1" />
           <g fill="#fff" stroke="#5B6B82">
@@ -71,12 +68,10 @@ export function ProUpgrade() {
           </g>
           <rect x="18" y="140" width="76" height="16" fill="#F5F7FA" stroke="#5B6B82" />
           <text x="10" y="178" fontSize="8" fill="#5B6B82">
-            800 × 600 × 250 mm
-          </text>
+            {cmsValue("designer.proUpgrade", "text_800_600_250_mm", "800 × 600 × 250 mm")}</text>
 
           <text x="120" y="16" fontSize="9" fontWeight="700" fill="#0A1B33">
-            SHEET 8×4 FT · CUTTING PLAN
-          </text>
+            {cmsValue("designer.proUpgrade", "text_SHEET_84_FT_CUTTING_PLAN", "SHEET 8×4 FT · CUTTING PLAN")}</text>
           <rect x="120" y="24" width="190" height="96" fill="#F5F7FA" stroke="#0A1B33" strokeWidth="1.5" />
           <g stroke="#1F6FD1" fill="#DCE9FA">
             <rect x="124" y="28" width="64" height="88" />
@@ -97,12 +92,10 @@ export function ProUpgrade() {
           </defs>
           <rect x="282" y="28" width="24" height="88" fill="url(#pd-hatch)" stroke="#9A5B00" />
           <text x="120" y="134" fontSize="8" fill="#5B6B82">
-            Used 86% · Offcut 24 × 1220 mm reusable
-          </text>
+            {cmsValue("designer.proUpgrade", "text_Used_86_Offcut_24_1220", "Used 86% · Offcut 24 × 1220 mm reusable")}</text>
 
           <text x="120" y="156" fontSize="9" fontWeight="700" fill="#0A1B33">
-            QUOTATION PDF
-          </text>
+            {cmsValue("designer.proUpgrade", "text_QUOTATION_PDF", "QUOTATION PDF")}</text>
           <rect x="120" y="162" width="190" height="40" fill="#fff" stroke="#E3E8EF" />
           <rect x="126" y="168" width="22" height="22" rx="11" fill="#0A1B33" />
           <rect x="154" y="170" width="90" height="5" fill="#0A1B33" />

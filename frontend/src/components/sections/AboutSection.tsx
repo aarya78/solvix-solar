@@ -1,10 +1,12 @@
+import { cmsValue } from '@/lib/cms'
 import { Fragment, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { Card, CardContent } from '@/components/ui/card'
 import { gsap } from '@/lib/gsap'
 
 const QUOTE = '“Every rooftop in India can be a power plant. Our job is to make that simple, reliable and worth it.”'
-const QUOTE_WORDS = QUOTE.split(' ')
+function getQUOTE_WORDS() { return cmsValue("home.about", "quote", QUOTE).split(' ')
+}
 
 const PARAGRAPHS = [
   'India is in the middle of the fastest energy transition in its history. Homes, farms, factories and public institutions are choosing to make their own clean power, and they need a partner who understands both the engineering and the paperwork.',
@@ -82,11 +84,11 @@ export function AboutSection() {
         </div>
         <div data-founder-night aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-ink [clip-path:inset(0%_0%_100%_0%)]" />
         <div ref={introRef} data-founder-intro className="text-center text-ink">
-          <h2 id="founder-title" className="font-display text-[clamp(40px,7vw,96px)] leading-[1.08] font-semibold tracking-[-0.045em] text-current">Founder&apos;s Message</h2>
+          <h2 id="founder-title" className="font-display text-[clamp(40px,7vw,96px)] leading-[1.08] font-semibold tracking-[-0.045em] text-current">{cmsValue("home.about", "text_Founders_Message", "Founder's Message")}</h2>
         </div>
         <div ref={quoteRef} data-founder-quote className="mt-10 text-ink lg:mt-14">
           <blockquote className="mx-auto max-w-[1060px] rounded-2xl bg-blue px-5 py-8 text-center font-display text-[clamp(26px,3.6vw,54px)] leading-[1.22] font-medium tracking-[-0.025em] text-white lg:rounded-none lg:bg-transparent lg:p-0 lg:text-current">
-            {QUOTE_WORDS.map((word, index) => <Fragment key={index}><span data-founder-word className="inline-block">{word}</span>{index < QUOTE_WORDS.length - 1 ? ' ' : ''}</Fragment>)}
+            {getQUOTE_WORDS().map((word, index) => <Fragment key={index}><span data-founder-word className="inline-block">{word}</span>{index < getQUOTE_WORDS().length - 1 ? ' ' : ''}</Fragment>)}
           </blockquote>
         </div>
       </div>
@@ -94,10 +96,10 @@ export function AboutSection() {
         <div ref={messageRef} data-founder-message className="relative bg-ink px-6 py-12 sm:px-10 sm:py-16">
           <Card ref={letterRef} data-founder-letter className="mx-auto w-full max-w-[1120px] gap-0 overflow-hidden rounded-2xl border-[#D6E3F1] border-t-sun bg-[#F8FBFF] py-0 shadow-[0_20px_60px_-35px_rgba(10,27,51,0.35)] border-t-4">
             <CardContent className="grid gap-7 p-6 sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:p-10">
-              <p data-founder-letter-part className="font-display text-[clamp(18px,1.65vw,23px)] leading-[1.65] font-medium text-ink">{PARAGRAPHS[0]}</p>
+              <p data-founder-letter-part className="font-display text-[clamp(18px,1.65vw,23px)] leading-[1.65] font-medium text-ink">{cmsValue("home.about", "paragraphs", PARAGRAPHS)[0]}</p>
               <div className="flex flex-col justify-between gap-7">
-                <p data-founder-letter-part className="text-base leading-[1.8] text-[#415670] sm:text-[17px]">{PARAGRAPHS[1]}</p>
-                <p data-founder-letter-part className="flex items-center gap-3 font-display text-sm font-semibold text-ink sm:text-base"><span aria-hidden="true" className="h-px w-8 shrink-0 bg-sun" />— Founder, Solvix Group</p>
+                <p data-founder-letter-part className="text-base leading-[1.8] text-[#415670] sm:text-[17px]">{cmsValue("home.about", "paragraphs", PARAGRAPHS)[1]}</p>
+                <p data-founder-letter-part className="flex items-center gap-3 font-display text-sm font-semibold text-ink sm:text-base"><span aria-hidden="true" className="h-px w-8 shrink-0 bg-sun" />{cmsValue("home.about", "text_Founder_Solvix_Group", "— Founder, Solvix Group")}</p>
               </div>
             </CardContent>
           </Card>

@@ -8,11 +8,11 @@
   "scripts": {
     "dev": "tsx watch --clear-screen=false --include .env src/server.ts",
     "build": "tsc -p tsconfig.json",
-    "build:deploy": "npm ci --include=dev && npm run build",
+    "build:deploy": "npm ci --include=dev && npm --prefix ../frontend ci --include=dev && npm --prefix ../frontend run build && npm run build",
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "admin:create": "tsx src/admin/create-user.ts",
+    "test:no-db": "tsx --test tests/forms.test.ts tests/cms.test.ts tests/panels.test.ts tests/password.test.ts tests/public-api.test.ts tests/public-store.test.ts tests/server-startup.test.ts tests/tool-config.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
@@ -29,6 +29,7 @@
     "jose": "^6.2.19",
     "morgan": "^1.12.1",
     "pg": "^8.23.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -40,7 +41,8 @@
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
-    "typescript": "~7.0.2"
+    "typescript": "~7.0.2",
+    "typescript-ast": "npm:typescript@^5.9.3"
   },
   "allowScripts": {
     "esbuild@0.18.20": true,

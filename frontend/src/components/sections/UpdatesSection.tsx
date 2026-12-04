@@ -1,4 +1,5 @@
-﻿import { useQuery } from '@tanstack/react-query'
+import { cmsValue } from '@/lib/cms'
+import { useQuery } from '@tanstack/react-query'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { Reveal } from '@/components/common/Reveal'
@@ -15,12 +16,15 @@ import {
 import { cn } from '@/lib/utils'
 
 export function UpdatesSection() {
-  const [topic, setTopic] = useState<Topic>(NEWS_TOPICS[0])
+  const [selectedTopic, setTopic] = useState<Topic>(NEWS_TOPICS[0])
+  const topics=cmsValue('home.updates','topics',NEWS_TOPICS)
+  const topic=topics.find(t=>t.id===selectedTopic.id)??topics[0]
 
   const { data, isPending } = useQuery({
     queryKey: ['news', topic.id],
     queryFn: () => fetchTopicNews(topic),
-    staleTime: 3 * 60 * 60 * 1000,
+    staleTime: 0,
+    refetchInterval: 60_000,
   })
 
   const items = data?.slice(0, 6) ?? []
@@ -28,14 +32,14 @@ export function UpdatesSection() {
   return (
     <Section id="updates" variant="soft">
       <SectionHeading
-        eyebrow="Recent Updates"
-        title={["What's new in ", "India's energy market."]}
-        lede="Latest news from across our domains, refreshed automatically from leading Indian publications."
+        eyebrow={cmsValue("home.updates", "eyebrow_Recent_Updates", "Recent Updates")}
+        title={[cmsValue("home.updates", "text_Whats_new_in", "What's new in "), cmsValue("home.updates", "text_Indias_energy_market", "India's energy market.")]}
+        lede={cmsValue("home.updates", "lede_Latest_news_from_across_our", "Latest news from across our domains, refreshed automatically from leading Indian publications.")}
       />
 
       <Reveal>
-        <div role="tablist" aria-label="Update topics" className="mb-7 flex flex-wrap gap-2">
-          {NEWS_TOPICS.map((t) => (
+        <div role="tablist" aria-label={cmsValue("home.updates", "aria_label_Update_topics", "Update topics")} className="mb-7 flex flex-wrap gap-2">
+          {topics.map((t) => (
             <button
               key={t.id}
               type="button"
@@ -63,10 +67,9 @@ export function UpdatesSection() {
           {!isPending && items.length === 0 && (
             <div className="col-span-full rounded-lg border border-dashed border-line bg-white p-7 text-sub">
               <b className="text-ink">
-                Live {topic.name} news appears here on the Solvix website.
-              </b>
+                {cmsValue("home.updates", "text_Live", "Live ")}{topic.name} {cmsValue("home.updates", "text_news_appears_here_on_the", " news appears here on the Solvix website.")}</b>
               <br />
-              This preview can&apos;t reach news sources.{' '}
+              {cmsValue("home.updates", "text_This_preview_cant_reach_news", "This preview can't reach news sources.")}{' '}
               <a
                 href={`https://news.google.com/search?q=${encodeURIComponent(
                   topic.query,
@@ -75,8 +78,7 @@ export function UpdatesSection() {
                 rel="noopener noreferrer"
                 className="font-semibold"
               >
-                See the latest {topic.name} news →
-              </a>
+                {cmsValue("home.updates", "text_See_the_latest", "See the latest ")}{topic.name} {cmsValue("home.updates", "text_news", " news →")}</a>
             </div>
           )}
 
@@ -105,16 +107,14 @@ export function UpdatesSection() {
         </div>
 
         <p className="mt-4 text-[13px] text-sub">
-          Headlines link to the original publisher. Solvix is not responsible for third-party
-          content.{' '}
+          {cmsValue("home.updates", "text_Headlines_link_to_the_original", "Headlines link to the original publisher. Solvix is not responsible for third-party content.")}{' '}
           <a
             href={googleNewsUrl(topic.query)}
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium"
           >
-            Source feed
-          </a>
+            {cmsValue("home.updates", "text_Source_feed", "Source feed")}</a>
         </p>
       </Reveal>
     </Section>

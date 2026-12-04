@@ -1,6 +1,7 @@
+import { cmsBlock, cmsValue } from '@/lib/cms'
 import { MessageCircle, Send, X } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { answerFor, GREETING, QUICK_CHIPS, type Answer } from '@/data/askSolvix'
+import { answerFor, getGREETING, QUICK_CHIPS, type Answer } from '@/data/askSolvix'
 import { CONTACT } from '@/data/navigation'
 import { cn } from '@/lib/utils'
 import { useHomeSectionHref } from '@/hooks/useHomeSectionHref'
@@ -20,7 +21,7 @@ export function AskSolvix() {
   // Greet on first open.
   useEffect(() => {
     if (open && messages.length === 0) {
-      setMessages([{ id: nextId++, from: 'bot', text: GREETING.text, answer: GREETING }])
+      setMessages([{ id: nextId++, from: 'bot', text: cmsValue("site.assistant", "greeting", getGREETING()).text, answer: cmsValue("site.assistant", "greeting", getGREETING()) }])
     }
     if (open) inputRef.current?.focus()
   }, [open, messages.length])
@@ -62,14 +63,14 @@ export function AskSolvix() {
     <>
       {/* WhatsApp floating button */}
       <a
-        href={CONTACT.whatsappUrl}
+        href={cmsBlock("contact.details", CONTACT).whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label={cmsValue("site.assistant", "aria_label_Chat_on_WhatsApp", "Chat on WhatsApp")}
         className="fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] shadow-[0_10px_28px_rgba(10,27,51,0.28)] transition-transform hover:scale-105"
         style={{
-          right: 'calc(20px + env(safe-area-inset-right, 0px))',
-          bottom: 'calc(20px + env(safe-area-inset-bottom, 0px))',
+          right: "calc(20px + env(safe-area-inset-right, 0px))",
+          bottom: "calc(20px + env(safe-area-inset-bottom, 0px))",
         }}
       >
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
@@ -86,15 +87,14 @@ export function AskSolvix() {
           aria-controls="ask-solvix"
           className="fixed z-45 flex cursor-pointer items-center gap-2.5 rounded-full bg-ink py-3 pr-4.5 pl-3.5 font-display text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(10,27,51,0.3)]"
           style={{
-            right: 'calc(20px + env(safe-area-inset-right, 0px))',
-            bottom: 'calc(88px + env(safe-area-inset-bottom, 0px))',
+            right: "calc(20px + env(safe-area-inset-right, 0px))",
+            bottom: "calc(88px + env(safe-area-inset-bottom, 0px))",
           }}
         >
           <span className="grid size-7.5 place-items-center rounded-full bg-brand-gradient">
             <MessageCircle className="size-4" strokeWidth={2.2} aria-hidden="true" />
           </span>
-          Ask Solvix
-        </button>
+          {cmsValue("site.assistant", "text_Ask_Solvix", "Ask Solvix")}</button>
       )}
 
       {/* Chat panel */}
@@ -102,32 +102,31 @@ export function AskSolvix() {
         <div
           id="ask-solvix"
           role="dialog"
-          aria-label="Ask Solvix assistant"
+          aria-label={cmsValue("site.assistant", "aria_label_Ask_Solvix_assistant", "Ask Solvix assistant")}
           className="fixed z-46 flex w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_rgba(10,27,51,0.28)]"
           style={{
-            right: 'calc(20px + env(safe-area-inset-right, 0px))',
-            bottom: 'calc(88px + env(safe-area-inset-bottom, 0px))',
-            height: 'min(490px, calc(100vh - 140px))',
+            right: "calc(20px + env(safe-area-inset-right, 0px))",
+            bottom: "calc(88px + env(safe-area-inset-bottom, 0px))",
+            height: "min(490px, calc(100vh - 140px))",
           }}
         >
           <div className="flex items-center gap-3 bg-ink px-4.5 py-4 text-white">
             <span className="grid size-9 place-items-center rounded-full bg-brand-gradient">
               <img
-                src="/assets/logo.png"
-                alt=""
+                src={cmsValue("site.logo", "markImage", "/assets/logo.png")}
+                alt={cmsValue("site.assistant", "alt_copy", "")}
                 className="size-6.5 rounded-full bg-white object-contain"
               />
             </span>
             <span>
-              <b className="block font-display text-base">Ask Solvix</b>
+              <b className="block font-display text-base">{cmsValue("site.assistant", "text_Ask_Solvix", "Ask Solvix")}</b>
               <small className="text-[12.5px] text-[#B5C3D8]">
-                Instant answers · Team on WhatsApp
-              </small>
+                {cmsValue("site.assistant", "text_Instant_answers_Team_on_WhatsApp", "Instant answers · Team on WhatsApp")}</small>
             </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close assistant"
+              aria-label={cmsValue("site.assistant", "aria_label_Close_assistant", "Close assistant")}
               className="ml-auto grid size-9 cursor-pointer place-items-center rounded-full text-white transition-colors hover:bg-white/10"
             >
               <X className="size-4.5" aria-hidden="true" />
@@ -157,12 +156,11 @@ export function AskSolvix() {
                     <a
                       href={homeHref(m.answer.link.href)}
                       {...(m.answer.link.external
-                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        ? { target: '_blank', rel: "noopener noreferrer" }
                         : { onClick: () => window.innerWidth < 700 && setOpen(false) })}
                       className="font-semibold"
                     >
-                      {m.answer.link.label} →
-                    </a>
+                      {m.answer.link.label} {cmsValue("site.assistant", "text_copy", " →")}</a>
                   </>
                 )}
               </div>
@@ -170,7 +168,7 @@ export function AskSolvix() {
           </div>
 
           <div className="flex flex-wrap gap-1.5 border-t border-line bg-white px-3 pt-2.5">
-            {QUICK_CHIPS.map((c) => (
+            {cmsValue("site.assistant", "quickChips", QUICK_CHIPS).map((c) => (
               <button
                 key={c}
                 type="button"
@@ -184,20 +182,19 @@ export function AskSolvix() {
 
           <form onSubmit={onSubmit} className="flex gap-2 bg-white px-3 pt-2.5 pb-3">
             <label htmlFor="ask-input" className="sr-only">
-              Ask a question
-            </label>
+              {cmsValue("site.assistant", "text_Ask_a_question", "Ask a question")}</label>
             <input
               ref={inputRef}
               id="ask-input"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Ask about subsidy, battery, cost…"
+              placeholder={cmsValue("site.assistant", "placeholder_Ask_about_subsidy_battery_cost", "Ask about subsidy, battery, cost…")}
               autoComplete="off"
               className="min-w-0 flex-1 rounded-full border-[1.5px] border-line px-4 py-2.5 text-[15px] font-medium focus:border-blue focus:outline-none"
             />
             <button
               type="submit"
-              aria-label="Send"
+              aria-label={cmsValue("site.assistant", "aria_label_Send", "Send")}
               className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-blue text-white transition-colors hover:bg-blue-dark"
             >
               <Send className="size-4.5" aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { publicMessage } from './cms'
 /**
  * Thin wrapper around fetch for the Express API.
  * In dev, Vite proxies /api to VITE_API_BASE_URL or localhost:4000.
@@ -34,7 +35,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       // Response had no JSON body; keep the status-based message.
     }
-    throw new ApiError(message, res.status)
+    throw new ApiError(publicMessage(message), res.status)
   }
 
   if (res.status === 204) return undefined as T

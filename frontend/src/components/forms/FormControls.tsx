@@ -1,5 +1,6 @@
 'use client'
 
+import { cmsValue } from '@/lib/cms'
 import { createContext, useContext, useState, type ComponentProps } from 'react'
 import { format, isValid, parseISO } from 'date-fns'
 import { ChevronDownIcon } from 'lucide-react'
@@ -91,7 +92,7 @@ export function FormSelect({
       >
         {options.map((option) => (
           <SelectItem key={option} value={option} className="py-2.5 text-sm whitespace-normal">
-            {option}
+            {cmsValue('site.formOptions', option, option)}
           </SelectItem>
         ))}
       </SelectContent>
@@ -137,14 +138,14 @@ export function FormDatePicker({
               'justify-between text-left font-normal data-[empty=true]:text-muted-foreground',
             )}
           >
-            {date ? format(date, 'PPP') : <span>Pick a date</span>}
+            {date ? format(date, 'PPP') : <span>{cmsValue("site.formControls", "text_Pick_a_date", "Pick a date")}</span>}
             <ChevronDownIcon className="size-4 shrink-0 text-sub" aria-hidden="true" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
           className="w-auto max-w-[calc(100vw-2rem)] p-0"
           align="start"
-          aria-label="Choose preferred date"
+          aria-label={cmsValue("site.formControls", "aria_label_Choose_preferred_date", "Choose preferred date")}
         >
           <Calendar
             mode="single"
@@ -157,7 +158,7 @@ export function FormDatePicker({
             autoFocus
           />
           <div className="flex items-center justify-between border-t px-3 py-2">
-            <span className="text-xs text-sub">Optional date</span>
+            <span className="text-xs text-sub">{cmsValue("site.formControls", "text_Optional_date", "Optional date")}</span>
             <Button
               type="button"
               variant="ghost"
@@ -168,8 +169,7 @@ export function FormDatePicker({
                 setOpen(false)
               }}
             >
-              Clear date
-            </Button>
+              {cmsValue("site.formControls", "text_Clear_date", "Clear date")}</Button>
           </div>
         </PopoverContent>
       </Popover>

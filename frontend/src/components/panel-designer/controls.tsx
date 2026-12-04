@@ -1,3 +1,4 @@
+import { cmsValue, cmsTemplate } from '@/lib/cms'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -8,7 +9,7 @@ import { cn } from '@/lib/utils'
 /* ---------- the circled "?" help button ---------- */
 
 export function HelpTip({ topic, lang }: { topic: string; lang: Lang }) {
-  const tip = PANEL_TEXT[lang].tips[topic]
+  const tip = cmsValue("site.panelDesignerText", "panelText", PANEL_TEXT)[lang].tips[topic]
   if (!tip) return null
 
   return (
@@ -17,11 +18,10 @@ export function HelpTip({ topic, lang }: { topic: string; lang: Lang }) {
         <Button
           variant="outline"
           type="button"
-          aria-label={`Help: ${topic}`}
+          aria-label={cmsTemplate("designer.controls", "template_Help_0", "Help: {0}", [topic])}
           className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full border-[1.5px] border-[#A9B8CD] bg-white font-display text-[11.5px] leading-none font-bold text-sub transition-colors hover:border-blue hover:text-blue data-[state=open]:border-blue data-[state=open]:text-blue"
         >
-          ?
-        </Button>
+          {cmsValue("designer.controls", "text_copy", "?")}</Button>
       </PopoverTrigger>
       <PopoverContent
         side="bottom"
@@ -160,8 +160,7 @@ export function StepCard({
         {title}
         {demo && (
           <span className="ml-auto rounded-full bg-[#FFF4E5] px-2.5 py-1 text-[11.5px] tracking-[0.14em] text-[#7A4A00]">
-            DEMO
-          </span>
+            {cmsValue("designer.controls", "text_DEMO", "DEMO")}</span>
         )}
       </h3>
       {children}

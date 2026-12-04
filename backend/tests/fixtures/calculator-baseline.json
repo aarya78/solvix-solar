@@ -1,0 +1,3052 @@
+[
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof needed",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Chhattisgarh ₹30,000",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof needed",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Chhattisgarh ₹30,000",
+      "bessValue": "7.5 kWh",
+      "bessLabel": "Recommended BESS (lithium, hybrid inverter)",
+      "backupValue": "~7 hrs",
+      "backupLabel": "Backup at 1 kW essential load (fans, lights, fridge)",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof needed",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Uttar Pradesh ₹30,000",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof needed",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Uttar Pradesh ₹30,000",
+      "bessValue": "7.5 kWh",
+      "bessLabel": "Recommended BESS (lithium, hybrid inverter)",
+      "backupValue": "~7 hrs",
+      "backupLabel": "Backup at 1 kW essential load (fans, lights, fridge)",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "home",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof needed",
+      "subsidyValue": "₹78,000",
+      "subsidyLabel": "PM Surya Ghar central subsidy",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "home",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof needed",
+      "subsidyValue": "₹78,000",
+      "subsidyLabel": "PM Surya Ghar central subsidy",
+      "bessValue": "7.5 kWh",
+      "bessLabel": "Recommended BESS (lithium, hybrid inverter)",
+      "backupValue": "~7 hrs",
+      "backupLabel": "Backup at 1 kW essential load (fans, lights, fridge)",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof or land needed",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof or land needed",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS (~30% of daily solar)",
+      "backupValue": "3 kW",
+      "backupLabel": "Battery power rating · 2-hour peak shaving & backup",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof or land needed",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof or land needed",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS (~30% of daily solar)",
+      "backupValue": "3 kW",
+      "backupLabel": "Battery power rating · 2-hour peak shaving & backup",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "biz",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof or land needed",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "bill",
+      "propertyType": "biz",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 4,
+      "kwLabel": "4 kW",
+      "unitsPerMonth": 480,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "saveLabel": "Estimated savings / month",
+      "yearLabel": "Estimated savings / year",
+      "areaValue": "~400 sq ft",
+      "areaLabel": "Shadow-free roof or land needed",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS (~30% of daily solar)",
+      "backupValue": "3 kW",
+      "backupLabel": "Battery power rating · 2-hour peak shaving & backup",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Chhattisgarh ₹30,000",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Chhattisgarh ₹30,000",
+      "bessValue": "727.5 kWh",
+      "bessLabel": "Recommended BESS (lithium, hybrid inverter)",
+      "backupValue": "~655 hrs",
+      "backupLabel": "Backup at 1 kW essential load (fans, lights, fridge)",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Uttar Pradesh ₹30,000",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "home",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "₹1,08,000",
+      "subsidyLabel": "Central ₹78,000 + Uttar Pradesh ₹30,000",
+      "bessValue": "727.5 kWh",
+      "bessLabel": "Recommended BESS (lithium, hybrid inverter)",
+      "backupValue": "~655 hrs",
+      "backupLabel": "Backup at 1 kW essential load (fans, lights, fridge)",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "home",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 249,
+      "kwLabel": "249 kW",
+      "unitsPerMonth": 29880,
+      "savePerMonth": 194220,
+      "savePerYear": 2330640,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "255 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "PM-KUSUM",
+      "subsidyLabel": "Check eligibility for farmers & land owners",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "home",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 249,
+      "kwLabel": "249 kW",
+      "unitsPerMonth": 29880,
+      "savePerMonth": 194220,
+      "savePerYear": 2330640,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "255 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "PM-KUSUM",
+      "subsidyLabel": "Check eligibility for farmers & land owners",
+      "bessValue": "415 kWh",
+      "bessLabel": "Recommended BESS (lithium, hybrid inverter)",
+      "backupValue": "~374 hrs",
+      "backupLabel": "Backup at 1 kW essential load (fans, lights, fridge)",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Central PM Surya Ghar: ₹30,000/kW for the first 2 kW, ₹18,000 for the 3rd kW, up to ₹78,000. Chhattisgarh adds ₹15,000 for 1 kW and ₹30,000 for 2 kW and above; Uttar Pradesh adds ₹15,000/kW up to ₹30,000. State amounts change, so we confirm with your DISCOM. Residential BESS assumes ~90% usable battery capacity."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "CG",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "500 kWh",
+      "bessLabel": "Recommended BESS (~30% of daily solar)",
+      "backupValue": "250 kW",
+      "backupLabel": "Battery power rating · 2-hour peak shaving & backup",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "biz",
+      "mount": "roof",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "UP",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 435,
+      "kwLabel": "435 kW",
+      "unitsPerMonth": 52200,
+      "savePerMonth": 339300,
+      "savePerYear": 4071600,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "445 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "500 kWh",
+      "bessLabel": "Recommended BESS (~30% of daily solar)",
+      "backupValue": "250 kW",
+      "backupLabel": "Battery power rating · 2-hour peak shaving & backup",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "biz",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": false
+    },
+    "results": {
+      "kw": 249,
+      "kwLabel": "249 kW",
+      "unitsPerMonth": 29880,
+      "savePerMonth": 194220,
+      "savePerYear": 2330640,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "255 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "—",
+      "bessLabel": "Battery storage not included",
+      "backupValue": "—",
+      "backupLabel": "Tick the box to size a battery",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "solar",
+    "inputs": {
+      "mode": "land",
+      "propertyType": "biz",
+      "mount": "ground",
+      "bill": 3000,
+      "tariff": 6.5,
+      "area": 1,
+      "unit": "acre",
+      "stateCode": "OT",
+      "includeBess": true
+    },
+    "results": {
+      "kw": 249,
+      "kwLabel": "249 kW",
+      "unitsPerMonth": 29880,
+      "savePerMonth": 194220,
+      "savePerYear": 2330640,
+      "saveLabel": "Energy value / month (at your tariff)",
+      "yearLabel": "Energy value / year",
+      "areaValue": "255 t",
+      "areaLabel": "CO₂ avoided / year",
+      "subsidyValue": "Tax benefit",
+      "subsidyLabel": "Accelerated depreciation for businesses",
+      "bessValue": "300 kWh",
+      "bessLabel": "Recommended BESS (~30% of daily solar)",
+      "backupValue": "150 kW",
+      "backupLabel": "Battery power rating · 2-hour peak shaving & backup",
+      "note": "Estimates use ~4 units per kW per day (typical for Chhattisgarh), ~100 sq ft per kW on rooftops and ~4 acres per MW on open land. Commercial BESS is sized to store about 30% of daily solar generation for evening peak shaving and backup."
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 3,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "2 × 20 kW",
+      "sizeCaption": "Recommended turbines",
+      "unitsPerMonth": 777.6,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~9.5 m",
+      "rotorLabel": "Rotor diameter · tower 20–30 m",
+      "capacityFactor": "3%",
+      "bessValue": "10 kWh",
+      "bessLabel": "Recommended BESS · ~9 hrs at 1 kW",
+      "solarEquivalent": "6.5 kW",
+      "verdict": {
+        "tone": "lo",
+        "text": "Low-wind site. Wind alone will not pay back well here — a solar–wind hybrid is the better choice, with wind adding night and monsoon generation."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 4.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "10 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 656.1,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~6.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "9%",
+      "bessValue": "8 kWh",
+      "bessLabel": "Recommended BESS · ~7 hrs at 1 kW",
+      "solarEquivalent": "5.5 kW",
+      "verdict": {
+        "tone": "mid",
+        "text": "Moderate wind. Wind works best paired with solar and a battery for steadier round-the-clock power."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 5.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "5 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 598.9499999999999,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~4.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "17%",
+      "bessValue": "8 kWh",
+      "bessLabel": "Recommended BESS · ~7 hrs at 1 kW",
+      "solarEquivalent": "5 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 9,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "2 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 475.20000000000005,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~3.0 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "33%",
+      "bessValue": "8 kWh",
+      "bessLabel": "Recommended BESS · ~7 hrs at 1 kW",
+      "solarEquivalent": "4 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 3,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 58.32000000000001,
+      "savePerMonth": 379.08000000000004,
+      "savePerYear": 4548.960000000001,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "3%",
+      "bessValue": "3 kWh",
+      "bessLabel": "Recommended BESS · ~2 hrs at 1 kW",
+      "solarEquivalent": "0.5 kW",
+      "verdict": {
+        "tone": "lo",
+        "text": "Low-wind site. Wind alone will not pay back well here — a solar–wind hybrid is the better choice, with wind adding night and monsoon generation."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 4.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 196.82999999999998,
+      "savePerMonth": 1279.395,
+      "savePerYear": 15352.74,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "9%",
+      "bessValue": "3 kWh",
+      "bessLabel": "Recommended BESS · ~2 hrs at 1 kW",
+      "solarEquivalent": "1.5 kW",
+      "verdict": {
+        "tone": "mid",
+        "text": "Moderate wind. Wind works best paired with solar and a battery for steadier round-the-clock power."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 5.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 359.37,
+      "savePerMonth": 2335.905,
+      "savePerYear": 28030.86,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "17%",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS · ~5 hrs at 1 kW",
+      "solarEquivalent": "3 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "home",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 9,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 712.8000000000001,
+      "savePerMonth": 4633.200000000001,
+      "savePerYear": 55598.40000000001,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "33%",
+      "bessValue": "10 kWh",
+      "bessLabel": "Recommended BESS · ~9 hrs at 1 kW",
+      "solarEquivalent": "6 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 3,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "30 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 583.2,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~12 m",
+      "rotorLabel": "Rotor diameter · tower 20–30 m",
+      "capacityFactor": "3%",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS · 3 kW, 2-hour",
+      "solarEquivalent": "5 kW",
+      "verdict": {
+        "tone": "lo",
+        "text": "Low-wind site. Wind alone will not pay back well here — a solar–wind hybrid is the better choice, with wind adding night and monsoon generation."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 4.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "10 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 656.1,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~6.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "9%",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS · 3 kW, 2-hour",
+      "solarEquivalent": "5.5 kW",
+      "verdict": {
+        "tone": "mid",
+        "text": "Moderate wind. Wind works best paired with solar and a battery for steadier round-the-clock power."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 5.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "10 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 1197.8999999999999,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~6.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "17%",
+      "bessValue": "10 kWh",
+      "bessLabel": "Recommended BESS · 5 kW, 2-hour",
+      "solarEquivalent": "10 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "bill",
+      "bill": 3000,
+      "size": 3,
+      "speed": 9,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "10 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 2376,
+      "savePerMonth": 3000,
+      "savePerYear": 36000,
+      "rotor": "~6.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "33%",
+      "bessValue": "25 kWh",
+      "bessLabel": "Recommended BESS · 13 kW, 2-hour",
+      "solarEquivalent": "20 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 3,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 58.32000000000001,
+      "savePerMonth": 379.08000000000004,
+      "savePerYear": 4548.960000000001,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "3%",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS · 3 kW, 2-hour",
+      "solarEquivalent": "0.5 kW",
+      "verdict": {
+        "tone": "lo",
+        "text": "Low-wind site. Wind alone will not pay back well here — a solar–wind hybrid is the better choice, with wind adding night and monsoon generation."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 4.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 196.82999999999998,
+      "savePerMonth": 1279.395,
+      "savePerYear": 15352.74,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "9%",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS · 3 kW, 2-hour",
+      "solarEquivalent": "1.5 kW",
+      "verdict": {
+        "tone": "mid",
+        "text": "Moderate wind. Wind works best paired with solar and a battery for steadier round-the-clock power."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 5.5,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 359.37,
+      "savePerMonth": 2335.905,
+      "savePerYear": 28030.86,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "17%",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS · 3 kW, 2-hour",
+      "solarEquivalent": "3 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "wind",
+    "inputs": {
+      "propertyType": "biz",
+      "mode": "size",
+      "bill": 3000,
+      "size": 3,
+      "speed": 9,
+      "tariff": 6.5,
+      "includeBess": true
+    },
+    "results": {
+      "sizeLabel": "3 kW",
+      "sizeCaption": "Recommended turbine size",
+      "unitsPerMonth": 712.8000000000001,
+      "savePerMonth": 4633.200000000001,
+      "savePerYear": 55598.40000000001,
+      "rotor": "~3.7 m",
+      "rotorLabel": "Rotor diameter · tower 12–18 m",
+      "capacityFactor": "33%",
+      "bessValue": "5 kWh",
+      "bessLabel": "Recommended BESS · 3 kW, 2-hour",
+      "solarEquivalent": "6 kW",
+      "verdict": {
+        "tone": "hi",
+        "text": "Good wind resource. A standalone wind system is viable; adding solar and storage maximises savings."
+      }
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 1,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "solar",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "11 kWh",
+      "plant": "4.5 kWp solar",
+      "plantLabel": "Suggested solar plant · 2 kWp daytime load + 2 kWp battery charging",
+      "energyUsed": "8.0 kWh",
+      "pcs": "2 kW",
+      "ah": "237 Ah",
+      "ahLabel": "Battery bank at 48 V DC",
+      "modules": "3 × 5.12 kWh",
+      "modulesLabel": "Lithium modules (48 V 100 Ah)",
+      "recharge": "2.5 kWp solar",
+      "area": "450 sq ft",
+      "areaLabel": "Solar rooftop space · or ~0.02 acre open land",
+      "chargeTime": "~4.4 hrs",
+      "chargeTimeLabel": "Charging time from solar · limited by inverter/charger rating (2 kW) · fits in one sunny day ✓",
+      "gridChargeTime": "~4.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 2 kW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 1 kW × 8 h × 100% load = 8.0 kWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 11 kWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 9 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 17 kWh a day (8 kWh daytime load + 9 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 100,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "solar",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "1.14 MWh",
+      "plant": "425 kWp solar",
+      "plantLabel": "Suggested solar plant · 200 kWp daytime load + 222 kWp battery charging",
+      "energyUsed": "800 kWh",
+      "pcs": "165 kW",
+      "ah": "1,479 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "6 × 215 kWh",
+      "modulesLabel": "Commercial BESS cabinets (1.29 MWh total)",
+      "recharge": "225 kWp solar",
+      "area": "42,500 sq ft",
+      "areaLabel": "Solar rooftop space · or ~1.7 acre open land",
+      "chargeTime": "~5.4 hrs",
+      "chargeTimeLabel": "Charging time from solar · limited by inverter/charger rating (165 kW) · fits in one sunny day ✓",
+      "gridChargeTime": "~5.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 165 kW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 100 kW × 8 h × 100% load = 800 kWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 1.14 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 889 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 1,689 kWh a day (800 kWh daytime load + 889 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 10000,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "solar",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "113.58 MWh",
+      "plant": "42.2 MWp solar",
+      "plantLabel": "Suggested solar plant · 20 MWp daytime load + 22.2 MWp battery charging",
+      "energyUsed": "80 MWh",
+      "pcs": "16.2 MW",
+      "ah": "1,47,891 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "23 × 5 MWh",
+      "modulesLabel": "Utility BESS containers",
+      "recharge": "22.2 MWp solar",
+      "area": "42,22,500 sq ft",
+      "areaLabel": "Solar rooftop space · or ~168.9 acre open land",
+      "chargeTime": "~5.5 hrs",
+      "chargeTimeLabel": "Charging time from solar · limited by inverter/charger rating (16.2 MW) · fits in one sunny day ✓",
+      "gridChargeTime": "~5.5 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 16.2 MW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 10000 kW × 8 h × 100% load = 80 MWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 113.58 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 88,889 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 1,68,889 kWh a day (80,000 kWh daytime load + 88,889 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 1,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "wind",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "11 kWh",
+      "plant": "10 kW wind",
+      "plantLabel": "Suggested wind plant · at 5 m/s (13% capacity factor)",
+      "energyUsed": "8.0 kWh",
+      "pcs": "2 kW",
+      "ah": "237 Ah",
+      "ahLabel": "Battery bank at 48 V DC",
+      "modules": "3 × 5.12 kWh",
+      "modulesLabel": "Lithium modules (48 V 100 Ah)",
+      "recharge": "3 kW",
+      "area": "~6.7 m rotor",
+      "areaLabel": "Each turbine · tower 12–18 m",
+      "chargeTime": "~9.7 hrs",
+      "chargeTimeLabel": "Charging time from wind · at ~1 kW average surplus from the plant",
+      "gridChargeTime": "~4.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 2 kW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 1 kW × 8 h × 100% load = 8.0 kWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 11 kWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 9 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 17 kWh a day (8 kWh daytime load + 9 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 100,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "wind",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "1.14 MWh",
+      "plant": "6 × 100 kW wind",
+      "plantLabel": "Suggested wind plant · at 5 m/s (13% capacity factor)",
+      "energyUsed": "800 kWh",
+      "pcs": "165 kW",
+      "ah": "1,479 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "6 × 215 kWh",
+      "modulesLabel": "Commercial BESS cabinets (1.29 MWh total)",
+      "recharge": "3 × 100 kW",
+      "area": "~21 m rotor",
+      "areaLabel": "Each turbine · tower 20–30 m · space turbines ~5 rotor widths apart",
+      "chargeTime": "~21 hrs",
+      "chargeTimeLabel": "Charging time from wind · at ~42 kW average surplus from the plant",
+      "gridChargeTime": "~5.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 165 kW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 100 kW × 8 h × 100% load = 800 kWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 1.14 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 889 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 1,689 kWh a day (800 kWh daytime load + 889 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 10000,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "wind",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "113.58 MWh",
+      "plant": "113 × 500 kW wind",
+      "plantLabel": "Suggested wind plant · at 5 m/s (13% capacity factor)",
+      "energyUsed": "80 MWh",
+      "pcs": "16.2 MW",
+      "ah": "1,47,891 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "23 × 5 MWh",
+      "modulesLabel": "Utility BESS containers",
+      "recharge": "60 × 500 kW",
+      "area": "~47 m rotor",
+      "areaLabel": "Each turbine · tower 40–60 m · space turbines ~5 rotor widths apart",
+      "chargeTime": "~24 hrs",
+      "chargeTimeLabel": "Charging time from wind · at ~3.73 MW average surplus from the plant",
+      "gridChargeTime": "~5.5 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 16.2 MW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 10000 kW × 8 h × 100% load = 80 MWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 113.58 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 88,889 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 1,68,889 kWh a day (80,000 kWh daytime load + 88,889 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 1,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "hybrid",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "11 kWh",
+      "plant": "3 kWp solar + 2 kW wind",
+      "plantLabel": "Suggested hybrid plant · 70% solar / 30% wind energy",
+      "energyUsed": "8.0 kWh",
+      "pcs": "2 kW",
+      "ah": "237 Ah",
+      "ahLabel": "Battery bank at 48 V DC",
+      "modules": "3 × 5.12 kWh",
+      "modulesLabel": "Lithium modules (48 V 100 Ah)",
+      "recharge": "2 kWp solar + 1 kW wind",
+      "area": "300 sq ft",
+      "areaLabel": "Solar rooftop space · or ~0.01 acre open land · plus wind turbines",
+      "chargeTime": "~7.1 hrs",
+      "chargeTimeLabel": "Charging time from solar + wind · at ~1 kW average surplus from the plant",
+      "gridChargeTime": "~4.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 2 kW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 1 kW × 8 h × 100% load = 8.0 kWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 11 kWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 9 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 17 kWh a day (8 kWh daytime load + 9 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 100,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "hybrid",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "1.14 MWh",
+      "plant": "300 kWp solar + 2 × 100 kW wind",
+      "plantLabel": "Suggested hybrid plant · 70% solar / 30% wind energy",
+      "energyUsed": "800 kWh",
+      "pcs": "165 kW",
+      "ah": "1,479 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "6 × 215 kWh",
+      "modulesLabel": "Commercial BESS cabinets (1.29 MWh total)",
+      "recharge": "160 kWp solar + 1 × 100 kW wind",
+      "area": "30,000 sq ft",
+      "areaLabel": "Solar rooftop space · or ~1.2 acre open land · plus wind turbines",
+      "chargeTime": "~7.1 hrs",
+      "chargeTimeLabel": "Charging time from solar + wind · at ~126 kW average surplus from the plant",
+      "gridChargeTime": "~5.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 165 kW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 100 kW × 8 h × 100% load = 800 kWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 1.14 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 889 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 1,689 kWh a day (800 kWh daytime load + 889 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 10000,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "hybrid",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "lfp"
+    },
+    "results": {
+      "capacity": "113.58 MWh",
+      "plant": "29.6 MWp solar + 34 × 500 kW wind",
+      "plantLabel": "Suggested hybrid plant · 70% solar / 30% wind energy",
+      "energyUsed": "80 MWh",
+      "pcs": "16.2 MW",
+      "ah": "1,47,891 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "23 × 5 MWh",
+      "modulesLabel": "Utility BESS containers",
+      "recharge": "15.6 MWp solar + 18 × 500 kW wind",
+      "area": "29,56,000 sq ft",
+      "areaLabel": "Solar rooftop space · or ~118.2 acre open land · plus wind turbines",
+      "chargeTime": "~7.5 hrs",
+      "chargeTimeLabel": "Charging time from solar + wind · at ~11.9 MW average surplus from the plant",
+      "gridChargeTime": "~5.5 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 16.2 MW (0–100%)",
+      "cRate": "0.09 C",
+      "life": "10–15 yrs",
+      "lifeLabel": "Expected battery life · ~6,000 cycles",
+      "note": "Formula: 10000 kW × 8 h × 100% load = 80 MWh used. Divided by 0.9 usable depth of discharge and 0.9 efficiency, plus 15% ageing margin = 113.58 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 88,889 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.5C). Plant must supply 1,68,889 kWh a day (80,000 kWh daytime load + 88,889 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 1,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "solar",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "22 kWh",
+      "plant": "4.5 kWp solar",
+      "plantLabel": "Suggested solar plant · 2 kWp daytime load + 2 kWp battery charging",
+      "energyUsed": "8.0 kWh",
+      "pcs": "2 kW",
+      "ah": "42 Ah",
+      "ahLabel": "Battery bank at 512 V DC",
+      "modules": "10 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "2.5 kWp solar",
+      "area": "450 sq ft",
+      "areaLabel": "Solar rooftop space · or ~0.02 acre open land",
+      "chargeTime": "~4.7 hrs",
+      "chargeTimeLabel": "Charging time from solar · limited by inverter/charger rating (2 kW) · fits in one sunny day ✓",
+      "gridChargeTime": "~4.7 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 2 kW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 1 kW × 8 h × 100% load = 8.0 kWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 22 kWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 9 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 17 kWh a day (8 kWh daytime load + 9 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 100,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "solar",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "2.16 MWh",
+      "plant": "440 kWp solar",
+      "plantLabel": "Suggested solar plant · 200 kWp daytime load + 235 kWp battery charging",
+      "energyUsed": "800 kWh",
+      "pcs": "175 kW",
+      "ah": "2,819 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "902 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "240 kWp solar",
+      "area": "44,000 sq ft",
+      "areaLabel": "Solar rooftop space · or ~1.8 acre open land",
+      "chargeTime": "~5.4 hrs",
+      "chargeTimeLabel": "Charging time from solar · limited by inverter/charger rating (175 kW) · fits in one sunny day ✓",
+      "gridChargeTime": "~5.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 175 kW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 100 kW × 8 h × 100% load = 800 kWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 2.16 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 941 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 1,741 kWh a day (800 kWh daytime load + 941 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 10000,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "solar",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "216.47 MWh",
+      "plant": "43.5 MWp solar",
+      "plantLabel": "Suggested solar plant · 20 MWp daytime load + 23.5 MWp battery charging",
+      "energyUsed": "80 MWh",
+      "pcs": "17.1 MW",
+      "ah": "2,81,863 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "90,197 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "23.5 MWp solar",
+      "area": "43,53,000 sq ft",
+      "areaLabel": "Solar rooftop space · or ~174.1 acre open land",
+      "chargeTime": "~5.5 hrs",
+      "chargeTimeLabel": "Charging time from solar · limited by inverter/charger rating (17.1 MW) · fits in one sunny day ✓",
+      "gridChargeTime": "~5.5 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 17.1 MW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 10000 kW × 8 h × 100% load = 80 MWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 216.47 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 94,118 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 1,74,118 kWh a day (80,000 kWh daytime load + 94,118 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 1,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "wind",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "22 kWh",
+      "plant": "10 kW wind",
+      "plantLabel": "Suggested wind plant · at 5 m/s (13% capacity factor)",
+      "energyUsed": "8.0 kWh",
+      "pcs": "2 kW",
+      "ah": "42 Ah",
+      "ahLabel": "Battery bank at 512 V DC",
+      "modules": "10 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "5 kW",
+      "area": "~6.7 m rotor",
+      "areaLabel": "Each turbine · tower 12–18 m",
+      "chargeTime": "~10 hrs",
+      "chargeTimeLabel": "Charging time from wind · at ~1 kW average surplus from the plant",
+      "gridChargeTime": "~4.7 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 2 kW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 1 kW × 8 h × 100% load = 8.0 kWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 22 kWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 9 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 17 kWh a day (8 kWh daytime load + 9 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 100,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "wind",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "2.16 MWh",
+      "plant": "6 × 100 kW wind",
+      "plantLabel": "Suggested wind plant · at 5 m/s (13% capacity factor)",
+      "energyUsed": "800 kWh",
+      "pcs": "175 kW",
+      "ah": "2,819 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "902 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "4 × 100 kW",
+      "area": "~21 m rotor",
+      "areaLabel": "Each turbine · tower 20–30 m · space turbines ~5 rotor widths apart",
+      "chargeTime": "~23 hrs",
+      "chargeTimeLabel": "Charging time from wind · at ~42 kW average surplus from the plant",
+      "gridChargeTime": "~5.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 175 kW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 100 kW × 8 h × 100% load = 800 kWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 2.16 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 941 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 1,741 kWh a day (800 kWh daytime load + 941 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 10000,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "wind",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "216.47 MWh",
+      "plant": "117 × 500 kW wind",
+      "plantLabel": "Suggested wind plant · at 5 m/s (13% capacity factor)",
+      "energyUsed": "80 MWh",
+      "pcs": "17.1 MW",
+      "ah": "2,81,863 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "90,197 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "63 × 500 kW",
+      "area": "~47 m rotor",
+      "areaLabel": "Each turbine · tower 40–60 m · space turbines ~5 rotor widths apart",
+      "chargeTime": "~24 hrs",
+      "chargeTimeLabel": "Charging time from wind · at ~3.98 MW average surplus from the plant",
+      "gridChargeTime": "~5.5 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 17.1 MW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 10000 kW × 8 h × 100% load = 80 MWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 216.47 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 94,118 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 1,74,118 kWh a day (80,000 kWh daytime load + 94,118 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 1,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "hybrid",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "22 kWh",
+      "plant": "3.5 kWp solar + 2 kW wind",
+      "plantLabel": "Suggested hybrid plant · 70% solar / 30% wind energy",
+      "energyUsed": "8.0 kWh",
+      "pcs": "2 kW",
+      "ah": "42 Ah",
+      "ahLabel": "Battery bank at 512 V DC",
+      "modules": "10 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "2 kWp solar + 1 kW wind",
+      "area": "350 sq ft",
+      "areaLabel": "Solar rooftop space · or ~0.01 acre open land · plus wind turbines",
+      "chargeTime": "~5.9 hrs",
+      "chargeTimeLabel": "Charging time from solar + wind · at ~2 kW average surplus from the plant",
+      "gridChargeTime": "~4.7 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 2 kW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 1 kW × 8 h × 100% load = 8.0 kWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 22 kWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 9 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 17 kWh a day (8 kWh daytime load + 9 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 100,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "hybrid",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "2.16 MWh",
+      "plant": "305 kWp solar + 2 × 100 kW wind",
+      "plantLabel": "Suggested hybrid plant · 70% solar / 30% wind energy",
+      "energyUsed": "800 kWh",
+      "pcs": "175 kW",
+      "ah": "2,819 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "902 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "165 kWp solar + 1 × 100 kW wind",
+      "area": "30,500 sq ft",
+      "areaLabel": "Solar rooftop space · or ~1.2 acre open land · plus wind turbines",
+      "chargeTime": "~7.3 hrs",
+      "chargeTimeLabel": "Charging time from solar + wind · at ~129 kW average surplus from the plant",
+      "gridChargeTime": "~5.4 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 175 kW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 100 kW × 8 h × 100% load = 800 kWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 2.16 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 941 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 1,741 kWh a day (800 kWh daytime load + 941 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "battery",
+    "inputs": {
+      "load": 10000,
+      "hours": 8,
+      "loadPct": 100,
+      "daytimeHours": 8,
+      "source": "hybrid",
+      "windSpeed": 5,
+      "windShare": 30,
+      "chemistry": "la"
+    },
+    "results": {
+      "capacity": "216.47 MWh",
+      "plant": "30.5 MWp solar + 35 × 500 kW wind",
+      "plantLabel": "Suggested hybrid plant · 70% solar / 30% wind energy",
+      "energyUsed": "80 MWh",
+      "pcs": "17.1 MW",
+      "ah": "2,81,863 Ah",
+      "ahLabel": "Battery bank at 768 V DC",
+      "modules": "90,197 × 12 V 200 Ah",
+      "modulesLabel": "Lead-acid batteries (2.4 kWh each)",
+      "recharge": "16.5 MWp solar + 19 × 500 kW wind",
+      "area": "30,47,500 sq ft",
+      "areaLabel": "Solar rooftop space · or ~121.9 acre open land · plus wind turbines",
+      "chargeTime": "~7.5 hrs",
+      "chargeTimeLabel": "Charging time from solar + wind · at ~12.6 MW average surplus from the plant",
+      "gridChargeTime": "~5.5 hrs",
+      "gridChargeTimeLabel": "Charging time from grid / DG at 17.1 MW (0–100%)",
+      "cRate": "0.05 C",
+      "life": "3–5 yrs",
+      "lifeLabel": "Expected battery life · ~1,200 cycles",
+      "note": "Formula: 10000 kW × 8 h × 100% load = 80 MWh used. Divided by 0.5 usable depth of discharge and 0.85 efficiency, plus 15% ageing margin = 216.47 MWh. Inverter/PCS is sized for the larger of 1.25 × load (motor starts) and the power needed to refill the battery in ~5.5 sun hours. Charging time = 94,118 kWh to refill ÷ charging power (the lowest of plant surplus, inverter rating and the battery's safe charge rate of 0.15C). Plant must supply 1,74,118 kWh a day (80,000 kWh daytime load + 94,118 kWh to refill the battery). Solar gives ~4 units per kWp per day; wind gives ~3.0 units per kW per day at 5 m/s."
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 1,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "wall",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "al",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 4.03176
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "1 gland plate",
+          "kg": 1.1932
+        }
+      ],
+      "net": 30.528336,
+      "billed": 39.6868368,
+      "fabCost": 7143.630624,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 25,
+          "t": 5,
+          "runs": 1,
+          "a": 125
+        },
+        "neutralBar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "materialName": "Al",
+        "area": 125,
+        "minDepth": 200
+      },
+      "cost": 17843.630624,
+      "sell": 20520.1752176,
+      "withGst": 24213.806756768,
+      "total": 24213.806756768,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 32,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "wall",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "al",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 4.03176
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "1 gland plate",
+          "kg": 1.1932
+        }
+      ],
+      "net": 30.528336,
+      "billed": 39.6868368,
+      "fabCost": 7143.630624,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 25,
+          "t": 5,
+          "runs": 1,
+          "a": 125
+        },
+        "neutralBar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "materialName": "Al",
+        "area": 125,
+        "minDepth": 200
+      },
+      "cost": 17843.630624,
+      "sell": 20520.1752176,
+      "withGst": 24213.806756768,
+      "total": 774841.816216576,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 1,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "wall",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "cu",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 4.03176
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "1 gland plate",
+          "kg": 1.1932
+        }
+      ],
+      "net": 30.528336,
+      "billed": 39.6868368,
+      "fabCost": 7143.630624,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "neutralBar": {
+          "w": 15,
+          "t": 3,
+          "runs": 1,
+          "a": 45
+        },
+        "materialName": "Cu",
+        "area": 62.5,
+        "minDepth": 200
+      },
+      "cost": 17843.630624,
+      "sell": 20520.1752176,
+      "withGst": 24213.806756768,
+      "total": 24213.806756768,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 32,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "wall",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "cu",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 4.03176
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "1 gland plate",
+          "kg": 1.1932
+        }
+      ],
+      "net": 30.528336,
+      "billed": 39.6868368,
+      "fabCost": 7143.630624,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "neutralBar": {
+          "w": 15,
+          "t": 3,
+          "runs": 1,
+          "a": 45
+        },
+        "materialName": "Cu",
+        "area": 62.5,
+        "minDepth": 200
+      },
+      "cost": 17843.630624,
+      "sell": 20520.1752176,
+      "withGst": 24213.806756768,
+      "total": 774841.816216576,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 1,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "floor",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "al",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 3.16512
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "2 gland plates",
+          "kg": 2.3864
+        },
+        {
+          "label": "Base frame (100 mm)",
+          "kg": 3.2028
+        }
+      ],
+      "net": 34.05769600000001,
+      "billed": 44.27500480000001,
+      "fabCost": 7969.500864000002,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 25,
+          "t": 5,
+          "runs": 1,
+          "a": 125
+        },
+        "neutralBar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "materialName": "Al",
+        "area": 125,
+        "minDepth": 200
+      },
+      "cost": 18669.500864,
+      "sell": 21469.9259936,
+      "withGst": 25334.512672448,
+      "total": 25334.512672448,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 32,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "floor",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "al",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 3.16512
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "2 gland plates",
+          "kg": 2.3864
+        },
+        {
+          "label": "Base frame (100 mm)",
+          "kg": 3.2028
+        }
+      ],
+      "net": 34.05769600000001,
+      "billed": 44.27500480000001,
+      "fabCost": 7969.500864000002,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 25,
+          "t": 5,
+          "runs": 1,
+          "a": 125
+        },
+        "neutralBar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "materialName": "Al",
+        "area": 125,
+        "minDepth": 200
+      },
+      "cost": 18669.500864,
+      "sell": 21469.9259936,
+      "withGst": 25334.512672448,
+      "total": 810704.405518336,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 1,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "floor",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "cu",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 3.16512
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "2 gland plates",
+          "kg": 2.3864
+        },
+        {
+          "label": "Base frame (100 mm)",
+          "kg": 3.2028
+        }
+      ],
+      "net": 34.05769600000001,
+      "billed": 44.27500480000001,
+      "fabCost": 7969.500864000002,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "neutralBar": {
+          "w": 15,
+          "t": 3,
+          "runs": 1,
+          "a": 45
+        },
+        "materialName": "Cu",
+        "area": 62.5,
+        "minDepth": 200
+      },
+      "cost": 18669.500864,
+      "sell": 21469.9259936,
+      "withGst": 25334.512672448,
+      "total": 25334.512672448,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panel",
+    "inputs": {
+      "name": "Baseline panel",
+      "qty": 32,
+      "H": 800,
+      "W": 600,
+      "D": 250,
+      "t": 1.6,
+      "doors": 1,
+      "mount": "floor",
+      "wastage": 1.3,
+      "fabRate": 180,
+      "diversity": 0.7,
+      "material": "cu",
+      "feeders": [
+        {
+          "type": "MCB",
+          "poles": "TPN",
+          "rating": 32,
+          "qty": 4
+        },
+        {
+          "type": "Motor",
+          "poles": "SP",
+          "rating": 3,
+          "qty": 1
+        }
+      ],
+      "costs": {
+        "busbar": 4500,
+        "wiring": 2200,
+        "switchgear": 0,
+        "accessories": 1500,
+        "labour": 2500
+      },
+      "profitPct": 15,
+      "gstPct": 18
+    },
+    "results": {
+      "sizeOk": true,
+      "rateMissing": false,
+      "rows": [
+        {
+          "label": "Body: back",
+          "kg": 6.9394
+        },
+        {
+          "label": "Body: 2 sides",
+          "kg": 6.4056
+        },
+        {
+          "label": "Body: top and bottom",
+          "kg": 3.16512
+        },
+        {
+          "label": "1 door",
+          "kg": 6.9394
+        },
+        {
+          "label": "Mounting plate",
+          "kg": 5.018976
+        },
+        {
+          "label": "2 gland plates",
+          "kg": 2.3864
+        },
+        {
+          "label": "Base frame (100 mm)",
+          "kg": 3.2028
+        }
+      ],
+      "net": 34.05769600000001,
+      "billed": 44.27500480000001,
+      "fabCost": 7969.500864000002,
+      "rec": {
+        "incomer": 100,
+        "kind": "MCCB",
+        "poles": "4P",
+        "connected": 133,
+        "demand": 93.1,
+        "largest": 32,
+        "bar": {
+          "w": 20,
+          "t": 5,
+          "runs": 1,
+          "a": 100
+        },
+        "neutralBar": {
+          "w": 15,
+          "t": 3,
+          "runs": 1,
+          "a": 45
+        },
+        "materialName": "Cu",
+        "area": 62.5,
+        "minDepth": 200
+      },
+      "cost": 18669.500864,
+      "sell": 21469.9259936,
+      "withGst": 25334.512672448,
+      "total": 810704.405518336,
+      "hasCost": true,
+      "warnings": {
+        "size": [],
+        "weight": [],
+        "feeders": [],
+        "price": []
+      }
+    }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "al",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "wall",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 1.2960000000000003,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 414.7200000000001,
+      "wire": 157.5,
+      "base": 0,
+      "switchgear": 0,
+      "cost": 17034.8344,
+      "sell": 20441.80128,
+      "sellGst": 24121.325510399998,
+      "extrasTotal": 18000,
+      "orderTotal": 793122.4163327999,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "cu",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "wall",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 2.1360000000000006,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 683.5200000000002,
+      "wire": 157.5,
+      "base": 0,
+      "switchgear": 0,
+      "cost": 17303.634400000003,
+      "sell": 20764.36128,
+      "sellGst": 24501.9463104,
+      "extrasTotal": 18000,
+      "orderTotal": 805302.2819328,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "al",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "floor",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 1.2960000000000003,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 414.7200000000001,
+      "wire": 157.5,
+      "base": 2400,
+      "switchgear": 0,
+      "cost": 19434.8344,
+      "sell": 23321.80128,
+      "sellGst": 27519.7255104,
+      "extrasTotal": 18000,
+      "orderTotal": 901871.2163328,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
+  },
+  {
+    "kind": "panelAdvanced",
+    "inputs": {
+      "feeders": [
+        {
+          "id": 1,
+          "type": "MCB",
+          "poles": "1P",
+          "rating": 16,
+          "qty": 6
+        },
+        {
+          "id": 2,
+          "type": "MCCB",
+          "poles": "4P",
+          "rating": 100,
+          "qty": 1
+        }
+      ],
+      "diversity": 0.7,
+      "h": 1200,
+      "w": 800,
+      "d": 300,
+      "wastage": 1.3,
+      "tBody": 1.6,
+      "tDoor": 1.6,
+      "tPlate": 2,
+      "tGland": 2,
+      "busMat": "cu",
+      "rFab": 180,
+      "rPc": 90,
+      "rCnc": 600,
+      "rBus": 320,
+      "rWire": 9,
+      "rCtl": 400,
+      "rAcc": 1200,
+      "rLab": 1800,
+      "rTest": 300,
+      "mounting": "floor",
+      "swBy": "cust",
+      "rSw": 0,
+      "swMargin": 2.5,
+      "profit": 20,
+      "gst": 18,
+      "extras": [
+        {
+          "id": 1,
+          "label": "Transport to site",
+          "amount": 18000
+        }
+      ],
+      "qty": 32
+    },
+    "results": {
+      "ways": 7,
+      "connected": 196,
+      "design": 137.2,
+      "incomer": 160,
+      "m2": 2.8080000000000003,
+      "steelKg": 66.16608000000001,
+      "busKg": 2.1360000000000006,
+      "fab": 11909.894400000001,
+      "paint": 252.72000000000003,
+      "bus": 683.5200000000002,
+      "wire": 157.5,
+      "base": 2400,
+      "switchgear": 0,
+      "cost": 19703.634400000003,
+      "sell": 23644.36128,
+      "sellGst": 27900.3463104,
+      "extrasTotal": 18000,
+      "orderTotal": 914051.0819328,
+      "phases": [
+        65.33333333333334,
+        65.33333333333334,
+        65.33333333333334
+      ]
+    }
+  }
+]

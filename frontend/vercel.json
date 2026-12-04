@@ -2,8 +2,20 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/admin/:path*",
+      "destination": "https://solvix-solar.onrender.com/api/site?path=/admin"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://solvix-solar.onrender.com/api/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "https://solvix-solar.onrender.com/api/site?path=/"
+    },
+    {
+      "source": "/:page(contact|login|account|subscription|tools|panel-designer)",
+      "destination": "https://solvix-solar.onrender.com/api/site?path=/:page"
     },
     {
       "source": "/(.*)",

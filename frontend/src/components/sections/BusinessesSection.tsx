@@ -1,3 +1,4 @@
+import { cmsBlock, cmsValue, cmsTemplate } from '@/lib/cms'
 import { useGSAP } from '@gsap/react'
 import { useEffect, useRef, useState } from 'react'
 import { MoreLink } from '@/components/common/MoreLink'
@@ -17,7 +18,8 @@ export function BusinessesSection() {
   const tabsRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  const vertical = VERTICALS[active]!
+  const verticals = cmsBlock("businesses.verticals", VERTICALS)
+  const vertical = verticals[Math.min(active, verticals.length - 1)]!
 
   /* --- the signature transition ---------------------------------------
      Selecting a vertical wipes the media open from the left while the
@@ -63,7 +65,7 @@ export function BusinessesSection() {
 
   /** Roving arrow-key navigation across the vertical tabs. */
   const onTabKeyDown = (e: React.KeyboardEvent, index: number) => {
-    const last = VERTICALS.length - 1
+    const last = cmsBlock("businesses.verticals", VERTICALS).length - 1
     let next: number | null = null
     if (e.key === 'ArrowRight') next = index === last ? 0 : index + 1
     if (e.key === 'ArrowLeft') next = index === 0 ? last : index - 1
@@ -79,9 +81,9 @@ export function BusinessesSection() {
   return (
     <Section id="businesses" variant="soft">
       <SectionHeading
-        eyebrow="Businesses"
-        title={['One group. ', 'Every part of the energy chain.']}
-        action={<MoreLink href="/contact">Talk to our team</MoreLink>}
+        eyebrow={cmsValue("home.businesses", "eyebrow_Businesses", "Businesses")}
+        title={[cmsValue("home.businesses", "text_One_group", "One group. "), cmsValue("home.businesses", "text_Every_part_of_the_energy", "Every part of the energy chain.")]}
+        action={<MoreLink href={cmsValue("home.businesses", "href_contact", "/contact")}>{cmsValue("home.businesses", "text_Talk_to_our_team", "Talk to our team")}</MoreLink>}
       />
 
       {/* --- vertical selector ------------------------------------------ */}
@@ -89,7 +91,7 @@ export function BusinessesSection() {
         className="grid grid-cols-2 gap-3.5 sm:grid-cols-4"
         stagger={0.05}
       >
-        {VERTICALS.map((v, i) => (
+        {cmsBlock("businesses.verticals", VERTICALS).map((v, i) => (
           <button
             key={v.id}
             type="button"
@@ -104,7 +106,7 @@ export function BusinessesSection() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-md">
               <Picture
                 name={v.photo}
-                alt=""
+                alt={cmsValue("home.businesses", "alt_copy", "")}
                 sizes="(max-width: 640px) 50vw, 25vw"
                 imgClassName="transition-transform duration-[600ms] group-hover:scale-[1.06]"
               />
@@ -153,13 +155,15 @@ export function BusinessesSection() {
               loop
               playsInline
               preload="none"
-              poster={`/assets/optimized/${vertical.clip}-poster.jpg`}
+              poster={/^(?:\/|https?:\/\/)/.test(vertical.clip) ? (/^(?:\/|https?:\/\/)/.test(vertical.photo) ? vertical.photo : `/assets/web/${vertical.photo}.jpg`) : `/assets/optimized/${vertical.clip}-poster.jpg`}
               aria-hidden="true"
               // Scaled to crop the generator watermark in the corner.
               className="absolute inset-0 size-full scale-[1.06] object-cover"
             >
-              <source src={`/assets/optimized/${vertical.clip}.webm`} type="video/webm" />
-              <source src={`/assets/optimized/${vertical.clip}.mp4`} type="video/mp4" />
+              {/^(?:\/|https?:\/\/)/.test(vertical.clip) ? <source src={vertical.clip} type={/\.webm(?:\?|$)/.test(vertical.clip) ? 'video/webm' : 'video/mp4'} /> : <>
+                <source src={`/assets/optimized/${vertical.clip}.webm`} type="video/webm" />
+                <source src={`/assets/optimized/${vertical.clip}.mp4`} type="video/mp4" />
+              </>}
             </video>
           ) : (
             <Picture
@@ -206,14 +210,13 @@ export function BusinessesSection() {
           <div data-copy className="mt-auto flex flex-col items-start gap-4">
             <Button asChild className="rounded-full px-6 py-6 text-[15px]">
               <a
-                href={`${CONTACT.whatsappUrl}?text=${encodeURIComponent(
-                  `Hi Solvix, I would like to know more about ${vertical.name}.`,
+                href={`${cmsBlock("contact.details", CONTACT).whatsappUrl}?text=${encodeURIComponent(
+                  cmsTemplate("home.businesses", "template_Hi_Solvix_I_would_like", "Hi Solvix, I would like to know more about {0}.", [vertical.name]),
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Enquire now
-              </a>
+                {cmsValue("home.businesses", "text_Enquire_now", "Enquire now")}</a>
             </Button>
 
             {vertical.tool && (

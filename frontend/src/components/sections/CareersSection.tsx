@@ -1,3 +1,4 @@
+import { cmsBlock, cmsValue } from '@/lib/cms'
 import { MoreLink } from '@/components/common/MoreLink'
 import { Picture } from '@/components/common/Picture'
 import { Reveal } from '@/components/common/Reveal'
@@ -6,57 +7,36 @@ import { SectionHeading } from '@/components/common/SectionHeading'
 import { CONTACT } from '@/data/navigation'
 
 const TILES = [
-  {
-    title: 'Job Opportunities',
-    hint: 'Engineers, technicians, sales',
-    href: `mailto:${CONTACT.email}?subject=${encodeURIComponent('Job application')}`,
-    photo: 'scene_bess',
-  },
-  {
-    title: 'Our Values',
-    hint: 'Integrity, engineering, innovation',
-    href: '#about',
-    photo: 'scene_solar',
-  },
-  {
-    title: 'Life at Solvix',
-    hint: 'On rooftops and in panel shops',
-    href: '#projects',
-    photo: 'team_install',
-  },
-  {
-    title: 'Internships',
-    hint: 'For engineering students',
-    href: `mailto:${CONTACT.email}?subject=${encodeURIComponent('Internship application')}`,
-    photo: 'scene_wind',
-  },
+  { title:'Job Opportunities', hint:'Engineers, technicians, sales', href:'', emailSubject:'Job application', photo:'scene_bess', alt:'' },
+  { title:'Our Values', hint:'Integrity, engineering, innovation', href:'#about', emailSubject:'', photo:'scene_solar', alt:'' },
+  { title:'Life at Solvix', hint:'On rooftops and in panel shops', href:'#projects', emailSubject:'', photo:'team_install', alt:'' },
+  { title:'Internships', hint:'For engineering students', href:'', emailSubject:'Internship application', photo:'scene_wind', alt:'' },
 ]
 
 export function CareersSection() {
   return (
     <Section id="careers" variant="soft">
       <SectionHeading
-        eyebrow="Join Us"
-        title={["Build India's ", 'clean-energy future', ' with us.']}
+        eyebrow={cmsValue("home.careers", "eyebrow_Join_Us", "Join Us")}
+        title={[cmsValue("home.careers", "text_Build_Indias", "Build India's "), cmsValue("home.careers", "text_cleanenergy_future", "clean-energy future"), cmsValue("home.careers", "text_with_us", " with us.")]}
         action={
           <MoreLink
-            href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Career at Solvix')}`}
+            href={`mailto:${cmsBlock("contact.details", CONTACT).email}?subject=${encodeURIComponent(cmsValue("home.careers", "text_Career_at_Solvix", "Career at Solvix"))}`}
           >
-            Send your CV
-          </MoreLink>
+            {cmsValue("home.careers", "text_Send_your_CV", "Send your CV")}</MoreLink>
         }
       />
 
       <Reveal className="grid grid-cols-2 gap-4 lg:grid-cols-4" stagger={0.08}>
-        {TILES.map((tile) => (
+        {cmsValue('home.careers','tiles',TILES).map((tile) => (
           <a
             key={tile.title}
-            href={tile.href}
+            href={tile.href || `mailto:${cmsBlock('contact.details',CONTACT).email}?subject=${encodeURIComponent(tile.emailSubject)}`}
             className="group relative flex aspect-[3/4] items-end overflow-hidden rounded-lg text-white no-underline"
           >
             <Picture
               name={tile.photo}
-              alt=""
+              alt={tile.alt}
               className="absolute inset-0 size-full"
               sizes="(max-width: 1024px) 50vw, 25vw"
               imgClassName="transition-transform duration-[700ms] group-hover:scale-[1.06]"
@@ -76,9 +56,9 @@ export function CareersSection() {
       </Reveal>
 
       <p className="mt-4.5 text-[13px] text-sub">
-        Send your CV to{' '}
-        <a href={`mailto:${CONTACT.email}`} className="font-semibold">
-          {CONTACT.email}
+        {cmsValue("home.careers", "text_Send_your_CV_to", "Send your CV to")}{' '}
+        <a href={`mailto:${cmsBlock("contact.details", CONTACT).email}`} className="font-semibold">
+          {cmsBlock("contact.details", CONTACT).email}
         </a>
       </p>
     </Section>

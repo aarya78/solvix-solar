@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { ArrowRight } from 'lucide-react'
 import { Picture } from '@/components/common/Picture'
 import type { MegaMenu } from '@/data/navigation'
@@ -25,10 +26,10 @@ export function MegaPanel({ menu, open, onNavigate }: Props) {
       id={`mega-${menu.id}`}
       className={cn(
         'absolute inset-x-0 top-full border-t border-line bg-white shadow-[0_24px_48px_rgba(10,27,51,0.12)]',
-        'transition-[opacity,transform] duration-200',
+        "transition-[opacity,transform] duration-200",
         open
-          ? 'visible translate-y-0 opacity-100'
-          : 'invisible -translate-y-1.5 opacity-0 delay-[0s,0s,200ms]',
+          ? "visible translate-y-0 opacity-100"
+          : "invisible -translate-y-1.5 opacity-0 delay-[0s,0s,200ms]",
       )}
       // Hidden from assistive tech and from tab order while closed.
       aria-hidden={!open}
@@ -64,7 +65,7 @@ export function MegaPanel({ menu, open, onNavigate }: Props) {
 
         <div
           className={cn(
-            'grid content-start gap-1',
+            cmsValue("navigation.labels", "text_grid_contentstart_gap1", "grid content-start gap-1"),
             menu.twoColumn && 'sm:grid-cols-2 sm:gap-x-6',
           )}
         >

@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { Link } from 'react-router-dom'
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
@@ -61,17 +62,17 @@ export function PricingSection() {
     <div ref={frameRef} data-pricing-frame className="relative isolate rounded-[24px] border border-line bg-white px-4 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:px-10">
       <div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 -z-10 h-56 w-56 rounded-bl-full opacity-50 [background-image:radial-gradient(#CAD6E8_1px,transparent_1px)] [background-size:7px_7px]" />
       <div className="mx-auto max-w-3xl text-center">
-        <Badge variant="outline" className="gap-2 rounded-full border-line bg-white px-3 py-1.5 font-normal"><Zap className="size-3.5 text-blue" aria-hidden="true" />Solvix Premium</Badge>
-        <h2 className="mt-6 font-display text-[clamp(30px,3.5vw,46px)] leading-[1.15] font-semibold tracking-tight text-ink">Better tools for your next big project.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-sub">From renewable energy planning to electrical panel design. Start free, then choose the plan that fits the way you work.</p>
+        <Badge variant="outline" className="gap-2 rounded-full border-line bg-white px-3 py-1.5 font-normal"><Zap className="size-3.5 text-blue" aria-hidden="true" />{cmsValue("home.pricing", "text_Solvix_Premium", "Solvix Premium")}</Badge>
+        <h2 className="mt-6 font-display text-[clamp(30px,3.5vw,46px)] leading-[1.15] font-semibold tracking-tight text-ink">{cmsValue("home.pricing", "text_Better_tools_for_your_next", "Better tools for your next big project.")}</h2>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-sub">{cmsValue("home.pricing", "text_From_renewable_energy_planning_to", "From renewable energy planning to electrical panel design. Start free, then choose the plan that fits the way you work.")}</p>
         <div className="mt-7 mb-10 flex flex-wrap justify-center gap-3 sm:mb-12">
-          <Button asChild variant="outline" className="h-11 rounded-lg bg-white px-5"><Link to="/login">Start free trial</Link></Button>
-          <Button asChild className="h-11 rounded-lg bg-ink px-5 text-white hover:bg-navy"><a href="#premium-plans">Explore plans</a></Button>
+          <Button asChild variant="outline" className="h-11 rounded-lg bg-white px-5"><Link to={cmsValue("home.pricing", "to_login", "/login")}>{cmsValue("home.pricing", "text_Start_free_trial", "Start free trial")}</Link></Button>
+          <Button asChild className="h-11 rounded-lg bg-ink px-5 text-white hover:bg-navy"><a href={cmsValue("home.pricing", "href_premiumplans", "#premium-plans")}>{cmsValue("home.pricing", "text_Explore_plans", "Explore plans")}</a></Button>
         </div>
       </div>
       <div id="premium-plans" className="scroll-mt-24 border-t border-line pt-5"><PricingPlans /></div>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-line pt-7 text-sub sm:gap-x-12" aria-label="Engineering disciplines">
-        {[{ icon: Sun, label: 'Solar energy' }, { icon: Wind, label: 'Wind power' }, { icon: BatteryCharging, label: 'Energy storage' }, { icon: CircuitBoard, label: 'Electrical panels' }].map(({ icon: Icon, label }) => <span key={label} className="flex items-center gap-2 font-display text-sm font-semibold"><Icon className="size-5 text-ink" aria-hidden="true" />{label}</span>)}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-line pt-7 text-sub sm:gap-x-12" aria-label={cmsValue("home.pricing", "aria_label_Engineering_disciplines", "Engineering disciplines")}>
+        {[{ icon: Sun, label: cmsValue("home.pricing", "label_Solar_energy", "Solar energy") }, { icon: Wind, label: cmsValue("home.pricing", "label_Wind_power", "Wind power") }, { icon: BatteryCharging, label: cmsValue("home.pricing", "label_Energy_storage", "Energy storage") }, { icon: CircuitBoard, label: cmsValue("home.pricing", "label_Electrical_panels", "Electrical panels") }].map(({ icon: Icon, label }) => <span key={label} className="flex items-center gap-2 font-display text-sm font-semibold"><Icon className="size-5 text-ink" aria-hidden="true" />{label}</span>)}
       </div>
     </div>
     </div>

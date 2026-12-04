@@ -1,3 +1,4 @@
+import { cmsValue, cmsTemplate } from '@/lib/cms'
 import { X } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -58,13 +59,13 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
         )}
       >
         <span className="flex items-center gap-1.5">
-          Type <HelpTip topic="ftype" lang={lang} />
+          {cmsValue("designer.feederRows", "text_Type", "Type ")}<HelpTip topic="ftype" lang={lang} />
         </span>
-        <span>Poles</span>
+        <span>{cmsValue("designer.feederRows", "text_Poles", "Poles")}</span>
         <span className="flex items-center gap-1.5">
-          Rating <HelpTip topic="frate" lang={lang} />
+          {cmsValue("designer.feederRows", "text_Rating", "Rating ")}<HelpTip topic="frate" lang={lang} />
         </span>
-        <span>Qty</span>
+        <span>{cmsValue("designer.feederRows", "text_Qty", "Qty")}</span>
         <span />
       </div>
 
@@ -75,19 +76,19 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
           aria-hidden={empty}
         >
           <Select disabled={empty} value={f.type} onValueChange={(value) => update(i, { type: value as FeederType })}>
-            <SelectTrigger aria-label={`Feeder ${i + 1} type`} className={cn(pdInputClass, 'py-2')}><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label={cmsTemplate("designer.feederRows", "template_Feeder_0_type", "Feeder {0} type", [i + 1])} className={cn(pdInputClass, 'py-2')}><SelectValue /></SelectTrigger>
             <SelectContent>{FEEDER_TYPES.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
           </Select>
 
           <Select disabled={empty} value={f.poles} onValueChange={(value) => update(i, { poles: value as Poles })}>
-            <SelectTrigger aria-label={`Feeder ${i + 1} poles`} className={cn(pdInputClass, 'py-2')}><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label={cmsTemplate("designer.feederRows", "template_Feeder_0_poles", "Feeder {0} poles", [i + 1])} className={cn(pdInputClass, 'py-2')}><SelectValue /></SelectTrigger>
             <SelectContent>{POLES.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
           </Select>
 
           <div className="relative">
             <Input
               disabled={empty}
-              aria-label={`Feeder ${i + 1} rating`}
+              aria-label={cmsTemplate("designer.feederRows", "template_Feeder_0_rating", "Feeder {0} rating", [i + 1])}
               type="number"
               min={0}
               step="any"
@@ -96,16 +97,16 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
               onChange={(e) =>
                 update(i, { rating: e.target.value === '' ? '' : Number(e.target.value) })
               }
-              className={cn(pdInputClass, 'py-2 pr-10')}
+              className={cn(pdInputClass, "py-2 pr-10")}
             />
             <em className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[13px] text-sub not-italic">
-              {f.type === 'Motor' ? 'HP' : 'A'}
+              {f.type === 'Motor' ? cmsValue("designer.feederRows", "text_HP", "HP") : 'A'}
             </em>
           </div>
 
           <Input
             disabled={empty}
-            aria-label={`Feeder ${i + 1} quantity`}
+            aria-label={cmsTemplate("designer.feederRows", "template_Feeder_0_quantity", "Feeder {0} quantity", [i + 1])}
             type="number"
             min={1}
             step={1}
@@ -122,7 +123,7 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
             variant="outline"
             type="button"
             onClick={() => remove(i)}
-            aria-label={`Remove feeder ${i + 1}`}
+            aria-label={cmsTemplate("designer.feederRows", "template_Remove_feeder_0", "Remove feeder {0}", [i + 1])}
             className="grid size-10 cursor-pointer place-items-center rounded-lg border-[1.5px] border-line bg-white text-sub transition-colors hover:border-destructive hover:text-destructive"
           >
             <X className="size-4" aria-hidden="true" />
@@ -132,15 +133,14 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
 
       {empty && (
         <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-sub">
-          <span>No feeders yet. Example row shown above.</span>
+          <span>{cmsValue("designer.feederRows", "text_No_feeders_yet_Example_row", "No feeders yet. Example row shown above.")}</span>
           <Button
             variant="outline"
             type="button"
             onClick={() => onChange([{ ...EXAMPLE_FEEDER }])}
             className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-4 py-2 font-display text-sm font-semibold text-ink transition-colors hover:border-ink"
           >
-            Use this example
-          </Button>
+            {cmsValue("designer.feederRows", "text_Use_this_example", "Use this example")}</Button>
         </div>
       )}
 
@@ -151,8 +151,7 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
           onClick={add}
           className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-4 py-2 font-display text-sm font-semibold text-ink transition-colors hover:border-ink"
         >
-          + Add feeder
-        </Button>
+          {cmsValue("designer.feederRows", "text_Add_feeder", "+ Add feeder")}</Button>
       </div>
     </div>
   )

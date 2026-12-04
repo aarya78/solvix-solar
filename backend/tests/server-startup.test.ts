@@ -14,7 +14,7 @@ test('a busy API port reports the conflict instead of claiming the server is lis
     cwd: fileURLToPath(new URL('../', import.meta.url)),
     env: {
       ...process.env, NODE_ENV: 'test', PORT: String(port),
-      DATABASE_URL: 'postgresql://test:test@localhost/test', ADMIN_EMAIL: '', ADMIN_PASSWORD: '',
+      DATABASE_URL: 'postgresql://test:test@localhost/test',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   })

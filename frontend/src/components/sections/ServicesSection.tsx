@@ -1,3 +1,4 @@
+import { cmsValue } from '@/lib/cms'
 import { Lightbulb, Sun, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { MoreLink } from '@/components/common/MoreLink'
@@ -13,62 +14,62 @@ type ServiceCard = {
   cta: string
 }
 
-const SERVICES: ServiceCard[] = [
+function getSERVICES(): ServiceCard[] {
+  const cards = cmsValue("home.services", 'cards', [
   {
-    id: 'solar',
-    title: 'Solar Service',
-    icon: Sun,
-    items: [
-      'Panel cleaning & washing',
-      'Inverter repair & replacement',
-      'Generation drop diagnosis',
-      'Wiring, MC4 & earthing checks',
-      'Net-meter & DISCOM support',
-      'Annual Maintenance Contract',
+    "id": "solar",
+    "title": "Solar Service",
+    "items": [
+      "Panel cleaning & washing",
+      "Inverter repair & replacement",
+      "Generation drop diagnosis",
+      "Wiring, MC4 & earthing checks",
+      "Net-meter & DISCOM support",
+      "Annual Maintenance Contract"
     ],
-    cta: 'Book solar service',
+    "cta": "Book solar service"
   },
   {
-    id: 'electrical',
-    title: 'Electrical Service',
-    icon: Zap,
-    items: [
-      'Panel repair & breakdown support',
-      'APFC tuning & capacitor replacement',
-      'Industrial & commercial wiring',
-      'Earthing & lightning protection',
-      'DG set, UPS & stabilizer servicing',
-      'Preventive maintenance & AMC',
+    "id": "electrical",
+    "title": "Electrical Service",
+    "items": [
+      "Panel repair & breakdown support",
+      "APFC tuning & capacitor replacement",
+      "Industrial & commercial wiring",
+      "Earthing & lightning protection",
+      "DG set, UPS & stabilizer servicing",
+      "Preventive maintenance & AMC"
     ],
-    cta: 'Book electrical service',
+    "cta": "Book electrical service"
   },
   {
-    id: 'electronics',
-    title: 'Electronics Service',
-    icon: Lightbulb,
-    items: [
-      'LED & street light repair',
-      'High mast & flood light maintenance',
-      'Solar street light battery replacement',
-      'Driver & power supply repair',
-      'Smart home device setup',
-      'Lighting AMC for campuses',
+    "id": "electronics",
+    "title": "Electronics Service",
+    "items": [
+      "LED & street light repair",
+      "High mast & flood light maintenance",
+      "Solar street light battery replacement",
+      "Driver & power supply repair",
+      "Smart home device setup",
+      "Lighting AMC for campuses"
     ],
-    cta: 'Book electronics service',
-  },
-]
+    "cta": "Book electronics service"
+  }
+])
+  return cards.map(card => ({ ...card, icon: ({ solar:Sun, electrical:Zap, electronics:Lightbulb } as Record<string,LucideIcon>)[card.id] ?? Zap }))
+}
 
 export function ServicesSection() {
   return (
     <Section id="services" variant="soft">
       <SectionHeading
-        eyebrow="Service & Maintenance"
-        title={['We keep it ', 'running.']}
-        lede="Repair, servicing and annual maintenance contracts — for systems we installed and systems we didn't."
+        eyebrow={cmsValue("home.services", "eyebrow_Service_Maintenance", "Service & Maintenance")}
+        title={[cmsValue("home.services", "text_We_keep_it", "We keep it "), cmsValue("home.services", "running", "running.")]}
+        lede={cmsValue("home.services", "lede_Repair_servicing_and_annual_maintenance", "Repair, servicing and annual maintenance contracts — for systems we installed and systems we didn't.")}
       />
 
       <Reveal className="grid gap-5 md:grid-cols-3" stagger={0.1}>
-        {SERVICES.map(({ id, title, icon: Icon, items, cta }) => (
+        {getSERVICES().map(({ id, title, icon: Icon, items, cta }) => (
           <article
             key={id}
             className="flex flex-col gap-3 rounded-lg border border-line bg-white px-7.5 py-8.5 transition-[box-shadow,border-color] duration-250 hover:border-transparent hover:shadow-[0_18px_40px_rgba(10,27,51,0.08)]"
@@ -92,7 +93,7 @@ export function ServicesSection() {
             </ul>
 
             <MoreLink
-              href="#service-request"
+              href={cmsValue("home.services", "href_servicerequest", "#service-request")}
               className="mt-auto"
               // Read by the service-request form to preselect the right service.
               data-service={id}

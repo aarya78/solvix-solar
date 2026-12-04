@@ -1,5 +1,6 @@
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -117,7 +118,10 @@ export const cmsBlocks = pgTable(
     value: jsonb('value').$type<unknown>().notNull(),
     /** Published rows are served to the site; drafts only to the admin panel. */
     published: boolean('published').notNull().default(true),
-    updatedBy: varchar('updated_by', { length: 160 }),
+    publishedValue: jsonb('published_value').$type<unknown>(),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    updatedBy: varchar('updated_by', { length: 200 }),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex('cms_blocks_key_idx').on(t.key)],
@@ -130,11 +134,30 @@ export const cmsRevisions = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     key: varchar('key', { length: 160 }).notNull(),
     value: jsonb('value').$type<unknown>().notNull(),
-    updatedBy: varchar('updated_by', { length: 160 }),
+    updatedBy: varchar('updated_by', { length: 200 }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('cms_revisions_key_idx').on(t.key, t.createdAt)],
 )
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => 'bytea' })
+// shortcut: blobs use existing Postgres storage; move to object storage when image volume burdens backups.
+export const cmsMedia = pgTable('cms_media', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  name: varchar('name', { length: 200 }).notNull(),
+  alt: varchar('alt', { length: 500 }).notNull().default(''),
+  mime: varchar('mime', { length: 80 }).notNull(),
+  width: integer('width').notNull(),
+  height: integer('height').notNull(),
+  bytes: integer('bytes').notNull(),
+  original: bytea('original').notNull(),
+  image: bytea('image').notNull(),
+  thumbnail: bytea('thumbnail').notNull(),
+  digest: varchar('digest', { length: 64 }).notNull(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  updatedBy: varchar('updated_by', { length: 200 }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, t => [index('cms_media_name_idx').on(t.name)])
 
 /** Admin panel login. Passwords are stored as scrypt/argon hashes, never plain. */
 export const adminUsers = pgTable('admin_users', {

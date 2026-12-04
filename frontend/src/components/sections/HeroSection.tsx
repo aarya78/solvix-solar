@@ -1,3 +1,6 @@
+import { cmsBlock, cmsValue, cmsTemplate } from '@/lib/cms'
+import { CmsImage } from '@/components/common/CmsImage'
+import { imageFocusStyle } from '@/lib/media'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { Play } from 'lucide-react'
@@ -8,7 +11,7 @@ import { cn } from '@/lib/utils'
 import './hero/theme.css'
 
 // Config: content and every destination remain in the existing typed data source.
-type Slide = (typeof HERO_SLIDES)[number]
+type Slide = typeof HERO_SLIDES[number]
 const AUTOPLAY_MS = 7_000
 const SWEEP_SECONDS = 0.9
 const ARC_PATH = 'M 20 76 Q 140 -18 260 76'
@@ -40,7 +43,7 @@ function DepthStack({ slides, activeIndex, locked, onSelect }: {
   onSelect: (index: number) => void
 }) {
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 hidden md:block motion-reduce:hidden" aria-label="Upcoming slides">
+    <div className="pointer-events-none absolute inset-0 z-20 hidden md:block motion-reduce:hidden" aria-label={cmsValue("home.hero", "aria_label_Upcoming_slides", "Upcoming slides")}>
       <div className="wrap relative h-full">
         <div data-stack-parallax className="absolute top-1/2 right-[12%] h-[300px] w-[225px] -translate-y-1/2 [perspective:1400px] lg:right-[8%] lg:h-[390px] lg:w-[290px] xl:h-[430px] xl:w-[320px]">
           <div className="relative size-full [transform-style:preserve-3d]">
@@ -54,7 +57,7 @@ function DepthStack({ slides, activeIndex, locked, onSelect }: {
                   key={slide.id}
                   type="button"
                   data-panel-index={index}
-                  aria-label={`Go to slide ${index + 1}: ${slide.eyebrow}`}
+                  aria-label={cmsTemplate("home.hero", "template_Go_to_slide_0_1", "Go to slide {0}: {1}", [index + 1, slide.eyebrow])}
                   aria-hidden={!visible}
                   aria-disabled={locked}
                   tabIndex={visible ? 0 : -1}
@@ -73,14 +76,14 @@ function DepthStack({ slides, activeIndex, locked, onSelect }: {
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-navy-800 to-navy-900" />
                   {/* Posters avoid decoding four videos at once and load only near the viewport. */}
-                  <img src={slide.video.poster} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover opacity-85" />
+                  <CmsImage src={slide.video.poster} alt={cmsValue("home.hero", "alt_copy", "")} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover opacity-85" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/10 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 lg:p-7">
                     <span className="mb-3 block text-xs font-semibold tracking-[0.2em] text-gold">{String(index + 1).padStart(2, '0')}</span>
                     <span className="block font-display text-lg leading-snug font-light text-white lg:text-2xl">
                       {slide.heading[0]}<b className="block font-bold">{slide.heading[1]}</b>
                     </span>
-                    <span className="mt-4 block text-xs text-white/75">Explore this story <span aria-hidden="true">↗</span></span>
+                    <span className="mt-4 block text-xs text-white/75">{cmsValue("home.hero", "text_Explore_this_story", "Explore this story ")}<span aria-hidden="true">{cmsValue("home.hero", "text_copy", "↗")}</span></span>
                   </div>
                 </button>
               )
@@ -140,13 +143,13 @@ function ArcNav({ activeIndex, slides, reducedMotion, locked, onSelect }: {
 
   return (
     <div ref={root} className="flex min-w-0 items-center gap-1 md:gap-5">
-      <div className="relative aspect-[35/13] w-28 shrink-0 md:w-[240px]" role="group" aria-label="Choose a slide along the day-to-night arc">
+      <div className="relative aspect-[35/13] w-28 shrink-0 md:w-[240px]" role="group" aria-label={cmsValue("home.hero", "aria_label_Choose_a_slide_along_the", "Choose a slide along the day-to-night arc")}>
         <svg viewBox="0 0 280 104" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
           <path data-arc-track d={ARC_PATH} fill="none" className="stroke-white/30" strokeWidth="1" />
           <path data-arc-fill d={ARC_PATH} fill="none" className="stroke-gold" strokeWidth="1.5" strokeDasharray="1000" strokeDashoffset="1000" />
           <g data-orb transform="translate(20 76)">
             <circle r="15" className="fill-gold/10" />
-            <circle r="6" className="fill-gold" style={{ filter: 'drop-shadow(0 0 7px var(--color-gold))' }} />
+            <circle r="6" className="fill-gold" style={{ filter: "drop-shadow(0 0 7px var(--color-gold))" }} />
             <g data-moon opacity="0">
               <circle r="6" className="fill-white" />
               <circle cx="-2" cy="-1" r="1.5" className="fill-navy-800/20" />
@@ -164,21 +167,21 @@ function ArcNav({ activeIndex, slides, reducedMotion, locked, onSelect }: {
           return (
             <button
               key={slide.id} type="button" data-arc-node
-              aria-label={`${slide.eyebrow} — slide ${index + 1}`}
+              aria-label={cmsTemplate("home.hero", "template_0_slide_1", "{0} — slide {1}", [slide.eyebrow, index + 1])}
               aria-current={activeIndex === index ? 'step' : undefined}
               aria-disabled={locked}
               onClick={() => onSelect(index)}
-              className={cn('absolute grid size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full md:size-8', FOCUS)}
+              className={cn("absolute grid size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full md:size-8", FOCUS)}
               style={{ left: `${x / 2.8}%`, top: `${y / 1.04}%` }}
             >
-              <span aria-hidden="true" className={cn('size-1.5 rounded-full transition-colors motion-reduce:transition-none', activeIndex === index ? 'bg-transparent' : 'bg-white/70')} />
+              <span aria-hidden="true" className={cn("size-1.5 rounded-full transition-colors motion-reduce:transition-none", activeIndex === index ? 'bg-transparent' : 'bg-white/70')} />
             </button>
           )
         })}
       </div>
       <span aria-hidden="true" className="flex shrink-0 items-center gap-1 font-display text-xs whitespace-nowrap text-white/70 tabular-nums md:gap-2 md:text-sm">
         <span className="block h-[1.4em] overflow-hidden text-white"><span data-counter className="block">{String(activeIndex + 1).padStart(2, '0')}</span></span>
-        <span>/ {String(slides.length).padStart(2, '0')}</span>
+        <span>{cmsValue("home.hero", "text_copy2", "/ ")}{String(slides.length).padStart(2, '0')}</span>
       </span>
     </div>
   )
@@ -192,7 +195,7 @@ function LightSweep() {
 
 export function HeroSection() {
   const reducedMotion = useReducedMotion()
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [selectedIndex, setActiveIndex] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
   const [focusWithin, setFocusWithin] = useState(false)
   const [documentHidden, setDocumentHidden] = useState(() => typeof document !== 'undefined' && document.hidden)
@@ -206,8 +209,9 @@ export function HeroSection() {
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const playheads = useRef<number[]>([])
   const pauseRef = useRef(true)
-  const slides: readonly Slide[] = HERO_SLIDES
+  const slides: readonly Slide[] = cmsBlock("hero.slides", HERO_SLIDES)
   const count = slides.length
+  const activeIndex = Math.min(selectedIndex, count - 1)
   // Hovering deliberately holds nothing: the video and the timer run straight
   // through a pointer passing over the section. Only reduced motion, keyboard
   // focus and a backgrounded tab stop them.
@@ -389,7 +393,7 @@ export function HeroSection() {
     <section
       ref={root} tabIndex={0}
       className={cn('relative isolate h-[calc(100dvh-77px)] min-h-[560px] w-full touch-pan-y overflow-hidden bg-navy-900 text-white', FOCUS)}
-      aria-roledescription="carousel" aria-label="Solvix Group highlights" aria-busy={isAnimating}
+      aria-roledescription="carousel" aria-label={cmsValue("home.hero", "aria_label_Solvix_Group_highlights", "Solvix Group highlights")} aria-busy={isAnimating}
       data-active-slide={activeIndex + 1}
       onKeyDown={(event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
@@ -424,6 +428,7 @@ export function HeroSection() {
             // an undecoded video.
             preload={index === activeIndex || reachable.has(index) ? 'metadata' : 'none'}
             poster={slide.video.poster} tabIndex={-1}
+            style={imageFocusStyle(slide.video.poster)}
             className="absolute inset-0 size-full scale-[1.06] object-cover"
             onEnded={() => { if (index === activeRef.current && !pauseRef.current) go(index + 1) }}
             onTimeUpdate={(event) => {
@@ -442,14 +447,14 @@ export function HeroSection() {
       <div data-grade-warm aria-hidden="true" className="pointer-events-none absolute inset-0 z-3 bg-gold/20 mix-blend-soft-light" />
       <div data-grade-night aria-hidden="true" className="pointer-events-none absolute inset-0 z-3 bg-navy-800 opacity-0" />
       <div data-promotion aria-hidden="true" className="pointer-events-none absolute z-4 overflow-hidden rounded-2xl border border-gold/40 bg-navy-800 opacity-0 shadow-2xl motion-reduce:hidden">
-        <img src={slides[activeIndex]!.video.poster} alt="" className="size-full object-cover" />
+        <CmsImage src={slides[activeIndex]!.video.poster} alt={cmsValue("home.hero", "alt_copy", "")} className="size-full object-cover" />
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-navy-900/65 md:bg-navy-900/30" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-navy-900/90 via-navy-900/50 to-transparent" />
 
       {slides.map((slide, index) => (
         <div key={slide.id} data-content={index}
-          role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${count}: ${slide.eyebrow}`}
+          role="group" aria-roledescription="slide" aria-label={cmsTemplate("home.hero", "template_0_of_1_2", "{0} of {1}: {2}", [index + 1, count, slide.eyebrow])}
           aria-hidden={index !== activeIndex} inert={index !== activeIndex}
           className="pointer-events-none absolute inset-0 z-20" style={{ opacity: index === 0 ? 1 : 0 }}
         >
@@ -482,7 +487,7 @@ export function HeroSection() {
           <ArcNav activeIndex={activeIndex} slides={slides} reducedMotion={reducedMotion} locked={isAnimating} onSelect={go} />
         </div>
       </div>
-      <p className="sr-only" aria-live="polite" aria-atomic="true">Slide {activeIndex + 1} of {count}: {slides[activeIndex]!.eyebrow}. {slides[activeIndex]!.heading.join(' ')}</p>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">{cmsValue("home.hero", "text_Slide", "Slide ")}{activeIndex + 1} {cmsValue("home.hero", "text_of", " of ")}{count}{cmsValue("home.hero", "text_copy3", ": ")}{slides[activeIndex]!.eyebrow}{cmsValue("home.hero", "text_copy4", ". ")}{slides[activeIndex]!.heading.join(' ')}</p>
     </section>
   )
 }
