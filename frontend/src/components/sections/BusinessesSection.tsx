@@ -3,23 +3,42 @@ import { useGSAP } from '@gsap/react'
 import { useEffect, useRef, useState } from 'react'
 import { MoreLink } from '@/components/common/MoreLink'
 import { Picture } from '@/components/common/Picture'
-import { Reveal } from '@/components/common/Reveal'
+import BounceCards from '@/components/BounceCards'
 import { Section } from '@/components/common/Section'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Button } from '@/components/ui/button'
 import { VERTICALS } from '@/data/businesses'
 import { CONTACT } from '@/data/navigation'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
-import { cn } from '@/lib/utils'
 
 export function BusinessesSection() {
   const [active, setActive] = useState(0)
   const featureRef = useRef<HTMLDivElement>(null)
-  const tabsRef = useRef<HTMLDivElement>(null)
+  const galleryRef = useRef<HTMLDivElement>(null)
+  const [galleryWidth, setGalleryWidth] = useState(0)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   const verticals = cmsBlock("businesses.verticals", VERTICALS)
   const vertical = verticals[Math.min(active, verticals.length - 1)]!
+  const columns = galleryWidth < 640 ? Math.min(4, verticals.length) : verticals.length
+  const rows = Math.ceil(verticals.length / columns)
+  const cardSize = Math.min(230, galleryWidth * (rows > 1 ? 0.46 : 0.19))
+  const spread = (galleryWidth - cardSize - 80) / Math.max(1, columns - 1)
+  const transforms = verticals.map((_, index) => {
+    const row = Math.floor(index / columns)
+    const count = Math.min(columns, verticals.length - row * columns)
+    const x = (index % columns - (count - 1) / 2) * spread
+    const y = (row - (rows - 1) / 2) * (cardSize + 60)
+    return `translate(${x}px, ${y}px) rotate(${[6, -4, 3, -6][index % 4]}deg)`
+  })
+
+  useEffect(() => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+    const observer = new ResizeObserver(([entry]) => setGalleryWidth(entry.contentRect.width))
+    observer.observe(gallery)
+    return () => observer.disconnect()
+  }, [])
 
   /* --- the signature transition ---------------------------------------
      Selecting a vertical wipes the media open from the left while the
@@ -63,21 +82,6 @@ export function BusinessesSection() {
     if (!prefersReducedMotion()) void video.play().catch(() => {})
   }, [vertical.clip, vertical.id])
 
-  /** Roving arrow-key navigation across the vertical tabs. */
-  const onTabKeyDown = (e: React.KeyboardEvent, index: number) => {
-    const last = cmsBlock("businesses.verticals", VERTICALS).length - 1
-    let next: number | null = null
-    if (e.key === 'ArrowRight') next = index === last ? 0 : index + 1
-    if (e.key === 'ArrowLeft') next = index === 0 ? last : index - 1
-    if (e.key === 'Home') next = 0
-    if (e.key === 'End') next = last
-    if (next === null) return
-
-    e.preventDefault()
-    setActive(next)
-    tabsRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus()
-  }
-
   return (
     <Section id="businesses" variant="soft">
       <SectionHeading
@@ -87,59 +91,35 @@ export function BusinessesSection() {
       />
 
       {/* --- vertical selector ------------------------------------------ */}
-      <Reveal
-        className="grid grid-cols-2 gap-3.5 sm:grid-cols-4"
-        stagger={0.05}
-      >
-        {cmsBlock("businesses.verticals", VERTICALS).map((v, i) => (
-          <button
-            key={v.id}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            aria-controls="business-feature"
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            onKeyDown={(e) => onTabKeyDown(e, i)}
-            className="group cursor-pointer text-left"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md">
-              <Picture
-                name={v.photo}
-                alt={cmsValue("home.businesses", "alt_copy", "")}
-                sizes="(max-width: 640px) 50vw, 25vw"
-                imgClassName="transition-transform duration-[600ms] group-hover:scale-[1.06]"
-              />
-              <span
-                className={cn(
-                  'pointer-events-none absolute inset-0 rounded-md border-2 transition-colors',
-                  i === active ? 'border-blue' : 'border-transparent',
-                )}
-                aria-hidden="true"
-              />
-            </div>
-            <span
-              className={cn(
-                'mt-3 block font-display text-[15.5px] leading-[1.3] font-semibold transition-colors',
-                i === active ? 'text-blue' : 'text-ink',
-              )}
-            >
-              {v.name}
-              {v.badge && (
-                <span className="ml-1.5 rounded-full bg-sun px-[7px] py-0.5 align-middle font-display text-[10px] font-bold tracking-[0.1em] text-ink">
-                  {v.badge}
-                </span>
-              )}
-            </span>
-          </button>
-        ))}
-      </Reveal>
+      <div ref={galleryRef} data-business-gallery className="min-w-0">
+        {galleryWidth > 0 && <BounceCards
+          className="mx-auto"
+          images={verticals.map(v => ({ src: /^(?:\/|https?:\/\/)/.test(v.photo) ? v.photo : `/assets/web/${v.photo}.webp`, alt: v.name, label: v.title.join('') }))}
+          containerWidth={galleryWidth}
+          containerHeight={rows * (cardSize + 60) + 40}
+          cardSize={cardSize}
+          transformStyles={transforms}
+          pushDistance={rows > 1 ? 12 : 24}
+          hoverScale={1.08}
+          animationDelay={0}
+          borderWidth={4}
+          radius={16}
+          selectedIndex={Math.min(active, verticals.length - 1)}
+          onCardClick={setActive}
+          ariaControls="business-feature"
+        />}
+        {/* <div className="flex min-h-12 flex-wrap items-center justify-center gap-3 text-center" aria-live="polite" aria-atomic="true" data-business-selection>
+          <span className="text-sm text-sub">Selected:</span>
+          <p className="font-display text-lg font-semibold text-blue sm:text-xl">{vertical.name}</p>
+          {vertical.badge && <span className="rounded-full bg-sun px-2 py-1 text-[10px] font-bold text-ink">{vertical.badge}</span>}
+        </div> */}
+      </div>
 
       {/* --- feature panel ---------------------------------------------- */}
       <div
         ref={featureRef}
         id="business-feature"
-        role="tabpanel"
+        role="region"
         aria-label={vertical.name}
         className="mt-9 grid overflow-hidden rounded-lg border border-line bg-white lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
       >
