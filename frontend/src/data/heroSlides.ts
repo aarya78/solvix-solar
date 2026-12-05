@@ -5,7 +5,7 @@ export type HeroSlide = {
   heading: [string, string]
   body: string
   cta: { label: string; href: string }
-  /** Secondary "watch our film" link, only on the opening slide. */
+  /** Secondary energy journey link, only on the opening slide. */
   secondary?: { label: string; href: string }
   video: { mp4: string; webm: string; poster: string }
 }
@@ -17,7 +17,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     heading: ['Powering tomorrow, ', 'sustainably.'],
     body: 'Solar, wind, battery storage, electrical infrastructure, smart lighting, tyre-recovered materials and industrial automation — engineered in Chhattisgarh, backed by published research.',
     cta: { label: 'Explore our businesses', href: '#businesses' },
-    secondary: { label: 'Watch our film', href: '#film' },
+    secondary: { label: 'Explore our energy journey', href: '#film' },
     video: {
       mp4: '/assets/optimized/hero_sunrise.mp4',
       webm: '/assets/optimized/hero_sunrise.webm',

@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom'
 import { Check, Zap } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import SpotlightCard from '@/components/SpotlightCard'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PREMIUM_FEATURES, PREMIUM_PLANS, getYEARLY_SAVING, formatPrice } from '@/data/pricing'
 
@@ -14,7 +15,7 @@ export function PricingPlans({ checkoutPreview = false }: { checkoutPreview?: bo
   const [selected, setSelected] = useState<Plan | null>(null)
   return <>
     <div className="grid gap-5 lg:grid-cols-2" aria-label={cmsValue("account.pricingPlans", "aria_label_Premium_pricing_plans", "Premium pricing plans")}>
-      {cmsValue("site.pricing", "premiumPlans", PREMIUM_PLANS).map((plan) => <Card key={plan.id} className="min-w-0 gap-7 rounded-2xl border-transparent bg-[#F5F7F8] py-7 shadow-none sm:py-8">
+      {cmsValue("site.pricing", "premiumPlans", PREMIUM_PLANS).map((plan) => <SpotlightCard key={plan.id} theme="light" spotlightColor="#1f6fd1" intensity={0.65} spotlightSize={360} proximity={0} flare={false} data-premium-plan={plan.id} style={{ backgroundColor: '#F5F7F8', boxShadow: 'none' }} className="flex min-w-0 flex-col gap-7 rounded-2xl border border-transparent p-0 py-7 sm:py-8">
         <CardHeader className="gap-5 px-5 sm:px-7 lg:min-h-24">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-5">
             <div>
@@ -44,7 +45,7 @@ export function PricingPlans({ checkoutPreview = false }: { checkoutPreview?: bo
         <CardFooter className="px-5 sm:px-7">
           {checkoutPreview ? <Button onClick={() => setSelected(plan)} variant={plan.id === 'yearly' ? 'default' : 'outline'} className={plan.id === 'yearly' ? 'h-11 w-full rounded-lg bg-ink text-white hover:bg-navy' : 'h-11 w-full rounded-lg bg-white'}>{cmsValue("account.pricingPlans", "text_Choose", "Choose ")}{plan.name.toLowerCase()}</Button> : <Button asChild variant={plan.id === 'yearly' ? 'default' : 'outline'} className={plan.id === 'yearly' ? 'h-11 w-full rounded-lg bg-ink text-white shadow-[0_5px_10px_-5px_rgba(10,27,51,0.5)] hover:bg-navy' : 'h-11 w-full rounded-lg bg-white'}><Link to={cmsValue("account.pricingPlans", "to_paneldesigner", "/panel-designer")} aria-label={cmsTemplate("account.pricingPlans", "template_Upgrade_Now_0_plan", "Upgrade Now: {0} plan", [plan.name])}>{cmsValue("account.pricingPlans", "text_Upgrade_Now", "Upgrade Now")}</Link></Button>}
         </CardFooter>
-      </Card>)}
+      </SpotlightCard>)}
     </div>
     <div className="mt-5 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-sub">
       <Zap className="mt-0.5 size-3.5 shrink-0 text-blue" aria-hidden="true" />

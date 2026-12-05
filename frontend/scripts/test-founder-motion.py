@@ -10,9 +10,11 @@ from playwright.sync_api import expect, sync_playwright
 BASE = os.environ.get('FOUNDER_TEST_URL', 'http://localhost:5173')
 SHOTS = Path(r'C:\Users\viplav\AppData\Local\Temp\opencode\founder-motion')
 SHOTS.mkdir(parents=True, exist_ok=True)
-QUOTE = '“Every rooftop in India can be a power plant. Our job is to make that simple, reliable and worth it.”'
-FIRST = 'India is in the middle of the fastest energy transition in its history. Homes, farms, factories and public institutions are choosing to make their own clean power, and they need a partner who understands both the engineering and the paperwork.'
-SECOND = "Solvix was started to be that partner. We design every system around the customer's real consumption, build it with quality components and stand behind it for its full life. Our research on battery cooling and solar panel performance feeds straight back into the plants we build."
+QUOTE = 'बिजली का असली इम्तिहान शहर का पहला घर नहीं, गाँव का आख़िरी घर है।'
+FIRST = "We have all lived that moment. The lights go out in the evening, a child's studies stop mid-page, the fan slows to a halt, and the whole house waits for the power to come back. In villages it happens every day. In cities it happens on the hottest nights of the year."
+SECOND = 'At Solvix Group, our dream is simple: every home in India should have power, all the time. That includes a farmhouse at the end of a village road, a small shop in a town and a flat in a big city. We believe homes should not have to wait for electricity. They can make their own. A rooftop becomes a small power plant, a battery keeps the lights on through the night, and a well-built electrical system keeps the family safe.'
+THIRD = 'That is why we bring solar, wind, battery storage, electrical engineering and smart technology under one roof. We started in Chhattisgarh, and more than 250 families already run on sunlight with us. Each of them brings us closer to the day when no child in India has to study by candlelight.'
+FOURTH = 'Har ghar, har pal, bijli. This is our promise, and we have only just begun.'
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
@@ -55,6 +57,8 @@ with sync_playwright() as p:
         expect(section.locator('blockquote')).to_have_text(QUOTE)
         expect(section.get_by_text(FIRST, exact=True)).to_have_count(1)
         expect(section.get_by_text(SECOND, exact=True)).to_have_count(1)
+        expect(section.get_by_text(THIRD, exact=True)).to_have_count(1)
+        expect(section.get_by_text(FOURTH, exact=True)).to_have_count(1)
         expect(section.get_by_text('— Founder, Solvix Group', exact=True)).to_have_count(1)
 
         flood_timing = page.evaluate('''async () => {
