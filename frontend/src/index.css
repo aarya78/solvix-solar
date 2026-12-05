@@ -50,8 +50,9 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   /* typography */
-  --font-display: "Red Hat Display", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Poppins", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Poppins", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Poppins", sans-serif;
 
   /* layout */
   --spacing-wrap: 1280px;

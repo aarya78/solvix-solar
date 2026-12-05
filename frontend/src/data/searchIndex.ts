@@ -15,10 +15,10 @@ export function getSEARCH_INDEX(): SearchEntry[] { return [
     keywords: 'founder about story why solvix mission',
   },
   {
-    title: "Watch our Film",
-    hint: "Solvix in 30 seconds",
+    title: "Our Energy Journey",
+    hint: "Eight steps, one connected system",
     href: '#film',
-    keywords: 'video film watch corporate',
+    keywords: 'energy journey vision story generation storage distribution panels smart service',
   },
   {
     title: "Solar EPC",

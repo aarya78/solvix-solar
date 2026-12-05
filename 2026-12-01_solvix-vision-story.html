@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvix Group — Vision &amp; Purpose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8FA}
+/* ===== Solvix Vision Story — copy from here to "end Solvix Vision Story" into your website ===== */
+.svj{--navy:#0B2545;--amber:#F5A623;--ink:#3D4F66;font-family:Inter,system-ui,sans-serif;color:var(--navy)}
+.svj *{box-sizing:border-box}
+.svj-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.svj-k{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;color:#8A5A00;margin:0 0 12px}
+/* hero */
+.svj-hero{background:var(--navy);color:#fff;min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.svj-hero .svj-k{color:var(--amber)}
+.svj-hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,6.4vw,84px);line-height:1.02;margin:0 0 24px;max-width:19ch}
+.svj-hero h1 em{font-style:normal;color:var(--amber)}
+.svj-hero p{font-size:clamp(17px,2vw,21px);line-height:1.6;color:#C9D3E0;max-width:640px;margin:0 0 36px}
+.svj-cue{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 20px;min-height:44px}
+.svj-cue:hover{color:#fff;border-color:var(--amber)}
+.svj-cue svg{animation:svjBob 1.6s ease-in-out infinite}
+.svj-orb{position:absolute;right:-120px;top:50%;width:520px;height:520px;margin-top:-260px;border-radius:50%;border:1px solid rgba(245,166,35,.35)}
+.svj-orb::before,.svj-orb::after{content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(245,166,35,.25)}
+.svj-orb::after{inset:150px;background:var(--amber);border:0;box-shadow:0 0 120px 30px rgba(245,166,35,.35)}
+/* story */
+.svj-story{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;padding:80px 24px 40px}
+.svj-scenecol{position:relative}
+.svj-sticky{position:sticky;top:12vh}
+.svj-stage{background:#fff;border:1px solid #E2E7EE;border-radius:22px;overflow:hidden}
+.svj-stage svg{display:block;width:100%;height:auto}
+.svj-prog{display:flex;gap:6px;padding:14px 16px;border-top:1px solid #E2E7EE}
+.svj-prog span{flex:1;height:5px;border-radius:3px;background:#E2E7EE;transition:background .5s}
+.svj-prog span.on{background:var(--amber)}
+.svj-chs{display:flex;flex-direction:column}
+.svj-ch{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.35;transition:opacity .5s}
+.svj-ch.act{opacity:1}
+.svj-ch h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3vw,38px);line-height:1.1;margin:0 0 14px}
+.svj-vis{font-family:'Space Grotesk',sans-serif;font-size:clamp(19px,1.9vw,23px);line-height:1.35;font-weight:600;margin:0 0 14px;padding-left:0;color:var(--navy)}
+.svj-vis b{color:#B45309;font-weight:700}
+.svj-ch p.d{font-size:17px;line-height:1.6;color:var(--ink);margin:0 0 18px}
+.svj-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.svj-chips li{font-size:14px;font-weight:500;background:#FFF4DC;color:#5C3D00;border-radius:999px;padding:6px 14px}
+/* vision block */
+.svj-vmp{background:var(--navy);color:#fff;padding:96px 0}
+.svj-vmp .svj-k{color:var(--amber)}
+.svj-vmp h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.4vw,56px);line-height:1.08;margin:0 0 48px;max-width:20ch}
+.svj-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svj-card{border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:28px;background:rgba(255,255,255,.04)}
+.svj-card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:2px;color:var(--amber);margin:0 0 14px}
+.svj-card p{font-size:18px;line-height:1.55;margin:0;color:#E6ECF3}
+.svj-why{padding:88px 0}
+.svj-why h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,48px);margin:0 0 36px;line-height:1.1}
+.svj-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svj-stat{background:#fff;border:1px solid #E2E7EE;border-radius:18px;padding:26px}
+.svj-stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,3.4vw,44px);line-height:1;margin-bottom:10px}
+.svj-stat span{font-size:15px;line-height:1.5;color:var(--ink)}
+.svj-src{font-size:13px;color:#5B6B80;margin:18px 0 0}
+.svj-cta{margin-top:48px;background:#fff;border:1px solid #E2E7EE;border-radius:22px;padding:36px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.svj-cta h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,2.6vw,32px);margin:0 0 6px}
+.svj-cta p{margin:0;color:var(--ink);font-size:16px}
+.svj-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--amber);color:#1F1300;font-weight:700;text-decoration:none;font-size:16px}
+.svj-btn:hover{background:#E0951A;color:#1F1300}
+.svj-btn.ghost{background:transparent;border:1.5px solid var(--navy);color:var(--navy);margin-left:8px}
+/* scene states */
+.svj [data-z]{opacity:.2;filter:grayscale(1);transition:opacity .9s,filter .9s}
+.svj [data-z].on{opacity:1;filter:none}
+.svj .a{animation-play-state:paused!important}
+.svj .on .a,.svj .a.always{animation-play-state:running!important}
+.svj-rays{transform-origin:120px 100px;transform-box:view-box;animation:svjSpin 18s linear infinite}
+.svj-blades{transform-origin:300px 200px;transform-box:view-box;animation:svjSpin 2.4s linear infinite}
+.svj-flow{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:4 14;animation:svjDash .9s linear infinite}
+.svj-beam{stroke:var(--amber);stroke-width:2;stroke-dasharray:3 10;opacity:.7;animation:svjDash 1.2s linear infinite}
+.svj-cell{animation:svjCharge 2s ease-in-out infinite}
+.svj-led{animation:svjBlink 1.2s steps(2) infinite}
+.svj-win{fill:#CBD5E1;transition:fill .6s}
+.svj .on .svj-win{fill:#FCD34D}
+.svj-wave{animation:svjPulse 1.8s ease-out infinite}
+.svj-wind{stroke:#94A3B8;stroke-width:2;fill:none;stroke-dasharray:30 60;animation:svjDash 2s linear infinite}
+.svj-cloud{animation:svjDrift 22s ease-in-out infinite alternate}
+.svj-van{animation:svjDrive 16s linear infinite}
+.svj-badge circle.ring{fill:none;stroke:var(--amber);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.svj-badge.cur circle.ring{animation:svjRing 1.6s ease-out infinite}
+.svj-badge.cur circle.core{fill:var(--amber)}
+/* day → dusk → night */
+.svj-dusk,.svj-nsky,.svj-stars,.svj-moon,.svj-tint,.svj-glow{opacity:0;transition:opacity 1.8s}
+.svj-sun{transition:transform 2.2s ease-in-out,opacity 1.6s}
+.svj-beam{transition:opacity 1s}
+.svj[data-phase="dusk"] .svj-dusk{opacity:1}
+.svj[data-phase="dusk"] .svj-tint{opacity:.25}
+.svj[data-phase="dusk"] .svj-sun{transform:translate(30px,170px)}
+.svj[data-phase="night"] .svj-dusk,.svj[data-phase="night"] .svj-nsky,.svj[data-phase="night"] .svj-stars,.svj[data-phase="night"] .svj-moon,.svj[data-phase="night"] .svj-glow{opacity:1}
+.svj[data-phase="night"] .svj-tint{opacity:.55}
+.svj[data-phase="night"] .svj-sun{transform:translate(40px,260px);opacity:0}
+.svj[data-phase="night"] .svj-beam,.svj[data-phase="dusk"] .svj-beam{opacity:0!important}
+.svj-tint{mix-blend-mode:multiply}
+.svj-glow rect{filter:drop-shadow(0 0 4px #FCD34D)}
+.svj-badges{transition:opacity .6s}
+.svj[data-phase="night"] .svj-badges{opacity:0}
+@keyframes svjSpin{to{transform:rotate(360deg)}}
+@keyframes svjDash{to{stroke-dashoffset:-36}}
+@keyframes svjCharge{0%{opacity:.15}40%,100%{opacity:1}}
+@keyframes svjBlink{50%{opacity:.2}}
+@keyframes svjPulse{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@keyframes svjDrift{to{transform:translateX(70px)}}
+@keyframes svjDrive{from{transform:translateX(-160px)}to{transform:translateX(1260px)}}
+@keyframes svjRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes svjBob{50%{transform:translateY(4px)}}
+@media (max-width:900px){
+.svj-story{grid-template-columns:1fr;gap:0;padding-top:0}
+.svj-scenecol{position:sticky;top:0;z-index:2;padding:10px 0;background:#F7F8FA;align-self:start}
+.svj-sticky{position:static}
+.svj-ch{min-height:70vh}
+.svj-grid3,.svj-stats{grid-template-columns:1fr 1fr}
+.svj-orb{opacity:.4}
+}
+@media (max-width:560px){.svj-grid3,.svj-stats{grid-template-columns:1fr}.svj-btn.ghost{margin:8px 0 0}}
+@media (prefers-reduced-motion:reduce){.svj *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="svj" id="solvix-vision" data-phase="day">
+
+<section class="svj-wrap svj-story" id="svj-story" aria-label="The Solvix energy journey">
+<div class="svj-scenecol">
+<div class="svj-sticky">
+<div class="svj-stage">
+<svg viewBox="0 0 1200 560" role="img" aria-label="Animated scene that builds as you scroll: solar panels and a wind turbine generate power, a battery stores it, towers carry it, an electrical panel controls it, homes light up, a phone monitors it, and at night the homes stay lit on stored power.">
+<defs>
+<linearGradient id="svjDuskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C5BA6"/><stop offset=".6" stop-color="#F59E5B"/><stop offset="1" stop-color="#FCD9A8"/></linearGradient>
+<linearGradient id="svjNightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1630"/><stop offset="1" stop-color="#1E3260"/></linearGradient>
+<linearGradient id="svjSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBFA"/><stop offset="1" stop-color="#F7FAFD"/></linearGradient>
+</defs>
+<rect width="1200" height="560" fill="url(#svjSky)"/>
+<rect class="svj-dusk" width="1200" height="560" fill="url(#svjDuskG)"/>
+<rect class="svj-nsky" width="1200" height="560" fill="url(#svjNightG)"/>
+<g class="svj-stars" fill="#fff"><circle cx="220" cy="60" r="1.6"/><circle cx="340" cy="40" r="1.2"/><circle cx="520" cy="70" r="1.8"/><circle cx="610" cy="30" r="1.2"/><circle cx="700" cy="90" r="1.5"/><circle cx="760" cy="50" r="1.2"/><circle cx="900" cy="40" r="1.8"/><circle cx="960" cy="100" r="1.2"/><circle cx="1150" cy="60" r="1.5"/><circle cx="60" cy="50" r="1.3"/><circle cx="450" cy="140" r="1.1"/><circle cx="870" cy="160" r="1.2"/></g>
+<g class="svj-moon"><circle cx="1090" cy="90" r="26" fill="#F8FAFC"/><circle cx="1102" cy="82" r="24" fill="#16264A"/></g>
+<g class="svj-cloud a always" fill="#fff"><circle cx="420" cy="90" r="22"/><circle cx="446" cy="80" r="28"/><circle cx="476" cy="92" r="20"/><rect x="410" y="92" width="80" height="20" rx="10"/></g>
+<g class="svj-cloud a always" fill="#fff" style="animation-duration:30s"><circle cx="820" cy="120" r="18"/><circle cx="842" cy="110" r="24"/><circle cx="866" cy="122" r="16"/><rect x="808" y="122" width="72" height="16" rx="8"/></g>
+<path d="M0 400 Q200 330 400 390 T800 380 T1200 370 L1200 460 L0 460Z" fill="#CFE0EE"/>
+<rect y="460" width="1200" height="100" fill="#DCE8D5"/>
+<rect y="500" width="1200" height="40" fill="#334155"/>
+<line x1="0" y1="520" x2="1200" y2="520" stroke="#fff" stroke-width="2" stroke-dasharray="20 18" opacity=".7"/>
+
+<!-- 1 Generation -->
+<g data-z="1">
+<g class="svj-sun"><g class="svj-rays a" stroke="#F5A623" stroke-width="4" stroke-linecap="round">
+<line x1="120" y1="40" x2="120" y2="52"/><line x1="120" y1="148" x2="120" y2="160"/><line x1="60" y1="100" x2="72" y2="100"/><line x1="168" y1="100" x2="180" y2="100"/>
+<line x1="78" y1="58" x2="86" y2="66"/><line x1="154" y1="134" x2="162" y2="142"/><line x1="78" y1="142" x2="86" y2="134"/><line x1="154" y1="66" x2="162" y2="58"/>
+</g>
+<circle cx="120" cy="100" r="36" fill="#F5A623"/></g>
+<line class="svj-beam a" x1="110" y1="140" x2="60" y2="400"/><line class="svj-beam a" x1="125" y1="140" x2="140" y2="400"/><line class="svj-beam a" x1="140" y1="135" x2="220" y2="400"/>
+<g fill="#1E4E8C" stroke="#0B2545" stroke-width="2">
+<polygon points="30,440 100,440 88,405 18,405"/><polygon points="110,440 180,440 168,405 98,405"/><polygon points="190,440 260,440 248,405 178,405"/>
+</g>
+<g stroke="#7FA6D6" stroke-width="1"><line x1="24" y1="422" x2="94" y2="422"/><line x1="104" y1="422" x2="174" y2="422"/><line x1="184" y1="422" x2="254" y2="422"/><line x1="59" y1="405" x2="65" y2="440"/><line x1="139" y1="405" x2="145" y2="440"/><line x1="219" y1="405" x2="225" y2="440"/></g>
+<g stroke="#5B6B80" stroke-width="3"><line x1="40" y1="440" x2="40" y2="460"/><line x1="90" y1="440" x2="90" y2="460"/><line x1="120" y1="440" x2="120" y2="460"/><line x1="170" y1="440" x2="170" y2="460"/><line x1="200" y1="440" x2="200" y2="460"/><line x1="250" y1="440" x2="250" y2="460"/></g>
+<polygon points="295,460 305,460 302,200 298,200" fill="#fff" stroke="#94A3B8" stroke-width="1.5"/>
+<path class="svj-wind a" d="M330 150 Q360 140 390 155"/><path class="svj-wind a" d="M340 240 Q370 230 400 245" style="animation-delay:-.7s"/>
+<g class="svj-blades a" fill="#fff" stroke="#94A3B8" stroke-width="1.5">
+<path d="M300 200 L295 128 Q300 114 305 128 Z"/><path d="M300 200 L295 128 Q300 114 305 128 Z" transform="rotate(120 300 200)"/><path d="M300 200 L295 128 Q300 114 305 128 Z" transform="rotate(240 300 200)"/>
+</g>
+<circle cx="300" cy="200" r="7" fill="#0B2545"/>
+</g>
+
+<!-- 2 Storage -->
+<g data-z="2">
+<path d="M255 455 L380 455" stroke="#94A3B8" stroke-width="4" fill="none"/>
+<path class="svj-flow a" d="M255 455 L380 455"/>
+<rect x="380" y="385" width="100" height="75" rx="6" fill="#0B2545"/>
+<text x="430" y="400" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">BESS</text>
+<g fill="#22C55E"><rect class="svj-cell a" x="392" y="406" width="16" height="44" rx="2"/><rect class="svj-cell a" x="414" y="406" width="16" height="44" rx="2" style="animation-delay:.25s"/><rect class="svj-cell a" x="436" y="406" width="16" height="44" rx="2" style="animation-delay:.5s"/><rect class="svj-cell a" x="458" y="406" width="16" height="44" rx="2" style="animation-delay:.75s"/></g>
+</g>
+
+<!-- 3 Distribution -->
+<g data-z="3">
+<g stroke="#5B6B80" stroke-width="3" fill="none">
+<path d="M545 460 L560 300 L575 460 M549 425 L571 425 M553 385 L567 385 M556 345 L564 345 M535 320 L585 320 M545 460 L567 385 M575 460 L553 385"/>
+<path d="M685 460 L700 300 L715 460 M689 425 L711 425 M693 385 L707 385 M696 345 L704 345 M675 320 L725 320 M685 460 L707 385 M715 460 L693 385"/>
+</g>
+<g stroke="#94A3B8" stroke-width="2.5" fill="none"><path d="M480 392 Q515 340 538 322"/><path d="M585 320 Q630 352 675 320"/><path d="M725 320 Q765 345 800 382"/></g>
+<path class="svj-flow a" d="M480 392 Q515 340 538 322"/><path class="svj-flow a" d="M585 320 Q630 352 675 320"/><path class="svj-flow a" d="M725 320 Q765 345 800 382"/>
+</g>
+
+<!-- 4 Electrical Panel -->
+<g data-z="4">
+<rect x="790" y="380" width="60" height="80" rx="4" fill="#E2E8F0" stroke="#0B2545" stroke-width="2"/>
+<line x1="820" y1="380" x2="820" y2="460" stroke="#0B2545" stroke-width="1.5"/>
+<circle class="svj-led a" cx="802" cy="394" r="3.5" fill="#22C55E"/><circle class="svj-led a" cx="810" cy="394" r="3.5" fill="#F5A623" style="animation-delay:.3s"/><circle class="svj-led a" cx="830" cy="394" r="3.5" fill="#22C55E" style="animation-delay:.6s"/>
+<rect x="798" y="410" width="16" height="8" fill="#94A3B8"/><rect x="826" y="410" width="16" height="8" fill="#94A3B8"/><rect x="798" y="426" width="16" height="8" fill="#94A3B8"/><rect x="826" y="426" width="16" height="8" fill="#94A3B8"/>
+<text x="820" y="452" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#0B2545">LT PANEL</text>
+</g>
+
+<!-- 5 Planning & Architecture -->
+<g data-z="5">
+<path d="M850 474 L1170 474" stroke="#94A3B8" stroke-width="3" fill="none"/><path class="svj-flow a" d="M850 474 L1170 474"/>
+<rect x="885" y="395" width="70" height="65" fill="#fff" stroke="#0B2545" stroke-width="2"/>
+<polygon points="877,397 920,360 963,397" fill="#C2410C"/><polygon points="924,372 944,389 952,383 932,366" fill="#1E4E8C"/>
+<rect class="svj-win" x="893" y="410" width="14" height="14" style="transition-delay:.1s"/><rect class="svj-win" x="935" y="410" width="14" height="14" style="transition-delay:.3s"/><rect x="912" y="432" width="16" height="28" fill="#0B2545"/>
+<rect x="975" y="345" width="80" height="115" fill="#fff" stroke="#0B2545" stroke-width="2"/>
+<polygon points="967,347 1015,310 1063,347" fill="#C2410C"/><polygon points="1020,318 1046,338 1054,332 1028,312" fill="#1E4E8C"/>
+<rect class="svj-win" x="987" y="360" width="16" height="16" style="transition-delay:.5s"/><rect class="svj-win" x="1027" y="360" width="16" height="16" style="transition-delay:.7s"/><rect class="svj-win" x="987" y="398" width="16" height="16" style="transition-delay:.9s"/><rect class="svj-win" x="1027" y="398" width="16" height="16" style="transition-delay:1.1s"/><rect x="1007" y="432" width="16" height="28" fill="#0B2545"/>
+<rect x="1080" y="300" width="90" height="160" fill="#fff" stroke="#0B2545" stroke-width="2"/>
+<polygon points="1088,300 1120,300 1116,291 1092,291" fill="#1E4E8C"/><polygon points="1130,300 1162,300 1158,291 1134,291" fill="#1E4E8C"/>
+<g>
+<rect class="svj-win" x="1092" y="314" width="14" height="16" style="transition-delay:.2s"/><rect class="svj-win" x="1118" y="314" width="14" height="16" style="transition-delay:1.2s"/><rect class="svj-win" x="1144" y="314" width="14" height="16" style="transition-delay:.6s"/>
+<rect class="svj-win" x="1092" y="342" width="14" height="16" style="transition-delay:1s"/><rect class="svj-win" x="1118" y="342" width="14" height="16" style="transition-delay:.4s"/><rect class="svj-win" x="1144" y="342" width="14" height="16" style="transition-delay:1.4s"/>
+<rect class="svj-win" x="1092" y="370" width="14" height="16" style="transition-delay:.8s"/><rect class="svj-win" x="1118" y="370" width="14" height="16" style="transition-delay:.3s"/><rect class="svj-win" x="1144" y="370" width="14" height="16" style="transition-delay:1.1s"/>
+<rect class="svj-win" x="1092" y="398" width="14" height="16" style="transition-delay:.5s"/><rect class="svj-win" x="1118" y="398" width="14" height="16" style="transition-delay:1.3s"/><rect class="svj-win" x="1144" y="398" width="14" height="16" style="transition-delay:.7s"/>
+</g>
+<rect x="1114" y="430" width="22" height="30" fill="#0B2545"/>
+</g>
+
+<!-- 6 Smart control -->
+<g data-z="6">
+<rect x="990" y="180" width="42" height="72" rx="7" fill="#0B2545"/>
+<rect x="995" y="188" width="32" height="54" rx="2" fill="#E0F2FE"/>
+<rect x="999" y="222" width="5" height="14" fill="#F5A623"/><rect x="1007" y="212" width="5" height="24" fill="#F5A623"/><rect x="1015" y="200" width="5" height="36" fill="#22C55E"/>
+<g fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round">
+<path class="svj-wave a" d="M978 200 Q968 216 978 232"/><path class="svj-wave a" d="M966 192 Q950 216 966 240" style="animation-delay:.3s"/><path class="svj-wave a" d="M954 184 Q932 216 954 248" style="animation-delay:.6s"/>
+</g>
+</g>
+
+<!-- 7 Service -->
+<g data-z="7">
+<g class="svj-van a always">
+<rect x="0" y="494" width="84" height="28" rx="5" fill="#fff" stroke="#0B2545" stroke-width="2"/>
+<path d="M84 502 h14 l10 10 v10 h-24 z" fill="#fff" stroke="#0B2545" stroke-width="2"/>
+<rect x="88" y="505" width="10" height="7" fill="#93C5FD"/>
+<rect x="0" y="514" width="108" height="3" fill="#F5A623"/>
+<text x="10" y="510" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#0B2545">SOLVIX</text>
+<circle cx="22" cy="526" r="7" fill="#0B2545"/><circle cx="88" cy="526" r="7" fill="#0B2545"/>
+</g>
+</g>
+
+<rect class="svj-tint" width="1200" height="560" fill="#2A3A6E" pointer-events="none"/>
+<g class="svj-glow" fill="#FDE68A"><rect class="svj-gw" x="893" y="410" width="14" height="14"/><rect class="svj-gw" x="935" y="410" width="14" height="14"/><rect class="svj-gw" x="987" y="360" width="16" height="16"/><rect class="svj-gw" x="1027" y="360" width="16" height="16"/><rect class="svj-gw" x="987" y="398" width="16" height="16"/><rect class="svj-gw" x="1027" y="398" width="16" height="16"/><rect class="svj-gw" x="1092" y="314" width="14" height="16"/><rect class="svj-gw" x="1118" y="314" width="14" height="16"/><rect class="svj-gw" x="1144" y="314" width="14" height="16"/><rect class="svj-gw" x="1092" y="342" width="14" height="16"/><rect class="svj-gw" x="1118" y="342" width="14" height="16"/><rect class="svj-gw" x="1144" y="342" width="14" height="16"/><rect class="svj-gw" x="1092" y="370" width="14" height="16"/><rect class="svj-gw" x="1118" y="370" width="14" height="16"/><rect class="svj-gw" x="1144" y="370" width="14" height="16"/><rect class="svj-gw" x="1092" y="398" width="14" height="16"/><rect class="svj-gw" x="1118" y="398" width="14" height="16"/><rect class="svj-gw" x="1144" y="398" width="14" height="16"/></g>
+<!-- step badges -->
+<g class="svj-badges" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+<g class="svj-badge" data-b="1"><circle class="ring" cx="160" cy="370" r="14"/><circle class="core" cx="160" cy="370" r="14" fill="#0B2545"/><text x="160" y="375" fill="#fff">1</text></g>
+<g class="svj-badge" data-b="2"><circle class="ring" cx="430" cy="362" r="14"/><circle class="core" cx="430" cy="362" r="14" fill="#0B2545"/><text x="430" y="367" fill="#fff">2</text></g>
+<g class="svj-badge" data-b="3"><circle class="ring" cx="630" cy="282" r="14"/><circle class="core" cx="630" cy="282" r="14" fill="#0B2545"/><text x="630" y="287" fill="#fff">3</text></g>
+<g class="svj-badge" data-b="4"><circle class="ring" cx="820" cy="358" r="14"/><circle class="core" cx="820" cy="358" r="14" fill="#0B2545"/><text x="820" y="363" fill="#fff">4</text></g>
+<g class="svj-badge" data-b="5"><circle class="ring" cx="1125" cy="270" r="14"/><circle class="core" cx="1125" cy="270" r="14" fill="#0B2545"/><text x="1125" y="275" fill="#fff">5</text></g>
+<g class="svj-badge" data-b="6"><circle class="ring" cx="1052" cy="176" r="14"/><circle class="core" cx="1052" cy="176" r="14" fill="#0B2545"/><text x="1052" y="181" fill="#fff">6</text></g>
+<g class="svj-badge" data-b="7"><circle class="ring" cx="40" cy="478" r="14"/><circle class="core" cx="40" cy="478" r="14" fill="#0B2545"/><text x="40" y="483" fill="#fff">7</text></g>
+</g>
+
+</svg>
+<div class="svj-prog" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+</div>
+</div>
+
+<div class="svj-chs">
+<article class="svj-ch" data-step="1">
+<p class="svj-k">STEP 01 · GENERATE</p>
+<h3>Energy Generation</h3>
+<p class="svj-vis">Vision: <b>every roof, field and factory becomes a power plant.</b></p>
+<p class="d">We turn sunlight and wind into clean power at the place it's used, sized to the load and the site. That covers a single home on PM Surya Ghar up to captive plants for industry.</p>
+<ul class="svj-chips"><li>Rooftop Solar (PM Surya Ghar)</li><li>Commercial &amp; Industrial Solar</li><li>Captive Solar Plants</li><li>Wind Turbines</li><li>Solar + Wind Hybrid</li></ul>
+</article>
+<article class="svj-ch" data-step="2">
+<p class="svj-k">STEP 02 · STORE</p>
+<h3>Energy Storage</h3>
+<p class="svj-vis">Vision: <b>power that doesn't stop when the sun does.</b></p>
+<p class="d">Battery systems save daytime energy for nights, power cuts and peak hours, so homes, hospitals and plants can stop depending on diesel.</p>
+<ul class="svj-chips"><li>Battery Energy Storage (BESS)</li><li>Hybrid Inverter Systems</li><li>Mobile Battery Units</li><li>DG Set Replacement</li><li>Battery Thermal Management</li></ul>
+</article>
+<article class="svj-ch" data-step="3">
+<p class="svj-k">STEP 03 · DELIVER</p>
+<h3>Energy Distribution</h3>
+<p class="svj-vis">Vision: <b>clean energy that flows both ways, to you and back to the grid.</b></p>
+<p class="d">We connect each system safely to the meter and the grid. That includes net metering for homes, virtual net metering for housing societies and every DISCOM approval in between.</p>
+<ul class="svj-chips"><li>On-Grid &amp; Net Metering</li><li>Virtual Net Metering (Societies)</li><li>DISCOM Liaison &amp; Approvals</li><li>LT Cabling &amp; Earthing</li></ul>
+</article>
+<article class="svj-ch" data-step="4">
+<p class="svj-k">STEP 04 · CONTROL</p>
+<h3>Electrical Panels</h3>
+<p class="svj-vis">Vision: <b>Indian-built panels protecting India's power.</b></p>
+<p class="d">We design and build LT panels in-house to control, protect and balance every system we deliver. Customers can size a panel themselves with the Solvix Panel Designer.</p>
+<ul class="svj-chips"><li>ACDB / DCDB</li><li>PDB / SPDB</li><li>MCC / PCC</li><li>APFC Panels</li><li>Solvix Panel Designer</li></ul>
+</article>
+<article class="svj-ch" data-step="5">
+<p class="svj-k">STEP 05 · DESIGN</p>
+<h3>Energy Planning &amp; Architecture</h3>
+<p class="svj-vis">Vision: <b>homes and towns designed for clean energy from the first brick.</b></p>
+<p class="d">We plan how energy moves through a home, colony or factory before a single wire is laid. AC + DC dual wiring and the Solvix Smart DC Hub let solar power run DC loads directly.</p>
+<ul class="svj-chips"><li>Load Study &amp; System Design</li><li>AC + DC Dual Wiring</li><li>DC-Ready Homes</li><li>Solvix Smart DC Hub</li><li>Township / Housing Planning</li></ul>
+</article>
+<article class="svj-ch" data-step="6">
+<p class="svj-k">STEP 06 · SENSE</p>
+<h3>Electronics &amp; Smart Control</h3>
+<p class="svj-vis">Vision: <b>energy you can see, control and save, from your phone.</b></p>
+<p class="d">Our own electronics sense, switch and monitor: automatic AC/DC changeover, motor health alerts and live energy data keep equipment efficient and safe.</p>
+<ul class="svj-chips"><li>Auto AC/DC Switching</li><li>Motor Health Monitoring</li><li>Remote Energy Monitoring</li><li>Electrical Capex Projects</li></ul>
+</article>
+<article class="svj-ch" data-step="7">
+<p class="svj-k">STEP 07 · SERVE</p>
+<h3>Service &amp; Support</h3>
+<p class="svj-vis">Vision: <b>one call, one partner, for the life of your system.</b></p>
+<p class="d">From subsidy paperwork to commissioning, cleaning and upkeep, Solvix stays with you long after the switch-on.</p>
+<ul class="svj-chips"><li>Subsidy &amp; Documentation</li><li>Installation &amp; Commissioning</li><li>AMC &amp; Panel Cleaning</li><li>Technical Consultancy</li></ul>
+</article>
+<article class="svj-ch" data-step="8">
+<p class="svj-k">THE SOLVIX PROMISE</p>
+<h3>When the sun sets, the lights stay on.</h3>
+<p class="d">All seven steps work as one system: sun and wind by day, stored power by night, controlled by our panels and electronics and looked after by our team. That is what Solvix builds, one home, one society and one factory at a time.</p>
+</article>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('solvix-vision'); if(!root) return;
+  var bars=root.querySelectorAll('.svj-prog span'), chs=root.querySelectorAll('.svj-ch');
+  function show(n){
+    var all=n>=8;
+    root.querySelectorAll('[data-z]').forEach(function(el){ el.classList.toggle('on', all || +el.getAttribute('data-z')<=n); });
+    root.querySelectorAll('.svj-badge').forEach(function(el){ el.classList.toggle('cur', +el.getAttribute('data-b')===n); });
+    bars.forEach(function(b,i){ b.classList.toggle('on', i<n); });
+    chs.forEach(function(c){ c.classList.toggle('act', +c.getAttribute('data-step')===n); });
+    root.setAttribute('data-phase', n>=8?'night':(n>=7?'dusk':'day'));
+  }
+  show(0);
+  if(!('IntersectionObserver' in window)){ show(8); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) show(+e.target.getAttribute('data-step')); });
+  },{rootMargin:'-45% 0px -45% 0px'});
+  chs.forEach(function(c){ io.observe(c); });
+})();
+</script>
+<!-- ===== end Solvix Vision Story ===== -->
+</body>
+</html>

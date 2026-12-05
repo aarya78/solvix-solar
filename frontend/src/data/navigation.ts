@@ -114,7 +114,7 @@ export const MOBILE_LINKS: NavItem[] = [
   { label: 'Energy of Tomorrow', href: '#future' },
   { label: 'Solar & BESS Calculator', href: '/tools' },
   { label: 'Panel Designer free trial', href: '/tools?tab=panel-designer' },
-  { label: 'Watch our Film', href: '#film' },
+  { label: 'Our Energy Journey', href: '#film' },
   { label: 'Research', href: '#research' },
   { label: 'Recent Updates', href: '#updates' },
   { label: 'Investors & Partners', href: '#investors' },

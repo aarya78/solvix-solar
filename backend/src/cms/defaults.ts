@@ -100,10 +100,10 @@ const editorialDefaults = {
     "text_QUOTATION_PDF": "QUOTATION PDF"
   },
   "home.about": {
-    "quote": "“Every rooftop in India can be a power plant. Our job is to make that simple, reliable and worth it.”",
+    "quote": "“बिजली का असली इम्तिहान शहर का पहला घर नहीं, गाँव का आख़िरी घर है।” The real test of power is not the first house in the city, but the last house in the village.",
     "paragraphs": [
-      "India is in the middle of the fastest energy transition in its history. Homes, farms, factories and public institutions are choosing to make their own clean power, and they need a partner who understands both the engineering and the paperwork.",
-      "Solvix was started to be that partner. We design every system around the customer's real consumption, build it with quality components and stand behind it for its full life. Our research on battery cooling and solar panel performance feeds straight back into the plants we build."
+      "We have all lived that moment. The lights go out in the evening, a child's studies stop mid-page, the fan slows to a halt, and the whole house waits for the power to come back. In villages it happens every day. In cities it happens on the hottest nights of the year.",
+      "At Solvix Group, our dream is simple: every home in India should have power, all the time, from a village farmhouse and a small-town shop to a flat in a big city. Homes should not have to wait for electricity. They can make their own, with a rooftop that becomes a small power plant, a battery that keeps the lights on through the night, and solar, wind and smart electrical engineering under one roof. We started in Chhattisgarh, and more than 250 families already run on sunlight with us, bringing us closer to the day when no child in India studies by candlelight."
     ],
     "text_Founders_Message": "Founder's Message",
     "text_Founder_Solvix_Group": "— Founder, Solvix Group"
@@ -654,7 +654,7 @@ const editorialDefaults = {
         "href": "#businesses"
       },
       "secondary": {
-        "label": "Watch our film",
+        "label": "Explore our energy journey",
         "href": "#film"
       },
       "video": {
@@ -936,7 +936,7 @@ const editorialDefaults = {
       "href": "/tools?tab=panel-designer"
     },
     {
-      "label": "Watch our Film",
+      "label": "Our Energy Journey",
       "href": "#film"
     },
     {
@@ -1332,10 +1332,10 @@ const editorialDefaults = {
         "keywords": "founder about story why solvix mission"
       },
       {
-        "title": "Watch our Film",
-        "hint": "Solvix in 30 seconds",
+        "title": "Our Energy Journey",
+        "hint": "Eight steps, one connected system",
         "href": "#film",
-        "keywords": "video film watch corporate"
+        "keywords": "energy journey vision story generation storage distribution panels smart service"
       },
       {
         "title": "Solar EPC",
