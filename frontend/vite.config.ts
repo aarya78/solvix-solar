@@ -33,6 +33,8 @@ export default defineConfig(({ mode }) => ({
     },
   ],
   resolve: {
+    // Shared backend sources must use the frontend's installed Zod on Vercel.
+    dedupe: ['zod'],
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
     },
