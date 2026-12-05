@@ -233,7 +233,7 @@ export function InvestorsSection() {
             </div>
 
             <a
-              href={cmsValue("home.investors", "href_assetssolvixcompanyprofilepdf", "/assets/solvix-company-profile.pdf")}
+              href={cmsValue("home.investors", "href_assetssolvixcompanyprofilepdf", "/assets/Solvix_Group_Company_Profile.pdf")}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6.5 inline-flex items-center gap-2.5 border-b-[1.5px] border-amber-ink pb-[3px] font-display font-semibold text-amber-ink no-underline transition-colors hover:border-white hover:text-white"
