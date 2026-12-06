@@ -14,10 +14,14 @@ import { createCmsRouter } from './cms/router.js'
 import { createPublicMediaRouter } from './cms/media.js'
 import { createSiteRouter, siteDist } from './cms/site.js'
 import { createAdminRouter } from './admin/router.js'
+import { createTrackingRouter } from './tracking/router.js'
+import { trackingStore, type TrackingStore } from './tracking/store.js'
+import { visitorHooks } from './tracking/hooks.js'
 import { adminStore, type AdminStore } from './admin/store.js'
 import path from 'node:path'
 
-export function createApp(store: SubmissionStore = submissionStore, content: PublicContentStore = publicContentStore, account: AccountStore = accountStore, admin: AdminStore = adminStore) {
+export function createApp(store: SubmissionStore = submissionStore, content: PublicContentStore = publicContentStore, account: AccountStore = accountStore, admin: AdminStore = adminStore, tracking: TrackingStore = trackingStore) {
+  const hooks = visitorHooks(tracking)
   const app = express()
 
   app.set('trust proxy', env.TRUST_PROXY_HOPS || false)
@@ -43,8 +47,9 @@ export function createApp(store: SubmissionStore = submissionStore, content: Pub
     })
   })
 
-  app.use('/api', createFormsRouter(store))
-  app.use('/api/account', createAccountRouter(account))
+  app.use('/api', createFormsRouter(store, 10, hooks))
+  app.use('/api/account', createAccountRouter(account, hooks))
+  app.use('/api/tracking', createTrackingRouter(tracking))
   app.use('/api/admin', createAdminRouter(admin))
   app.use('/api/panel-jobs', createPanelsRouter(() => content.publishedPanels()))
   app.use('/api/cms', createCmsRouter(content))
