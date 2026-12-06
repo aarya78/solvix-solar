@@ -13,6 +13,7 @@ import { CustomerDetailPage } from './pages/CustomerDetailPage'
 import { LeadsPage } from './pages/LeadsPage'
 import { VisitorDetailPage } from './pages/VisitorDetailPage'
 import { VisitorsPage } from './pages/VisitorsPage'
+import { ReportsPage } from './pages/ReportsPage'
 import { ContentEditorPage, ContentPage } from './pages/ContentPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { OverviewPage } from './pages/OverviewPage'
@@ -92,7 +93,7 @@ export default function AdminApp() {
         <Route path="users/leads" element={isAdmin ? <LeadsPage /> : <Forbidden />} />
         <Route path="users/visitors" element={isAdmin ? <VisitorsPage /> : <Forbidden />} />
         <Route path="users/visitors/:id" element={isAdmin ? <VisitorDetailPage /> : <Forbidden />} />
-        <Route path="reports" element={<ComingSoonPage title="Reports" description="Summary reports across requests, customers and calculators." />} />
+        <Route path="reports" element={isAdmin ? <ReportsPage /> : <Forbidden />} />
         <Route path="requests" element={<SubmissionsPage role={role} basePath="/admin/requests" />} />
         <Route path="requests/:kind" element={<SubmissionsPage role={role} basePath="/admin/requests" />} />
         <Route path="submissions" element={<Navigate to="/admin/requests" replace />} />

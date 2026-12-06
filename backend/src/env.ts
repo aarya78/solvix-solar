@@ -23,6 +23,16 @@ const schema = z
     CUSTOMER_JWT_SECRET: z.string().min(32).optional(),
     /** Visitor tracking records older than this are deleted by the cleanup job. */
     TRACKING_RETENTION_MONTHS: z.coerce.number().int().min(1).max(36).default(12),
+    /** Receives the "scheduled today" reminder for each scheduled enquiry. */
+    OWNER_EMAIL: z.union([z.email(), z.literal('')]).optional(),
+    /** Resend API key for outgoing mail. Reminders wait until it is set. */
+    RESEND_API_KEY: z.string().trim().optional(),
+    /** Sender address; the domain must be verified in Resend. */
+    MAIL_FROM: z.union([z.email(), z.literal('')]).optional(),
+    /** Link to the admin site used in reminder emails, e.g. https://solvixgroup.in */
+    PUBLIC_SITE_URL: z.union([z.url(), z.literal('')]).optional(),
+    /** Runs the reminder check inside the API every 5 minutes. Off by default; use the cron command otherwise. */
+    REMINDERS_ENABLED: z.stringbool().default(false),
   })
   .refine((config) => config.NODE_ENV !== 'production' || !!config.CUSTOMER_JWT_SECRET, {
     path: ['CUSTOMER_JWT_SECRET'], message: 'Set a random JWT signing secret of at least 32 characters in production.',

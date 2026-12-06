@@ -117,7 +117,7 @@ test('admin leads: grouping by normalised email, suggestions only, assignee, not
       assert.equal((await adminCall(url, { method: 'PATCH', body: {} })).status, 400)
       const assigned = await adminCall(url, { method: 'PATCH', body: { assigneeId: colleagueSession.id, status: 'contacted' } })
       assert.equal(assigned.status, 200)
-      assert.deepEqual(await assigned.json(), { id: row!.id, status: 'contacted', assigneeId: colleagueSession.id })
+      assert.deepEqual(await assigned.json(), { id: row!.id, status: 'contacted', assigneeId: colleagueSession.id, scheduledAt: null })
 
       const note = 'Customer wants a site visit next Tuesday, budget confirmed.'
       assert.equal((await adminCall(url, { method: 'PATCH', body: { internalNotes: note } })).status, 200)

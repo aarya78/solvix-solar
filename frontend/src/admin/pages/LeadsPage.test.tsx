@@ -9,7 +9,7 @@ vi.mock('../api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../api')>()
   const row = (overrides: Partial<LeadRow>): LeadRow => ({
     id: 'id', ref: 'ENQ-0', status: 'new', createdAt: '2026-06-01T10:00:00.000Z', name: 'Name', phone: '+91 98765 00000',
-    email: null, assigneeId: null, assigneeEmail: null, internalNotes: null, interest: 'Electrical panels', ...overrides,
+    email: null, assigneeId: null, assigneeEmail: null, internalNotes: null, scheduledAt: null, closedAt: null, interest: 'Electrical panels', ...overrides,
   })
   const groups: LeadGroup[] = [
     {

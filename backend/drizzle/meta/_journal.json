@@ -71,6 +71,13 @@
       "when": 1796564858088,
       "tag": "0009_visitor_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796567696416,
+      "tag": "0010_lead_schedule_closed_skipped",
+      "breakpoints": true
     }
   ]
 }

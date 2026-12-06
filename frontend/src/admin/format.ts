@@ -3,6 +3,7 @@ export const statusLabels: Record<string, string> = {
   contacted: 'Contacted',
   scheduled: 'Scheduled',
   closed: 'Closed',
+  skipped: 'Skipped',
   spam: 'Spam',
 }
 

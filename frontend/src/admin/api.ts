@@ -1,7 +1,7 @@
 import { apiBase } from '@/lib/api'
 
 export type Role = 'admin' | 'editor'
-export type Status = 'new' | 'contacted' | 'scheduled' | 'closed' | 'spam'
+export type Status = 'new' | 'contacted' | 'scheduled' | 'closed' | 'skipped' | 'spam'
 export type SubmissionKind = 'service' | 'investor' | 'enquiry'
 export type Row = Record<string, unknown>
 export type Page<T = Row> = { items: T[]; total: number; page: number; pageSize: number }
@@ -24,6 +24,13 @@ export type LeadRow = Row & {
   assigneeId: string | null
   assigneeEmail: string | null
   internalNotes: string | null
+  scheduledAt: string | null
+  closedAt: string | null
+}
+export type MonthlyReport = {
+  month: string
+  totals: Record<'contacted' | 'scheduled' | 'skipped' | 'closed', number>
+  byKind: Record<string, Record<'contacted' | 'scheduled' | 'skipped' | 'closed', number>>
 }
 export type LeadGroup = { key: string; email: string | null; total: number; lastAt: string; rows: LeadRow[] }
 export type LeadMatch = { kind: SubmissionKind; id: string; ref: string; status: Status; createdAt: string; name: string }
@@ -109,7 +116,9 @@ export const adminApi = {
     request<{ id: string; status: Status }>(`/submissions/${kind}/${id}`, { method: 'PATCH', body: { status } }),
   leads: (kind: SubmissionKind, query: Query) => request<Page<LeadGroup>>(`/leads/${kind}${search(query)}`),
   lead: (kind: SubmissionKind, id: string) => request<LeadDetail>(`/leads/${kind}/${id}`),
-  updateLead: (kind: SubmissionKind, id: string, input: { status?: Status; assigneeId?: string | null; internalNotes?: string | null }) =>
+  report: (month: string) => request<MonthlyReport>(`/reports/monthly${search({ month })}`),
+  reportHref: (month: string) => `${apiBase}/api/admin/reports/monthly/export${search({ month })}`,
+  updateLead: (kind: SubmissionKind, id: string, input: { status?: Status; assigneeId?: string | null; internalNotes?: string | null; scheduledAt?: string | null }) =>
     request<{ id: string; status: Status; assigneeId: string | null }>(`/leads/${kind}/${id}`, { method: 'PATCH', body: input }),
   leadExportHref: (kind: SubmissionKind, query: Query) => `${apiBase}/api/admin/leads/${kind}/export${search(query)}`,
   visitors: (query: Query) => request<Page<VisitorRow>>(`/visitors${search(query)}`),

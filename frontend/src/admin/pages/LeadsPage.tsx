@@ -1,10 +1,12 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useState, type FormEvent, type ReactNode } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Inbox } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -21,7 +23,7 @@ const tabs: { value: SubmissionKind; label: string }[] = [
   { value: 'service', label: 'Request a Service' },
   { value: 'investor', label: 'Investor' },
 ]
-const statuses: Status[] = ['new', 'contacted', 'scheduled', 'closed', 'spam']
+const statuses: Status[] = ['new', 'contacted', 'scheduled', 'closed', 'skipped', 'spam']
 
 type Field = { header: string; className?: string; value: (row: LeadRow) => ReactNode }
 
@@ -129,11 +131,43 @@ function LeadDetailDialog({ kind, id, open, onOpenChange }: { kind: SubmissionKi
   )
 }
 
+/** Day and time for a scheduled enquiry. The owner gets a reminder on that day. */
+function ScheduleDialog({ open, onOpenChange, onConfirm, pending }: { open: boolean; onOpenChange: (open: boolean) => void; onConfirm: (iso: string) => void; pending: boolean }) {
+  const [value, setValue] = useState('')
+  const [earliest] = useState(() => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16))
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!value) return
+    onConfirm(new Date(value).toISOString())
+  }
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <form className="flex flex-col gap-4" onSubmit={submit}>
+          <DialogHeader>
+            <DialogTitle>Schedule this enquiry</DialogTitle>
+            <DialogDescription>Pick the day and time. The owner is emailed on that day with the details.</DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="schedule-at">Day and time</Label>
+            <Input id="schedule-at" type="datetime-local" required value={value} min={earliest} onChange={(event) => setValue(event.target.value)} />
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <Button type="submit" disabled={pending || !value}>Save schedule</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 function LeadRowCells({ kind, row, staff }: { kind: SubmissionKind; row: LeadRow; staff: { id: string; email: string }[] }) {
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
+  const [scheduling, setScheduling] = useState(false)
   const save = useMutation({
-    mutationFn: (input: { status?: Status; assigneeId?: string | null }) => adminApi.updateLead(kind, row.id, input),
+    mutationFn: (input: { status?: Status; assigneeId?: string | null; scheduledAt?: string | null }) => adminApi.updateLead(kind, row.id, input),
     onSuccess: () => {
       toast.success('Saved.')
       void queryClient.invalidateQueries({ queryKey: ['admin', 'leads', kind] })
@@ -147,12 +181,21 @@ function LeadRowCells({ kind, row, staff }: { kind: SubmissionKind; row: LeadRow
         <TableCell className="font-mono text-xs">{row.ref}</TableCell>
         {fieldColumns[kind].map((field) => <TableCell key={field.header} className={field.className}>{field.value(row)}</TableCell>)}
         <TableCell>
-          <Select value={row.status} onValueChange={(value) => save.mutate({ status: value as Status })} disabled={save.isPending}>
+          <Select value={row.status} onValueChange={(value) => (value === 'scheduled' ? setScheduling(true) : save.mutate({ status: value as Status }))} disabled={save.isPending}>
             <SelectTrigger aria-label={`Status for ${row.ref}`} className="h-8 w-36"><SelectValue /></SelectTrigger>
             <SelectContent>
               {statuses.map((status) => <SelectItem key={status} value={status}>{statusLabels[status]}</SelectItem>)}
             </SelectContent>
           </Select>
+          {row.status === 'scheduled' && row.scheduledAt ? (
+            <p className="mt-1 text-xs text-muted-foreground">On {formatDate(row.scheduledAt)}</p>
+          ) : null}
+          <ScheduleDialog
+            open={scheduling}
+            onOpenChange={setScheduling}
+            pending={save.isPending}
+            onConfirm={(iso) => { save.mutate({ status: 'scheduled', scheduledAt: iso }); setScheduling(false) }}
+          />
         </TableCell>
         <TableCell>
           <Select value={row.assigneeId ?? 'none'} onValueChange={(value) => save.mutate({ assigneeId: value === 'none' ? null : value })} disabled={save.isPending}>
@@ -168,7 +211,12 @@ function LeadRowCells({ kind, row, staff }: { kind: SubmissionKind; row: LeadRow
         </TableCell>
         <TableCell className="whitespace-nowrap text-xs">{formatDate(row.createdAt)}</TableCell>
         <TableCell>
-          <Button variant="outline" size="sm" onClick={() => setOpen(true)}>Details</Button>
+          <div className="flex flex-wrap gap-2">
+            {row.status !== 'closed' && row.status !== 'spam' ? (
+              <Button size="sm" disabled={save.isPending} onClick={() => save.mutate({ status: 'closed' })}>Mark closed</Button>
+            ) : null}
+            <Button variant="outline" size="sm" onClick={() => setOpen(true)}>Details</Button>
+          </div>
           <LeadDetailDialog kind={kind} id={row.id} open={open} onOpenChange={setOpen} />
         </TableCell>
       </TableRow>

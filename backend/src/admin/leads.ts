@@ -7,6 +7,11 @@ import { exportLimit, submissionKinds, type LeadQuery, type SubmissionKind } fro
 
 type LeadTable = typeof s.serviceRequests
 type RequestStatus = (typeof s.requestStatus.enumValues)[number]
+type LeadUpdate = { status?: RequestStatus; assigneeId?: string | null; internalNotes?: string | null; scheduledAt?: Date | null }
+type LeadSet = {
+  status?: RequestStatus; assigneeId?: string | null; internalNotes?: string | null
+  scheduledAt?: Date | null; reminderSentAt?: Date | null; closedAt?: Date | null
+}
 
 const tables: Record<SubmissionKind, LeadTable> = {
   service: s.serviceRequests,
@@ -107,26 +112,35 @@ export function createLeadStore(db: typeof productionDb = productionDb) {
       return { row: detailRow!, sameEmail, phoneSuggestions }
     },
 
-    async update(kind: SubmissionKind, id: string, input: { status?: RequestStatus; assigneeId?: string | null; internalNotes?: string | null }) {
+    async update(kind: SubmissionKind, id: string, input: LeadUpdate) {
       const t = tables[kind]
       return db.transaction(async (tx) => {
-        const [current] = await tx.select({ status: t.status, assigneeId: t.assigneeId, internalNotes: t.internalNotes })
-          .from(t).where(eq(t.id, id)).for('update')
+        const [current] = await tx.select({
+          status: t.status, assigneeId: t.assigneeId, internalNotes: t.internalNotes, scheduledAt: t.scheduledAt,
+        }).from(t).where(eq(t.id, id)).for('update')
         if (!current) throw new AdminError(404, 'Request not found.')
         if (input.assigneeId) {
           const [staff] = await tx.select({ id: s.adminUsers.id }).from(s.adminUsers)
             .where(and(eq(s.adminUsers.id, input.assigneeId), eq(s.adminUsers.active, true)))
           if (!staff) throw new AdminError(400, 'Choose an active staff member.')
         }
-        const set: { status?: RequestStatus; assigneeId?: string | null; internalNotes?: string | null } = {}
+        const nextStatus = input.status ?? current.status
+        const set: LeadSet = {}
         if (input.status !== undefined) set.status = input.status
         if (input.assigneeId !== undefined) set.assigneeId = input.assigneeId
         if (input.internalNotes !== undefined) set.internalNotes = input.internalNotes
+        if (input.status !== undefined) set.closedAt = input.status === 'closed' ? new Date() : null
+        if (input.scheduledAt !== undefined) {
+          set.scheduledAt = input.scheduledAt
+          // A new time means the reminder has not gone out for it yet.
+          set.reminderSentAt = null
+        }
         await tx.update(t).set(set).where(eq(t.id, id))
         return {
           from: { status: current.status, assigneeId: current.assigneeId },
-          to: { status: input.status ?? current.status, assigneeId: input.assigneeId !== undefined ? input.assigneeId : current.assigneeId },
+          to: { status: nextStatus, assigneeId: input.assigneeId !== undefined ? input.assigneeId : current.assigneeId },
           notesChanged: input.internalNotes !== undefined && input.internalNotes !== current.internalNotes,
+          scheduledAt: input.scheduledAt !== undefined ? input.scheduledAt : current.scheduledAt,
         }
       })
     },

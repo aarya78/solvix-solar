@@ -53,14 +53,25 @@ export function createLeadsRouter(leads: LeadStore, store: AdminStore) {
       const kind = kindParam.parse(req.params.kind) as SubmissionKind
       const id = idParam.parse(req.params.id)
       const input = leadPatch.parse(req.body)
-      const change = await leads.update(kind, id, input)
+      if (input.status === 'scheduled' && !input.scheduledAt) {
+        res.status(400).json({ error: 'Choose the day and time for this appointment.' })
+        return
+      }
+      if (input.scheduledAt && new Date(input.scheduledAt).getTime() < Date.now() - 5 * 60_000) {
+        res.status(400).json({ error: 'Choose a time in the future.' })
+        return
+      }
+      const change = await leads.update(kind, id, {
+        ...input,
+        scheduledAt: input.scheduledAt === undefined ? undefined : input.scheduledAt === null ? null : new Date(input.scheduledAt),
+      })
       await store.audit(res.locals.admin.email, 'lead.update', `lead:${kind}:${id}`, {
         changed: Object.keys(input).filter((key) => key !== 'internalNotes'),
         status: { from: change.from.status, to: change.to.status },
         assignee: { from: change.from.assigneeId, to: change.to.assigneeId },
         notesChanged: change.notesChanged,
       })
-      res.json({ id, status: change.to.status, assigneeId: change.to.assigneeId })
+      res.json({ id, status: change.to.status, assigneeId: change.to.assigneeId, scheduledAt: change.scheduledAt })
     } catch (error) {
       if (fail(res, error)) return
       throw error

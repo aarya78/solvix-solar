@@ -33,6 +33,7 @@ export const requestStatus = pgEnum("request_status", [
   "scheduled",
   "closed",
   "spam",
+  "skipped",
 ]);
 
 /** "Request a Service" form (#service-request). */
@@ -64,6 +65,9 @@ export const serviceRequests = pgTable(
       onDelete: "set null",
     }),
     internalNotes: text("internal_notes"),
+    scheduledAt: timestamp("scheduled_at", { withTimezone: true }),
+    reminderSentAt: timestamp("reminder_sent_at", { withTimezone: true }),
+    closedAt: timestamp("closed_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -97,6 +101,9 @@ export const investorRequests = pgTable(
       onDelete: "set null",
     }),
     internalNotes: text("internal_notes"),
+    scheduledAt: timestamp("scheduled_at", { withTimezone: true }),
+    reminderSentAt: timestamp("reminder_sent_at", { withTimezone: true }),
+    closedAt: timestamp("closed_at", { withTimezone: true }),
     message: text("message"),
     status: requestStatus("status").notNull().default("new"),
     createdAt: timestamp("created_at", { withTimezone: true })
@@ -124,6 +131,9 @@ export const contactEnquiries = pgTable(
       onDelete: "set null",
     }),
     internalNotes: text("internal_notes"),
+    scheduledAt: timestamp("scheduled_at", { withTimezone: true }),
+    reminderSentAt: timestamp("reminder_sent_at", { withTimezone: true }),
+    closedAt: timestamp("closed_at", { withTimezone: true }),
     message: text("message"),
     status: requestStatus("status").notNull().default("new"),
     createdAt: timestamp("created_at", { withTimezone: true })
