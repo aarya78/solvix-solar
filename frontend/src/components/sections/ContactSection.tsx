@@ -59,6 +59,7 @@ export function ContactSection() {
       const receipt = await api.post<SubmissionReceipt>('/api/enquiries', {
         name,
         phone,
+        email: get('email'),
         interest,
         message,
       })
@@ -139,6 +140,12 @@ export function ContactSection() {
                 autoComplete="tel"
                 className={fieldClass}
               />
+            </div>
+
+            <div className="mb-4.5 flex flex-col gap-2">
+              <Label htmlFor="c-email" className="font-display text-[15px] font-semibold text-ink">
+                Email (optional)</Label>
+              <Input id="c-email" name="email" type="email" autoComplete="email" className={fieldClass} />
             </div>
 
             <div className="mb-4.5 flex flex-col gap-2">

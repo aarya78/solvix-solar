@@ -27,7 +27,7 @@ const content: PublicContentStore = {
   media: { read: async id => id === imageId ? { data: image, digest: 'existing-digest', mime: 'image/webp' } : undefined },
 }
 
-test('public reads survive removal; all retired operations endpoints are 404 without database access', async t => {
+test('public reads survive removal; retired UI paths are 404 and the admin API is guarded without database access', async t => {
   const query = t.mock.method(pool, 'query', () => { throw new Error('Database access forbidden in this test') })
   const connect = t.mock.method(pool, 'connect', () => { throw new Error('Database access forbidden in this test') })
   const account = new Proxy({} as AccountStore, { get: () => () => { throw new Error('Unexpected customer store access') } })
@@ -54,11 +54,7 @@ test('public reads survive removal; all retired operations endpoints are 404 wit
   assert.equal((await fetch(`${base}/api/media/${imageId}/original`)).status, 404)
   assert.equal((await fetch(base + '/api/account/session')).status, 401)
 
-  const paths = ['/admin', '/admin/requests', '/admin/content', '/admin/news', '/admin/calculator', '/admin/panels', '/admin/team',
-    ...['', '/login', '/logout', '/session', '/users', '/overview', '/requests', '/requests/service/id', '/content',
-      '/content/hero.slides', '/content/hero.slides/revisions', '/content/hero.slides/publish', '/content/hero.slides/restore',
-      '/resources/news', '/resources/calculator', '/resources/panels', '/resources/team', '/resources/panels/id',
-      '/media', '/media/id', '/media/id/usage'].map(path => '/api/admin' + path)]
+  const paths = ['/admin', '/admin/requests', '/admin/content', '/admin/news', '/admin/calculator', '/admin/panels', '/admin/team']
   for (const path of paths) {
     for (const method of ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']) {
       const result = await fetch(base + path, {
@@ -68,6 +64,13 @@ test('public reads survive removal; all retired operations endpoints are 404 wit
       assert.equal(result.status, 404, `${method} ${path}`)
       assert.deepEqual(await result.json(), { error: 'Not found' })
     }
+  }
+  for (const method of ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']) {
+    const result = await fetch(`${base}/api/admin/content/hero.slides/publish`, {
+      method, headers: { 'Content-Type': 'application/json' },
+      ...(method === 'GET' ? {} : { body: '{}' }),
+    })
+    assert.equal(result.status, 401, `${method} admin API`)
   }
   assert.equal(query.mock.callCount(), 0)
   assert.equal(connect.mock.callCount(), 0)

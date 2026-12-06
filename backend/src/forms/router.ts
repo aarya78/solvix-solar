@@ -3,6 +3,7 @@ import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import type { z } from 'zod'
 import { enquirySubmission, investorSubmission, serviceSubmission } from './validation.js'
+import { noVisitorHooks, type VisitorHooks } from '../tracking/hooks.js'
 import type { EnquirySubmission, InvestorSubmission, ServiceSubmission } from './validation.js'
 
 type Receipt = { ref: string; createdAt: Date }
@@ -12,7 +13,9 @@ export interface SubmissionStore {
   enquiry: (data: EnquirySubmission & { ref: string }) => Promise<Receipt>
 }
 
-export function createFormsRouter(store: SubmissionStore, limit = 10) {
+const kindByPrefix: Record<string, string> = { SVX: 'service_request', MTG: 'investor_request', ENQ: 'contact_enquiry' }
+
+export function createFormsRouter(store: SubmissionStore, limit = 10, hooks: VisitorHooks = noVisitorHooks) {
   const router = Router()
   const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -43,6 +46,7 @@ export function createFormsRouter(store: SubmissionStore, limit = 10) {
       const ref = `${prefix}-${date}-${randomBytes(5).toString('hex').toUpperCase()}`
       try {
         const receipt = await save({ ...parsed.data, ref })
+        await hooks.link(req, { kind: kindByPrefix[prefix] ?? 'form', ref: receipt.ref, email: (parsed.data as { email?: string | null }).email })
         res.status(201).json({ ok: true, ...receipt })
       } catch {
         // Do not expose submitted PII, SQL, or database credentials in logs/responses.

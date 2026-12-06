@@ -83,6 +83,7 @@ export function ServiceRequestSection() {
         name,
         phone,
         address: get('address'),
+        email: get('email'),
         preferredDate: get('visitDate'),
         urgency: get('urgency'),
         customerType: get('customerType'),
@@ -198,6 +199,7 @@ export function ServiceRequestSection() {
           <div className="grid gap-x-4.5 md:grid-cols-3">
             <Field id="name" label={cmsValue("home.serviceRequest", "label_Your_name", "Your name *")} autoComplete="name" />
             <Field id="phone" label={cmsValue("home.serviceRequest", "label_Phone_WhatsApp", "Phone / WhatsApp *")} autoComplete="tel" inputMode="tel" />
+            <Field id="email" label="Email (optional)" autoComplete="email" type="email" />
             <Field id="address" label={cmsValue("home.serviceRequest", "label_Site_address_city", "Site address / city")} autoComplete="street-address" />
             <Field id="visitDate" label={cmsValue("home.serviceRequest", "label_Preferred_visit_date", "Preferred visit date")} type="date" />
             <SelectField id="urgency" label={cmsValue("home.serviceRequest", "label_Urgency", "Urgency")} options={URGENCY} />

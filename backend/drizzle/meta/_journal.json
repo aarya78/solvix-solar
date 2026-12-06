@@ -43,6 +43,34 @@
       "when": 1796256000000,
       "tag": "0005_content_publishing_media",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796561897543,
+      "tag": "0006_admin_users_active",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796563042567,
+      "tag": "0007_customer_account_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796564290690,
+      "tag": "0008_leads_email_assignee",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796564858088,
+      "tag": "0009_visitor_tracking",
+      "breakpoints": true
     }
   ]
 }

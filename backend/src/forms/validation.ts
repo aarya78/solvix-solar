@@ -12,6 +12,8 @@ const date = optionalText(10).refine((value) => {
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value
 }, 'Please enter a valid date in YYYY-MM-DD format.')
 
+const optionalEmail = optionalText(200).refine((value) => !value || z.email().safeParse(value).success, 'Please enter a valid email address.')
+
 const common = {
   name: z.string().trim().min(1, 'Please enter your name.').max(160),
   phone,
@@ -32,6 +34,7 @@ export const serviceSubmission = z.object({
   service: z.enum(['solar', 'electrical', 'electronics', 'bess', 'wind']),
   details: z.record(z.string().max(40), z.string().trim().max(300)).default({}),
   address: optionalText(2000),
+  email: optionalEmail,
   preferredDate: date,
   urgency: z.enum(['Normal (within 3 days)', 'Urgent (within 24 hours)', 'Emergency (system down)']).optional(),
   customerType: z.enum(['New customer', 'Existing Solvix customer', 'Existing AMC customer']).optional(),
@@ -67,6 +70,7 @@ export const investorSubmission = z.object({
 
 export const enquirySubmission = z.object({
   ...common,
+  email: optionalEmail,
   interest: z.enum([
     'Rooftop solar for home', 'Solar for business / industry',
     'Solar / electrical / electronics service', 'Electrical panels', 'LED / solar lighting',

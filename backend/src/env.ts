@@ -21,6 +21,8 @@ const schema = z
     // Zero means the trial ends on credit exhaustion, until a duration is agreed.
     TRIAL_DAYS: z.coerce.number().int().min(0).max(365).default(0),
     CUSTOMER_JWT_SECRET: z.string().min(32).optional(),
+    /** Visitor tracking records older than this are deleted by the cleanup job. */
+    TRACKING_RETENTION_MONTHS: z.coerce.number().int().min(1).max(36).default(12),
   })
   .refine((config) => config.NODE_ENV !== 'production' || !!config.CUSTOMER_JWT_SECRET, {
     path: ['CUSTOMER_JWT_SECRET'], message: 'Set a random JWT signing secret of at least 32 characters in production.',

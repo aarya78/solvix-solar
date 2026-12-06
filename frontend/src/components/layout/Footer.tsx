@@ -1,6 +1,8 @@
 import { cmsBlock, cmsValue, cmsTemplate } from '@/lib/cms'
+import { consentSettingsEvent } from '@/lib/tracking'
 import { CONTACT } from '@/data/navigation'
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { ArrowUp, ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -91,6 +93,10 @@ export function Footer() {
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-4 text-xs leading-relaxed sm:text-sm">
           <p>{cmsValue("footer.content", "text_copy2", "© ")}{new Date().getFullYear()} {cmsValue("footer.content", "text_Solvix_Group_All_rights_reserved", " Solvix Group. All rights reserved.")}<span className="mt-1 block text-[#8E9DB2]">{cmsValue("footer.content", "text_Solar_EPC_technical_consultants_Made", "Solar EPC & technical consultants. Made in India.")}</span></p>
+          <nav aria-label="Privacy" className="flex flex-wrap gap-x-4 gap-y-1 text-[#ACB9CB]">
+            <Link to="/privacy" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-[#FFF6EC] hover:underline">Privacy policy</Link>
+            <button type="button" onClick={() => window.dispatchEvent(new Event(consentSettingsEvent))} className="inline-flex min-h-10 items-center underline-offset-4 hover:text-[#FFF6EC] hover:underline">Privacy &amp; tracking</button>
+          </nav>
           <Button asChild variant="ghost" className="gap-2 rounded-full text-[#FFF6EC] hover:bg-white/10 hover:text-white"><a href={cmsValue("footer.content", "href_top", "#top")}>{cmsValue("footer.content", "text_Back_to_top", "Back to top")}<ArrowUp className="size-4" aria-hidden="true" /></a></Button>
         </div>
       </div>

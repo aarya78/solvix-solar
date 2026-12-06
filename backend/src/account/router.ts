@@ -6,6 +6,7 @@ import { env } from '../env.js'
 import { AccountError, type AccountStore } from './store.js'
 import { toolSubmission } from './validation.js'
 import { issueCustomerToken, verifyCustomerToken } from './session.js'
+import { noVisitorHooks, type VisitorHooks } from '../tracking/hooks.js'
 
 const hash = (s: string) => createHash('sha256').update(s).digest('hex')
 const sessionName = env.isProd ? '__Host-svx_customer' : 'svx_customer'
@@ -28,7 +29,7 @@ const profileUpdate = registration.omit({ password: true }).extend({
   newPassword: z.string().min(12).max(256).optional(),
 }).strict()
 
-export function createAccountRouter(store: AccountStore) {
+export function createAccountRouter(store: AccountStore, hooks: VisitorHooks = noVisitorHooks) {
   const router = Router()
   router.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
   const authLimit = rateLimit({ windowMs: 15 * 60000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false,
@@ -49,6 +50,7 @@ export function createAccountRouter(store: AccountStore) {
       const { token, expiresAt } = await issueCustomerToken(user.id)
       const csrfToken = randomBytes(32).toString('hex')
       await store.createSession(user.id, hash(token), csrfToken, expiresAt)
+      await hooks.link(req, { kind: 'customer_account', ref: user.id, email: user.email })
       const old = cookie(req, sessionName)
       if (old) await store.logout(hash(old))
       res.cookie(sessionName, token, { ...cookieOptions, maxAge: Math.max(0, expiresAt.getTime() - Date.now()) })
@@ -97,6 +99,7 @@ export function createAccountRouter(store: AccountStore) {
   router.post('/logout', async (req, res) => {
     await store.logout(hash(cookie(req, sessionName)))
     res.clearCookie(sessionName, cookieOptions)
+    await hooks.rotate(req, res)
     res.status(204).end()
   })
   router.post('/submit', rateLimit({ windowMs: 60000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res) => {
