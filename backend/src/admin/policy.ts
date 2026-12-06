@@ -33,6 +33,7 @@ export const leadPatch = z.object({
   status: z.enum(requestStatuses).optional(),
   assigneeId: z.uuid().nullable().optional(),
   internalNotes: z.string().trim().max(4000).nullable().optional(),
+  scheduledAt: z.iso.datetime({ offset: true }).nullable().optional(),
 }).strict().refine((value) => Object.keys(value).length > 0, 'Nothing to change.')
 
 export const customerExportColumns = ['id', 'displayName', 'email', 'mobile', 'createdAt', 'lastLoginAt', 'credits', 'calculations', 'status', 'trialEndsAt'] as const

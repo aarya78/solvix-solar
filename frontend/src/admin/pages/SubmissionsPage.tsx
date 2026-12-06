@@ -8,7 +8,7 @@ import { useListParams } from '../useListParams'
 import { adminApi, AdminApiError, type Role, type Row, type Status, type SubmissionKind } from '../api'
 import { formatDate, kindLabels, statusLabels, text } from '../format'
 
-const statuses: Status[] = ['new', 'contacted', 'scheduled', 'closed', 'spam']
+const statuses: Status[] = ['new', 'contacted', 'scheduled', 'closed', 'skipped', 'spam']
 const kinds: SubmissionKind[] = ['service', 'investor', 'enquiry']
 
 function columnsFor(kind: SubmissionKind, role: Role): Column<Row>[] {

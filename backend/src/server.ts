@@ -1,6 +1,7 @@
 import { createApp } from './app.js'
 import { pool } from './db/index.js'
 import { env } from './env.js'
+import { runDueReminders } from './admin/reminders.js'
 
 const app = createApp()
 
@@ -16,6 +17,16 @@ const server = app.listen(env.PORT, (error?: NodeJS.ErrnoException) => {
   console.log(`Solvix API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`)
   console.log(`Health check: http://localhost:${env.PORT}/api/health`)
 })
+
+if (env.REMINDERS_ENABLED) {
+  const checkReminders = () => {
+    runDueReminders()
+      .then((result) => { if (result.sent || result.failed || result.skipped) console.log('Reminder check:', JSON.stringify(result)) })
+      .catch(() => console.error('Reminder check failed.'))
+  }
+  checkReminders()
+  setInterval(checkReminders, 5 * 60_000)
+}
 
 async function shutdown(signal: string) {
   console.log(`\n${signal} received, shutting down.`)
