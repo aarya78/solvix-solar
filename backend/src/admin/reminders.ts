@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer'
+import { Resend } from 'resend'
 import { and, eq, gte, isNull, lt } from 'drizzle-orm'
 import { db as productionDb } from '../db/index.js'
 import * as s from '../db/schema.js'
@@ -17,17 +17,14 @@ export type ReminderMail = { to: string; subject: string; text: string }
 export type Mailer = (mail: ReminderMail) => Promise<void>
 export type ReminderResult = { due: number; sent: number; failed: number; skipped?: string }
 
-/** Null when SMTP is not configured; reminders then wait until it is. */
-export function smtpMailer(): Mailer | null {
-  if (!env.SMTP_HOST) return null
-  const transport = nodemailer.createTransport({
-    host: env.SMTP_HOST,
-    port: env.SMTP_PORT,
-    secure: env.SMTP_PORT === 465,
-    auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS } : undefined,
-  })
+/** Null when Resend is not configured; reminders then wait until it is. */
+export function resendMailer(): Mailer | null {
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) return null
+  const resend = new Resend(env.RESEND_API_KEY)
   return async (mail) => {
-    await transport.sendMail({ from: env.SMTP_FROM || env.SMTP_USER, ...mail })
+    // Resend reports failures in the result instead of throwing, so check it here.
+    const { error } = await resend.emails.send({ from: env.MAIL_FROM!, to: mail.to, subject: mail.subject, text: mail.text })
+    if (error) throw new Error(`Resend rejected the email: ${error.message}`)
   }
 }
 
@@ -65,7 +62,7 @@ export async function sendDueReminders(options: {
 }): Promise<ReminderResult> {
   const db = options.db ?? productionDb
   if (!options.ownerEmail) return { due: 0, sent: 0, failed: 0, skipped: 'OWNER_EMAIL is not set' }
-  if (!options.mailer) return { due: 0, sent: 0, failed: 0, skipped: 'SMTP is not configured' }
+  if (!options.mailer) return { due: 0, sent: 0, failed: 0, skipped: 'Email is not configured (RESEND_API_KEY and MAIL_FROM)' }
   const { start, end } = istDayBounds(options.now)
   const result: ReminderResult = { due: 0, sent: 0, failed: 0 }
   for (const source of sources) {
@@ -96,7 +93,7 @@ export async function sendDueReminders(options: {
 export async function runDueReminders(now = new Date()) {
   const result = await sendDueReminders({
     now,
-    mailer: smtpMailer(),
+    mailer: resendMailer(),
     ownerEmail: env.OWNER_EMAIL || undefined,
     siteUrl: env.PUBLIC_SITE_URL || undefined,
   })

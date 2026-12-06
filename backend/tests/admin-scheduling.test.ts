@@ -107,13 +107,13 @@ test('scheduling, closing and skipping leads; reminders to the owner; monthly re
       assert.equal(mails.length, 1)
     })
 
-    await t.test('without an owner address or SMTP, nothing is sent and nothing is marked as sent', async () => {
+    await t.test('without an owner address or email service, nothing is sent and nothing is marked as sent', async () => {
       await db.delete(contactEnquiries)
       await enquiry('ENQ-NOCFG', { status: 'scheduled', scheduledAt: todayAt10 })
       const noOwner = await sendDueReminders({ db: db as never, now, mailer: async () => undefined })
       assert.equal(noOwner.skipped, 'OWNER_EMAIL is not set')
       const noSmtp = await sendDueReminders({ db: db as never, now, mailer: null, ownerEmail: 'owner@solvix.test' })
-      assert.equal(noSmtp.skipped, 'SMTP is not configured')
+      assert.equal(noSmtp.skipped, 'Email is not configured (RESEND_API_KEY and MAIL_FROM)')
       const [row] = await db.select().from(contactEnquiries)
       assert.equal(row!.reminderSentAt, null)
     })

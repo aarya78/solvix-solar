@@ -25,11 +25,10 @@ const schema = z
     TRACKING_RETENTION_MONTHS: z.coerce.number().int().min(1).max(36).default(12),
     /** Receives the "scheduled today" reminder for each scheduled enquiry. */
     OWNER_EMAIL: z.union([z.email(), z.literal('')]).optional(),
-    SMTP_HOST: z.string().trim().optional(),
-    SMTP_PORT: z.coerce.number().int().positive().default(587),
-    SMTP_USER: z.string().trim().optional(),
-    SMTP_PASS: z.string().optional(),
-    SMTP_FROM: z.union([z.email(), z.literal('')]).optional(),
+    /** Resend API key for outgoing mail. Reminders wait until it is set. */
+    RESEND_API_KEY: z.string().trim().optional(),
+    /** Sender address; the domain must be verified in Resend. */
+    MAIL_FROM: z.union([z.email(), z.literal('')]).optional(),
     /** Link to the admin site used in reminder emails, e.g. https://solvixgroup.in */
     PUBLIC_SITE_URL: z.union([z.url(), z.literal('')]).optional(),
     /** Runs the reminder check inside the API every 5 minutes. Off by default; use the cron command otherwise. */
