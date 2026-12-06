@@ -5,6 +5,7 @@ import { answerFor, getGREETING, QUICK_CHIPS, type Answer } from '@/data/askSolv
 import { CONTACT } from '@/data/navigation'
 import { cn } from '@/lib/utils'
 import { useHomeSectionHref } from '@/hooks/useHomeSectionHref'
+import ThoughtLine from '@/components/ThoughtLine'
 
 type Message = { id: number; from: 'bot' | 'user'; text: string; answer?: Answer }
 
@@ -15,8 +16,14 @@ export function AskSolvix() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [draft, setDraft] = useState('')
+  const [preparing, setPreparing] = useState(false)
+  const replyTimerRef = useRef<number | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => () => {
+    if (replyTimerRef.current !== null) window.clearTimeout(replyTimerRef.current)
+  }, [])
 
   // Greet on first open.
   useEffect(() => {
@@ -38,20 +45,23 @@ export function AskSolvix() {
   // Keep the newest message in view.
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
-  }, [messages])
+  }, [messages, preparing, open])
 
   function ask(question: string) {
     const q = question.trim()
-    if (!q) return
+    if (!q || replyTimerRef.current !== null) return
 
     setMessages((m) => [...m, { id: nextId++, from: 'user', text: q }])
     setDraft('')
+    setPreparing(true)
 
-    // A beat before replying, so the exchange reads as a conversation.
-    window.setTimeout(() => {
+    // Give the preparation indicator a visible beat before this local, predefined answer.
+    replyTimerRef.current = window.setTimeout(() => {
+      replyTimerRef.current = null
       const answer = answerFor(q)
       setMessages((m) => [...m, { id: nextId++, from: 'bot', text: answer.text, answer }])
-    }, 250)
+      setPreparing(false)
+    }, 1600)
   }
 
   const onSubmit = (e: FormEvent) => {
@@ -141,6 +151,7 @@ export function AskSolvix() {
             {messages.map((m) => (
               <div
                 key={m.id}
+                data-chat-message={m.from}
                 className={cn(
                   'max-w-[88%] rounded-xl px-3.5 py-2.5 text-[14.5px] leading-[1.5]',
                   m.from === 'bot'
@@ -165,6 +176,20 @@ export function AskSolvix() {
                 )}
               </div>
             ))}
+            {preparing && (
+              <div data-chat-preparing className="max-w-[88%] self-start rounded-xl rounded-bl-sm border border-line bg-white px-3.5 py-3">
+                <ThoughtLine
+                  label="Preparing your reply…"
+                  glyph={<MessageCircle aria-hidden="true" />}
+                  fontSize={14}
+                  color="#1f6fd1"
+                  collapsible={false}
+                  showTimer={false}
+                  breathPeriod={1.2}
+                  shimmerDuration={1.4}
+                />
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-1.5 border-t border-line bg-white px-3 pt-2.5">
@@ -173,7 +198,8 @@ export function AskSolvix() {
                 key={c}
                 type="button"
                 onClick={() => ask(c)}
-                className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-3 py-1.5 font-display text-[13px] font-semibold text-ink transition-colors hover:border-blue hover:text-blue"
+                disabled={preparing}
+                className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-3 py-1.5 font-display text-[13px] font-semibold text-ink transition-colors hover:border-blue hover:text-blue disabled:cursor-wait disabled:opacity-50"
               >
                 {c}
               </button>
@@ -194,8 +220,9 @@ export function AskSolvix() {
             />
             <button
               type="submit"
+              disabled={preparing || !draft.trim()}
               aria-label={cmsValue("site.assistant", "aria_label_Send", "Send")}
-              className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-blue text-white transition-colors hover:bg-blue-dark"
+              className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-blue text-white transition-colors hover:bg-blue-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Send className="size-4.5" aria-hidden="true" />
             </button>
