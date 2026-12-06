@@ -4,7 +4,10 @@ import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { env } from '../env.js'
 import { isBlockKey, isPublicBlock } from '../cms/catalog.js'
-import { AdminError, type AdminStore } from './store.js'
+import type { AdminStore } from './store.js'
+import { leadStore, type LeadStore } from './leads.js'
+import { createLeadsRouter } from './leads-router.js'
+import { fail, requireRole, sendCsv } from './http.js'
 import {
   auditQuery, customerExportColumns, customerPatch, customerQuery, cmsSave, idParam, listQuery, pick, statusBody,
   submissionColumns, submissionKinds, toCsv, userCreate, userPatch, type Role, type SubmissionKind,
@@ -27,30 +30,7 @@ function publicUser(user: { id: string; email: string; displayName: string | nul
   return { id: user.id, email: user.email, displayName: user.displayName, role: user.role as Role }
 }
 
-function fail(res: Response, error: unknown): boolean {
-  if (error instanceof AdminError) { res.status(error.status).json({ error: error.message }); return true }
-  if (error instanceof z.ZodError) {
-    res.status(400).json({ error: 'Check the highlighted fields and try again.', fields: error.issues.map((issue) => ({ field: issue.path.join('.'), message: issue.message })) })
-    return true
-  }
-  return false
-}
-
-function requireRole(...allowed: Role[]) {
-  return (_req: Request, res: Response, next: NextFunction) => {
-    if (!allowed.includes(res.locals.admin.role)) {
-      res.status(403).json({ error: 'Your role cannot perform this action.' })
-      return
-    }
-    next()
-  }
-}
-
-function sendCsv(res: Response, name: string, body: string) {
-  res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="${name}.csv"` }).send(body)
-}
-
-export function createAdminRouter(store: AdminStore) {
+export function createAdminRouter(store: AdminStore, leads: LeadStore = leadStore) {
   const router = Router()
   router.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
 
@@ -101,6 +81,8 @@ export function createAdminRouter(store: AdminStore) {
     res.locals.admin = session
     next()
   })
+
+  router.use('/leads', createLeadsRouter(leads, store))
 
   router.get('/session', (_req, res) => {
     res.json({ user: publicUser(res.locals.admin), csrfToken: res.locals.admin.csrfToken, expiresAt: res.locals.admin.expiresAt })

@@ -36,7 +36,7 @@ type Props<T> = {
   searchable?: boolean
 }
 
-function SearchBox({ label, placeholder, value, onCommit }: { label: string; placeholder: string; value: string; onCommit: (value: string) => void }) {
+export function SearchBox({ label, placeholder, value, onCommit }: { label: string; placeholder: string; value: string; onCommit: (value: string) => void }) {
   const [text, setText] = useState(value)
   useEffect(() => {
     const trimmed = text.trim()
@@ -171,7 +171,7 @@ export function ListView<T extends Row>({
   )
 }
 
-function LoadingRows({ columns }: { columns: number }) {
+export function LoadingRows({ columns }: { columns: number }) {
   return (
     <div className="flex flex-col gap-2 rounded-lg border p-3" role="status" aria-label="Loading">
       {Array.from({ length: 5 }, (_, row) => (
@@ -183,7 +183,7 @@ function LoadingRows({ columns }: { columns: number }) {
   )
 }
 
-function ErrorState({ query }: { query: UseQueryResult<unknown> }) {
+export function ErrorState({ query }: { query: UseQueryResult<unknown> }) {
   return (
     <Alert variant="destructive">
       <AlertCircle />

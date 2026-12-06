@@ -5,7 +5,22 @@ export type Status = 'new' | 'contacted' | 'scheduled' | 'closed' | 'spam'
 export type SubmissionKind = 'service' | 'investor' | 'enquiry'
 export type Row = Record<string, unknown>
 export type Page<T = Row> = { items: T[]; total: number; page: number; pageSize: number }
-export type Query = { page?: number; pageSize?: number; q?: string; status?: string; from?: string; to?: string; sort?: string; dir?: string }
+export type Query = { page?: number; pageSize?: number; q?: string; status?: string; from?: string; to?: string; sort?: string; dir?: string; assignee?: string }
+export type LeadRow = Row & {
+  id: string
+  ref: string
+  status: Status
+  createdAt: string
+  name: string
+  phone: string
+  email: string | null
+  assigneeId: string | null
+  assigneeEmail: string | null
+  internalNotes: string | null
+}
+export type LeadGroup = { key: string; email: string | null; total: number; lastAt: string; rows: LeadRow[] }
+export type LeadMatch = { kind: SubmissionKind; id: string; ref: string; status: Status; createdAt: string; name: string }
+export type LeadDetail = { row: LeadRow; sameEmail: LeadMatch[]; phoneSuggestions: LeadMatch[] }
 export type CustomerRow = {
   id: string
   credits: number
@@ -85,6 +100,11 @@ export const adminApi = {
   submissions: (kind: SubmissionKind, query: Query) => request<Page>(`/submissions/${kind}${search(query)}`),
   setSubmissionStatus: (kind: SubmissionKind, id: string, status: Status) =>
     request<{ id: string; status: Status }>(`/submissions/${kind}/${id}`, { method: 'PATCH', body: { status } }),
+  leads: (kind: SubmissionKind, query: Query) => request<Page<LeadGroup>>(`/leads/${kind}${search(query)}`),
+  lead: (kind: SubmissionKind, id: string) => request<LeadDetail>(`/leads/${kind}/${id}`),
+  updateLead: (kind: SubmissionKind, id: string, input: { status?: Status; assigneeId?: string | null; internalNotes?: string | null }) =>
+    request<{ id: string; status: Status; assigneeId: string | null }>(`/leads/${kind}/${id}`, { method: 'PATCH', body: input }),
+  leadExportHref: (kind: SubmissionKind, query: Query) => `${apiBase}/api/admin/leads/${kind}/export${search(query)}`,
   customers: (query: Query) => request<Page<CustomerRow>>(`/customers${search(query)}`),
   customer: (id: string) => request<CustomerDetail>(`/customers/${id}`),
   setCustomerStatus: (id: string, status: 'active' | 'disabled') =>

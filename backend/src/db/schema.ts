@@ -55,11 +55,16 @@ export const serviceRequests = pgTable(
     status: requestStatus('status').notNull().default('new'),
     sourceUrl: text('source_url'),
     userAgent: text('user_agent'),
+    email: varchar('email', { length: 200 }),
+    emailNormalized: varchar('email_normalized', { length: 200 }),
+    assigneeId: uuid('assignee_id').references(() => adminUsers.id, { onDelete: 'set null' }),
+    internalNotes: text('internal_notes'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     index('service_requests_created_idx').on(t.createdAt),
     index('service_requests_status_idx').on(t.status),
+    index('service_requests_email_idx').on(t.emailNormalized),
   ],
 )
 
@@ -80,11 +85,14 @@ export const investorRequests = pgTable(
     meetingMode: varchar('meeting_mode', { length: 80 }),
     preferredDate: varchar('preferred_date', { length: 32 }),
     preferredTime: varchar('preferred_time', { length: 64 }),
+    emailNormalized: varchar('email_normalized', { length: 200 }),
+    assigneeId: uuid('assignee_id').references(() => adminUsers.id, { onDelete: 'set null' }),
+    internalNotes: text('internal_notes'),
     message: text('message'),
     status: requestStatus('status').notNull().default('new'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('investor_requests_created_idx').on(t.createdAt)],
+  (t) => [index('investor_requests_created_idx').on(t.createdAt), index('investor_requests_email_idx').on(t.emailNormalized)],
 )
 
 /** Short "Contact Us" form (#contact). */
@@ -96,11 +104,15 @@ export const contactEnquiries = pgTable(
     name: varchar('name', { length: 160 }).notNull(),
     phone: varchar('phone', { length: 32 }).notNull(),
     interest: varchar('interest', { length: 160 }),
+    email: varchar('email', { length: 200 }),
+    emailNormalized: varchar('email_normalized', { length: 200 }),
+    assigneeId: uuid('assignee_id').references(() => adminUsers.id, { onDelete: 'set null' }),
+    internalNotes: text('internal_notes'),
     message: text('message'),
     status: requestStatus('status').notNull().default('new'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('contact_enquiries_created_idx').on(t.createdAt)],
+  (t) => [index('contact_enquiries_created_idx').on(t.createdAt), index('contact_enquiries_email_idx').on(t.emailNormalized)],
 )
 
 /* ===========================================================================

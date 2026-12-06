@@ -10,6 +10,7 @@ import { adminApi, AdminApiError, setCsrfToken, type Session } from './api'
 import { AuditPage } from './pages/AuditPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { CustomerDetailPage } from './pages/CustomerDetailPage'
+import { LeadsPage } from './pages/LeadsPage'
 import { ContentEditorPage, ContentPage } from './pages/ContentPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { OverviewPage } from './pages/OverviewPage'
@@ -86,7 +87,7 @@ export default function AdminApp() {
         <Route path="users" element={<Navigate to="/admin/users/registered" replace />} />
         <Route path="users/registered" element={<CustomersPage role={role} />} />
         <Route path="users/registered/:id" element={isAdmin ? <CustomerDetailPage /> : <Forbidden />} />
-        <Route path="users/leads" element={<SubmissionsPage role={role} basePath="/admin/users/leads" fixedKind="enquiry" />} />
+        <Route path="users/leads" element={isAdmin ? <LeadsPage /> : <Forbidden />} />
         <Route path="users/visitors" element={<ComingSoonPage title="Visitors" description="Website visitor activity." />} />
         <Route path="reports" element={<ComingSoonPage title="Reports" description="Summary reports across requests, customers and calculators." />} />
         <Route path="requests" element={<SubmissionsPage role={role} basePath="/admin/requests" />} />
