@@ -1,0 +1,84 @@
+import { apiBase } from '@/lib/api'
+
+export type Role = 'admin' | 'editor'
+export type Status = 'new' | 'contacted' | 'scheduled' | 'closed' | 'spam'
+export type SubmissionKind = 'service' | 'investor' | 'enquiry'
+export type Row = Record<string, unknown>
+export type Page<T = Row> = { items: T[]; total: number; page: number; pageSize: number }
+export type Query = { page?: number; pageSize?: number; q?: string; status?: string }
+export type AdminUser = { id: string; email: string; displayName: string | null; role: Role; active?: boolean }
+export type Session = { user: AdminUser; csrfToken: string; expiresAt: string }
+
+export class AdminApiError extends Error {
+  readonly status: number
+  readonly fields: { field: string; message: string }[]
+
+  constructor(message: string, status: number, fields: { field: string; message: string }[] = []) {
+    super(message)
+    this.name = 'AdminApiError'
+    this.status = status
+    this.fields = fields
+  }
+}
+
+let csrfToken = ''
+export function setCsrfToken(token: string) {
+  csrfToken = token
+}
+
+function search(params: Query | Record<string, string | number | undefined>) {
+  const entries = Object.entries(params).filter(([, value]) => value !== undefined && value !== '')
+  return entries.length ? `?${new URLSearchParams(entries.map(([key, value]) => [key, String(value)])).toString()}` : ''
+}
+
+async function request<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
+  const method = options.method ?? 'GET'
+  const isWrite = method !== 'GET'
+  const res = await fetch(`${apiBase}/api/admin${path}`, {
+    method,
+    credentials: 'same-origin',
+    headers: {
+      ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...(isWrite ? { 'X-CSRF-Token': csrfToken } : {}),
+    },
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+  })
+  if (!res.ok) {
+    let message = `Request failed (${res.status})`
+    let fields: { field: string; message: string }[] = []
+    try {
+      const body = (await res.json()) as { error?: string; fields?: { field: string; message: string }[] }
+      if (body.error) message = body.error
+      fields = body.fields ?? []
+    } catch {
+      // No JSON body; keep the status-based message.
+    }
+    throw new AdminApiError(message, res.status, fields)
+  }
+  if (res.status === 204) return undefined as T
+  return (await res.json()) as T
+}
+
+export const adminApi = {
+  login: (email: string, password: string) => request<Session>('/login', { method: 'POST', body: { email, password } }),
+  session: () => request<Session>('/session'),
+  logout: () => request<void>('/logout', { method: 'POST' }),
+  summary: () => request<{ submissions: Record<SubmissionKind, Record<string, number>> }>('/summary'),
+  submissions: (kind: SubmissionKind, query: Query) => request<Page>(`/submissions/${kind}${search(query)}`),
+  setSubmissionStatus: (kind: SubmissionKind, id: string, status: Status) =>
+    request<{ id: string; status: Status }>(`/submissions/${kind}/${id}`, { method: 'PATCH', body: { status } }),
+  customers: (query: Query) => request<Page>(`/customers${search(query)}`),
+  updateCustomer: (id: string, input: { credits?: number; trialEndsAt?: string | null }) =>
+    request<{ id: string; credits: number; trialEndsAt: string | null }>(`/customers/${id}`, { method: 'PATCH', body: input }),
+  users: (query: Query) => request<Page<AdminUser & { lastLoginAt: string | null; createdAt: string }>>(`/users${search(query)}`),
+  createUser: (input: { email: string; displayName: string; role: Role; password: string }) =>
+    request<AdminUser>('/users', { method: 'POST', body: input }),
+  updateUser: (id: string, input: { displayName?: string; role?: Role; active?: boolean; password?: string }) =>
+    request<AdminUser>(`/users/${id}`, { method: 'PATCH', body: input }),
+  cmsBlocks: (query: Query) => request<Page<{ key: string; published: boolean; publishedAt: string | null; updatedAt: string | null; updatedBy: string | null }>>(`/cms-blocks${search(query)}`),
+  cmsBlock: (key: string) => request<{ key: string; draft: unknown; published: unknown; publishedAt: string | null; updatedAt: string | null; updatedBy: string | null }>(`/cms-blocks/${key}`),
+  saveCmsBlock: (key: string, value: unknown, publish: boolean) =>
+    request<{ key: string; published: boolean }>(`/cms-blocks/${key}`, { method: 'PUT', body: { value, publish } }),
+  audit: (query: Query) => request<Page<{ id: string; actor: string; action: string; entity: string; data: Row; createdAt: string }>>(`/audit${search(query)}`),
+  exportHref: (name: string, query: Query) => `${apiBase}/api/admin/exports/${name}.csv${search(query)}`,
+}

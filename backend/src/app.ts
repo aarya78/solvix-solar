@@ -13,9 +13,11 @@ import { accountStore, type AccountStore } from './account/store.js'
 import { createCmsRouter } from './cms/router.js'
 import { createPublicMediaRouter } from './cms/media.js'
 import { createSiteRouter, siteDist } from './cms/site.js'
+import { createAdminRouter } from './admin/router.js'
+import { adminStore, type AdminStore } from './admin/store.js'
 import path from 'node:path'
 
-export function createApp(store: SubmissionStore = submissionStore, content: PublicContentStore = publicContentStore, account: AccountStore = accountStore) {
+export function createApp(store: SubmissionStore = submissionStore, content: PublicContentStore = publicContentStore, account: AccountStore = accountStore, admin: AdminStore = adminStore) {
   const app = express()
 
   app.set('trust proxy', env.TRUST_PROXY_HOPS || false)
@@ -43,6 +45,7 @@ export function createApp(store: SubmissionStore = submissionStore, content: Pub
 
   app.use('/api', createFormsRouter(store))
   app.use('/api/account', createAccountRouter(account))
+  app.use('/api/admin', createAdminRouter(admin))
   app.use('/api/panel-jobs', createPanelsRouter(() => content.publishedPanels()))
   app.use('/api/cms', createCmsRouter(content))
   app.use('/api/media', createPublicMediaRouter(content.media))

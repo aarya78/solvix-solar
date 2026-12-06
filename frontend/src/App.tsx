@@ -10,6 +10,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'))
 const PanelDesignerPage = lazy(() => import('./pages/PanelDesignerPage'))
 const SubscriptionPage = lazy(() => import('./pages/SubscriptionPage'))
 const ToolsPage = lazy(() => import('./pages/ToolsPage'))
+const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
       <Route path="/subscription" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_plan", "Loading plan…")}</div>}><SubscriptionPage /></Suspense>} />
       <Route path="/panel-designer" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_panel_designer", "Loading panel designer…")}</div>}><PanelDesignerPage /></Suspense>} />
       <Route path="/tools" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_tools", "Loading tools…")}</div>}><ToolsPage /></Suspense>} />
+      <Route path="/admin/*" element={<Suspense fallback={<div className="p-8 text-sm text-muted-foreground">Loading admin…</div>}><AdminApp /></Suspense>} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )

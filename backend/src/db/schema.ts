@@ -166,6 +166,7 @@ export const adminUsers = pgTable('admin_users', {
   passwordHash: text('password_hash').notNull(),
   displayName: varchar('display_name', { length: 160 }),
   role: varchar('role', { length: 32 }).notNull().default('editor'),
+  active: boolean('active').notNull().default(true),
   lastLoginAt: timestamp('last_login_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
