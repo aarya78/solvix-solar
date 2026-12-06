@@ -1,9 +1,10 @@
-import { and, asc, count, desc, eq, gt, ilike, or, sql, type SQL } from 'drizzle-orm'
+import { and, asc, count, desc, eq, gt, gte, ilike, isNotNull, isNull, lt, or, sql, type SQL } from 'drizzle-orm'
+import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 import { db as productionDb } from '../db/index.js'
 import * as s from '../db/schema.js'
 import { blockKeys, contentDefaults, isPublicBlock, validateBlock, type BlockKey } from '../cms/catalog.js'
 import { hashPassword, verifyPassword } from '../account/password.js'
-import { editorSubmissionFields, exportLimit, pick, submissionKinds, type ListQuery, type Role, type SubmissionKind } from './policy.js'
+import { editorSubmissionFields, exportLimit, pick, submissionKinds, type CustomerQuery, type ListQuery, type Role, type SubmissionKind } from './policy.js'
 
 export class AdminError extends Error {
   constructor(public status: number, message: string) { super(message) }
@@ -50,6 +51,32 @@ function submissionWhere(kind: SubmissionKind, role: Role, query: Partial<ListQu
   const search = query.q ? or(...searchColumns(kind, role, query.q)) : undefined
   return and(search, query.status ? eq(table.status, query.status) : undefined)
 }
+
+const calculationCount = sql<number>`(select count(*)::int from "credit_submissions" as cs where cs."user_id" = "customer_accounts"."id")`
+const customerSortColumns = {
+  registered: s.customerAccounts.createdAt,
+  lastLogin: s.customerAccounts.lastLoginAt,
+  name: s.customerAccounts.displayName,
+  email: s.customerAccounts.email,
+  credits: s.customerAccounts.credits,
+  calculations: calculationCount,
+  status: s.customerAccounts.disabledAt,
+} as const
+
+function customerWhere(role: Role, query: CustomerQuery) {
+  const conditions: SQL[] = []
+  const search = query.q && role === 'admin'
+    ? or(ilike(s.customerAccounts.email, pattern(query.q)), ilike(s.customerAccounts.displayName, pattern(query.q)), ilike(s.customerAccounts.mobile, pattern(query.q)))
+    : undefined
+  if (search) conditions.push(search)
+  if (query.status === 'active') conditions.push(isNull(s.customerAccounts.disabledAt))
+  if (query.status === 'disabled') conditions.push(isNotNull(s.customerAccounts.disabledAt))
+  if (query.from) conditions.push(gte(s.customerAccounts.createdAt, new Date(`${query.from}T00:00:00.000Z`)))
+  if (query.to) conditions.push(lt(s.customerAccounts.createdAt, new Date(new Date(`${query.to}T00:00:00.000Z`).getTime() + 86400000)))
+  return conditions.length ? and(...conditions) : undefined
+}
+
+const customerStatus = (disabledAt: Date | null) => (disabledAt ? 'disabled' : 'active')
 
 export function createAdminStore(db: typeof productionDb = productionDb) {
   return {
@@ -127,31 +154,84 @@ export function createAdminStore(db: typeof productionDb = productionDb) {
       })
     },
 
-    async listCustomers(role: Role, query: ListQuery) {
-      const filter = query.q && role === 'admin'
-        ? or(ilike(s.customerAccounts.email, pattern(query.q)), ilike(s.customerAccounts.displayName, pattern(query.q)))
-        : undefined
-      const columns = {
-        id: s.customerAccounts.id, credits: s.customerAccounts.credits,
-        trialEndsAt: s.customerAccounts.trialEndsAt, createdAt: s.customerAccounts.createdAt,
-        ...(role === 'admin' ? { displayName: s.customerAccounts.displayName, email: s.customerAccounts.email, mobile: s.customerAccounts.mobile } : {}),
+    async listCustomers(role: Role, query: CustomerQuery) {
+      const where = customerWhere(role, query)
+      const sortColumn = customerSortColumns[query.sort]
+      const order = query.dir === 'asc' ? asc(sortColumn) : desc(sortColumn)
+      const base = {
+        id: s.customerAccounts.id, credits: s.customerAccounts.credits, trialEndsAt: s.customerAccounts.trialEndsAt,
+        createdAt: s.customerAccounts.createdAt, lastLoginAt: s.customerAccounts.lastLoginAt,
+        disabledAt: s.customerAccounts.disabledAt, calculations: calculationCount,
       }
+      const columns = role === 'admin'
+        ? { ...base, displayName: s.customerAccounts.displayName, email: s.customerAccounts.email, mobile: s.customerAccounts.mobile }
+        : base
       const { limit, offset } = pageWindow(query)
-      const [items, [total]] = await Promise.all([
-        db.select(columns).from(s.customerAccounts).where(filter).orderBy(desc(s.customerAccounts.createdAt)).limit(limit).offset(offset),
-        db.select({ total: count() }).from(s.customerAccounts).where(filter),
+      const [rows, [total]] = await Promise.all([
+        db.select(columns).from(s.customerAccounts).where(where).orderBy(order, desc(s.customerAccounts.createdAt)).limit(limit).offset(offset),
+        db.select({ total: count() }).from(s.customerAccounts).where(where),
       ])
+      const items = rows.map(({ disabledAt, ...row }) => ({ ...row, status: customerStatus(disabledAt) }))
       return pageResult(items, total?.total ?? 0, query)
     },
-    async exportCustomers(query: ListQuery) {
-      const filter = query.q
-        ? or(ilike(s.customerAccounts.email, pattern(query.q)), ilike(s.customerAccounts.displayName, pattern(query.q)))
-        : undefined
-      return db.select({
+    async exportCustomers(query: CustomerQuery) {
+      const rows = await db.select({
         id: s.customerAccounts.id, displayName: s.customerAccounts.displayName, email: s.customerAccounts.email,
-        mobile: s.customerAccounts.mobile, credits: s.customerAccounts.credits,
-        trialEndsAt: s.customerAccounts.trialEndsAt, createdAt: s.customerAccounts.createdAt,
-      }).from(s.customerAccounts).where(filter).orderBy(desc(s.customerAccounts.createdAt)).limit(exportLimit)
+        mobile: s.customerAccounts.mobile, credits: s.customerAccounts.credits, trialEndsAt: s.customerAccounts.trialEndsAt,
+        createdAt: s.customerAccounts.createdAt, lastLoginAt: s.customerAccounts.lastLoginAt,
+        disabledAt: s.customerAccounts.disabledAt, calculations: calculationCount,
+      }).from(s.customerAccounts).where(customerWhere('admin', query))
+        .orderBy(query.dir === 'asc' ? asc(customerSortColumns[query.sort]) : desc(customerSortColumns[query.sort]), desc(s.customerAccounts.createdAt))
+        .limit(exportLimit)
+      return rows.map(({ disabledAt, ...row }) => ({ ...row, status: customerStatus(disabledAt) }))
+    },
+    async customerDetail(id: string) {
+      const [row] = await db.select({
+        id: s.customerAccounts.id, displayName: s.customerAccounts.displayName, email: s.customerAccounts.email,
+        mobile: s.customerAccounts.mobile, credits: s.customerAccounts.credits, trialEndsAt: s.customerAccounts.trialEndsAt,
+        createdAt: s.customerAccounts.createdAt, lastLoginAt: s.customerAccounts.lastLoginAt,
+        disabledAt: s.customerAccounts.disabledAt, calculations: calculationCount,
+      }).from(s.customerAccounts).where(eq(s.customerAccounts.id, id))
+      if (!row) throw new AdminError(404, 'Customer not found.')
+      const { disabledAt, ...profile } = row
+      return { ...profile, status: customerStatus(disabledAt) }
+    },
+    async customerCalculations(id: string) {
+      return db.select({
+        id: s.creditSubmissions.id, tool: s.creditSubmissions.tool, cost: s.creditSubmissions.cost, createdAt: s.creditSubmissions.createdAt,
+      }).from(s.creditSubmissions).where(eq(s.creditSubmissions.userId, id)).orderBy(desc(s.creditSubmissions.createdAt)).limit(200)
+    },
+    /** Requests are not linked to accounts in the data model, so they are matched on mobile digits or email. */
+    async customerRequests(profile: { mobile: string | null; email: string }) {
+      const digits = (profile.mobile ?? '').replace(/\D/g, '').slice(-10)
+      const phoneMatches = (column: AnyPgColumn) => digits.length >= 8
+        ? sql`regexp_replace(${column}, '[^0-9]', '', 'g') like ${`%${digits}`}`
+        : sql`false`
+      const email = profile.email.toLowerCase()
+      const [services, investors, enquiries] = await Promise.all([
+        db.select({ ref: s.serviceRequests.ref, status: s.serviceRequests.status, createdAt: s.serviceRequests.createdAt })
+          .from(s.serviceRequests).where(phoneMatches(s.serviceRequests.phone)).orderBy(desc(s.serviceRequests.createdAt)).limit(50),
+        db.select({ ref: s.investorRequests.ref, status: s.investorRequests.status, createdAt: s.investorRequests.createdAt })
+          .from(s.investorRequests).where(or(phoneMatches(s.investorRequests.phone), sql`lower(${s.investorRequests.email}) = ${email}`))
+          .orderBy(desc(s.investorRequests.createdAt)).limit(50),
+        db.select({ ref: s.contactEnquiries.ref, status: s.contactEnquiries.status, createdAt: s.contactEnquiries.createdAt })
+          .from(s.contactEnquiries).where(phoneMatches(s.contactEnquiries.phone)).orderBy(desc(s.contactEnquiries.createdAt)).limit(50),
+      ])
+      return [
+        ...services.map((row) => ({ kind: 'service' as const, ...row })),
+        ...investors.map((row) => ({ kind: 'investor' as const, ...row })),
+        ...enquiries.map((row) => ({ kind: 'enquiry' as const, ...row })),
+      ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+    },
+    async setCustomerStatus(id: string, status: 'active' | 'disabled') {
+      return db.transaction(async (tx) => {
+        const [current] = await tx.select({ disabledAt: s.customerAccounts.disabledAt }).from(s.customerAccounts)
+          .where(eq(s.customerAccounts.id, id)).for('update')
+        if (!current) throw new AdminError(404, 'Customer not found.')
+        await tx.update(s.customerAccounts).set({ disabledAt: status === 'disabled' ? new Date() : null }).where(eq(s.customerAccounts.id, id))
+        if (status === 'disabled') await tx.delete(s.customerSessions).where(eq(s.customerSessions.userId, id))
+        return { from: customerStatus(current.disabledAt), to: status }
+      })
     },
     async updateCustomer(id: string, input: { credits?: number; trialEndsAt?: string | null }) {
       return db.transaction(async (tx) => {

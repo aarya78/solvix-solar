@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { keepPreviousData, useQuery, type UseQueryResult } from '@tanstack/react-query'
-import { AlertCircle, Inbox } from 'lucide-react'
+import { AlertCircle, ArrowDown, ArrowUp, ArrowUpDown, Inbox } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -17,6 +17,8 @@ export type Column<T> = {
   cell: (row: T) => ReactNode
   /** Tailwind visibility class, e.g. "hidden md:table-cell", for small screens. */
   className?: string
+  /** Server-side sort key. When set, the header sorts the list. */
+  sortKey?: string
 }
 
 type Props<T> = {
@@ -59,12 +61,16 @@ function SearchBox({ label, placeholder, value, onCommit }: { label: string; pla
 export function ListView<T extends Row>({
   label, queryKey, fetchPage, columns, rowKey, statusOptions, searchPlaceholder, searchHint, toolbar, emptyMessage, defaultPageSize = 20, searchable = true,
 }: Props<T>) {
-  const { page, pageSize, q, status, update } = useListParams(defaultPageSize)
+  const { page, pageSize, q, status, from, to, sort, dir, update } = useListParams(defaultPageSize)
   const query = useQuery({
-    queryKey: [...queryKey, page, pageSize, q, status],
-    queryFn: () => fetchPage({ page, pageSize, q: q || undefined, status: status || undefined }),
+    queryKey: [...queryKey, page, pageSize, q, status, from, to, sort, dir],
+    queryFn: () => fetchPage({ page, pageSize, q: q || undefined, status: status || undefined, from: from || undefined, to: to || undefined, sort: sort || undefined, dir: dir || undefined }),
     placeholderData: keepPreviousData,
   })
+  const toggleSort = (key: string) => {
+    const nextDir = sort === key && dir === 'asc' ? 'desc' : 'asc'
+    update({ sort: key, dir: nextDir, page: undefined })
+  }
   const pages = query.data ? pageCount(query.data.total, query.data.pageSize) : 1
   const filtered = Boolean(q || status)
 
@@ -103,7 +109,23 @@ export function ListView<T extends Row>({
             <Table>
               <TableHeader>
                 <TableRow>
-                  {columns.map((column) => <TableHead key={column.header} className={column.className}>{column.header}</TableHead>)}
+                  {columns.map((column) => {
+                    if (!column.sortKey) return <TableHead key={column.header} className={column.className}>{column.header}</TableHead>
+                    const active = sort === column.sortKey
+                    const Icon = !active ? ArrowUpDown : dir === 'asc' ? ArrowUp : ArrowDown
+                    return (
+                      <TableHead
+                        key={column.header}
+                        className={column.className}
+                        aria-sort={active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                      >
+                        <button type="button" className="inline-flex items-center gap-1 font-medium hover:text-foreground" onClick={() => toggleSort(column.sortKey!)}>
+                          {column.header}
+                          <Icon className="size-3.5" aria-hidden />
+                        </button>
+                      </TableHead>
+                    )
+                  })}
                 </TableRow>
               </TableHeader>
               <TableBody>

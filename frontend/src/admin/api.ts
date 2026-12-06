@@ -5,7 +5,25 @@ export type Status = 'new' | 'contacted' | 'scheduled' | 'closed' | 'spam'
 export type SubmissionKind = 'service' | 'investor' | 'enquiry'
 export type Row = Record<string, unknown>
 export type Page<T = Row> = { items: T[]; total: number; page: number; pageSize: number }
-export type Query = { page?: number; pageSize?: number; q?: string; status?: string }
+export type Query = { page?: number; pageSize?: number; q?: string; status?: string; from?: string; to?: string; sort?: string; dir?: string }
+export type CustomerRow = {
+  id: string
+  credits: number
+  trialEndsAt: string | null
+  createdAt: string
+  lastLoginAt: string | null
+  calculations: number
+  status: 'active' | 'disabled'
+  displayName?: string
+  email?: string
+  mobile?: string | null
+}
+export type CustomerDetail = {
+  profile: CustomerRow & { displayName: string; email: string; mobile: string | null }
+  calculations: { id: string; tool: string; cost: number; createdAt: string }[]
+  requests: { kind: 'service' | 'investor' | 'enquiry'; ref: string; status: Status; createdAt: string }[]
+  panelDesigns: unknown[]
+}
 export type AdminUser = { id: string; email: string; displayName: string | null; role: Role; active?: boolean }
 export type Session = { user: AdminUser; csrfToken: string; expiresAt: string }
 
@@ -67,7 +85,10 @@ export const adminApi = {
   submissions: (kind: SubmissionKind, query: Query) => request<Page>(`/submissions/${kind}${search(query)}`),
   setSubmissionStatus: (kind: SubmissionKind, id: string, status: Status) =>
     request<{ id: string; status: Status }>(`/submissions/${kind}/${id}`, { method: 'PATCH', body: { status } }),
-  customers: (query: Query) => request<Page>(`/customers${search(query)}`),
+  customers: (query: Query) => request<Page<CustomerRow>>(`/customers${search(query)}`),
+  customer: (id: string) => request<CustomerDetail>(`/customers/${id}`),
+  setCustomerStatus: (id: string, status: 'active' | 'disabled') =>
+    request<CustomerDetail['profile']>(`/customers/${id}`, { method: 'PATCH', body: { status } }),
   updateCustomer: (id: string, input: { credits?: number; trialEndsAt?: string | null }) =>
     request<{ id: string; credits: number; trialEndsAt: string | null }>(`/customers/${id}`, { method: 'PATCH', body: input }),
   users: (query: Query) => request<Page<AdminUser & { lastLoginAt: string | null; createdAt: string }>>(`/users${search(query)}`),

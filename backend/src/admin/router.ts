@@ -6,7 +6,7 @@ import { env } from '../env.js'
 import { isBlockKey, isPublicBlock } from '../cms/catalog.js'
 import { AdminError, type AdminStore } from './store.js'
 import {
-  auditQuery, customerExportColumns, customerPatch, cmsSave, idParam, listQuery, pick, statusBody,
+  auditQuery, customerExportColumns, customerPatch, customerQuery, cmsSave, idParam, listQuery, pick, statusBody,
   submissionColumns, submissionKinds, toCsv, userCreate, userPatch, type Role, type SubmissionKind,
 } from './policy.js'
 
@@ -136,18 +136,35 @@ export function createAdminRouter(store: AdminStore) {
   })
 
   router.get('/customers', async (req, res) => {
-    const query = listQuery.safeParse(req.query)
+    const query = customerQuery.safeParse(req.query)
     if (!query.success) { res.status(400).json({ error: 'Invalid filter.' }); return }
     if (query.data.q && res.locals.admin.role !== 'admin') { res.status(403).json({ error: 'Search by personal data is limited to admins.' }); return }
     res.json(await store.listCustomers(res.locals.admin.role, query.data))
   })
+  router.get('/customers/:id', requireRole('admin'), async (req, res) => {
+    try {
+      const id = idParam.parse(req.params.id)
+      const profile = await store.customerDetail(id)
+      const [calculations, requests] = await Promise.all([store.customerCalculations(id), store.customerRequests(profile)])
+      res.json({ profile, calculations, requests, panelDesigns: [] })
+    } catch (error) {
+      if (fail(res, error)) return
+      throw error
+    }
+  })
   router.patch('/customers/:id', requireRole('admin'), async (req, res) => {
     try {
       const id = idParam.parse(req.params.id)
-      const input = customerPatch.parse(req.body)
-      const change = await store.updateCustomer(id, input)
-      await store.audit(res.locals.admin.email, 'customer.update', `customer:${id}`, { before: change.before, after: change.after })
-      res.json({ id, ...change.after })
+      const { status, ...fields } = customerPatch.parse(req.body)
+      if (status) {
+        const change = await store.setCustomerStatus(id, status)
+        await store.audit(res.locals.admin.email, 'customer.status', `customer:${id}`, change)
+      }
+      if (Object.keys(fields).length) {
+        const change = await store.updateCustomer(id, fields)
+        await store.audit(res.locals.admin.email, 'customer.update', `customer:${id}`, { before: change.before, after: change.after })
+      }
+      res.json(await store.customerDetail(id))
     } catch (error) {
       if (fail(res, error)) return
       throw error
@@ -218,17 +235,21 @@ export function createAdminRouter(store: AdminStore) {
 
   router.get('/exports/:name', requireRole('admin'), async (req, res) => {
     const match = exportName.exec(String(req.params.name))
-    const query = listQuery.safeParse(req.query)
     if (!match) { res.status(404).json({ error: 'Unknown export.' }); return }
-    if (!query.success) { res.status(400).json({ error: 'Invalid filter.' }); return }
     const resource = match[1]!
-    const filter = { q: query.data.q ? true : false, status: query.data.status ?? null }
     if (resource === 'customers') {
-      const rows = await store.exportCustomers(query.data)
-      await store.audit(res.locals.admin.email, 'export', 'customers', { rows: rows.length, ...filter })
+      const customers = customerQuery.safeParse(req.query)
+      if (!customers.success) { res.status(400).json({ error: 'Invalid filter.' }); return }
+      const rows = await store.exportCustomers(customers.data)
+      await store.audit(res.locals.admin.email, 'export', 'customers', {
+        rows: rows.length, q: Boolean(customers.data.q), status: customers.data.status, from: customers.data.from ?? null, to: customers.data.to ?? null,
+      })
       sendCsv(res, 'customers', toCsv(rows, customerExportColumns))
       return
     }
+    const query = listQuery.safeParse(req.query)
+    if (!query.success) { res.status(400).json({ error: 'Invalid filter.' }); return }
+    const filter = { q: query.data.q ? true : false, status: query.data.status ?? null }
     const kind = resource as SubmissionKind
     const rows = await store.exportSubmissions(kind, query.data)
     await store.audit(res.locals.admin.email, 'export', resource, { rows: rows.length, ...filter })

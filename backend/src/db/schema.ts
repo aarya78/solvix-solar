@@ -276,6 +276,9 @@ export const customerAccounts = pgTable('customer_accounts', {
   passwordHash: text('password_hash'),
   credits: integer('credits').notNull().default(20),
   trialEndsAt: timestamp('trial_ends_at', { withTimezone: true }),
+  lastLoginAt: timestamp('last_login_at', { withTimezone: true }),
+  /** Set by an admin to block sign-in and end sessions. Accounts are never deleted. */
+  disabledAt: timestamp('disabled_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 

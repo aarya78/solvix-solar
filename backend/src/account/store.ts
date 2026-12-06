@@ -1,4 +1,4 @@
-import { and, eq, gt, sql } from 'drizzle-orm'
+import { and, eq, gt, isNull, sql } from 'drizzle-orm'
 import { db as productionDb } from '../db/index.js'
 import { customerAccounts as accounts, customerSessions as sessions, creditSubmissions as submissions } from '../db/schema.js'
 import { calculate, type ToolSubmission } from './validation.js'
@@ -24,16 +24,18 @@ export function createAccountStore(db: typeof productionDb = productionDb) {
       const [user] = await db.select().from(accounts).where(eq(accounts.email, email.toLowerCase()))
       const valid = await verifyPassword(password, user?.passwordHash ?? await dummyHash)
       if (!user?.passwordHash || !valid) throw new AccountError(401, 'Email or password is incorrect.')
+      if (user.disabledAt) throw new AccountError(403, 'This account is disabled. Contact Solvix support.')
       return user
     },
     async createSession(userId: string, tokenHash: string, csrfToken: string, expiresAt: Date) {
       await db.delete(sessions).where(sql`${sessions.expiresAt} <= now()`)
       await db.insert(sessions).values({ userId, tokenHash, csrfToken, expiresAt })
+      await db.update(accounts).set({ lastLoginAt: new Date() }).where(eq(accounts.id, userId))
     },
     async session(tokenHash: string) {
       const [row] = await db.select({ user: accounts, csrfToken: sessions.csrfToken, expiresAt: sessions.expiresAt }).from(sessions)
         .innerJoin(accounts, eq(accounts.id, sessions.userId))
-        .where(and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, new Date())))
+        .where(and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, new Date()), isNull(accounts.disabledAt)))
       return row
     },
     async logout(tokenHash: string) { await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash)) },

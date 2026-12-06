@@ -50,6 +50,13 @@
       "when": 1796561897543,
       "tag": "0006_admin_users_active",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796563042567,
+      "tag": "0007_customer_account_status",
+      "breakpoints": true
     }
   ]
 }

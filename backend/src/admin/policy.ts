@@ -22,7 +22,7 @@ export const submissionColumns: Record<SubmissionKind, readonly string[]> = {
   enquiry: ['id', 'ref', 'status', 'name', 'phone', 'interest', 'message', 'createdAt'],
 }
 
-export const customerExportColumns = ['id', 'displayName', 'email', 'mobile', 'credits', 'trialEndsAt', 'createdAt'] as const
+export const customerExportColumns = ['id', 'displayName', 'email', 'mobile', 'createdAt', 'lastLoginAt', 'credits', 'calculations', 'status', 'trialEndsAt'] as const
 
 export const exportLimit = 5000
 
@@ -38,9 +38,22 @@ export const idParam = z.uuid()
 
 export const statusBody = z.object({ status: z.enum(requestStatuses) }).strict()
 
+export const customerStatuses = ['active', 'disabled'] as const
+export const customerSorts = ['registered', 'lastLogin', 'name', 'email', 'credits', 'calculations', 'status'] as const
+
+export const customerQuery = listQuery.omit({ status: true }).extend({
+  status: z.enum(['all', ...customerStatuses]).default('all'),
+  from: z.iso.date().optional(),
+  to: z.iso.date().optional(),
+  sort: z.enum(customerSorts).default('registered'),
+  dir: z.enum(['asc', 'desc']).default('desc'),
+})
+export type CustomerQuery = z.infer<typeof customerQuery>
+
 export const customerPatch = z.object({
   credits: z.number().int().min(0).max(100000).optional(),
   trialEndsAt: z.iso.datetime().nullable().optional(),
+  status: z.enum(customerStatuses).optional(),
 }).strict().refine((value) => Object.keys(value).length > 0, 'Nothing to change.')
 
 export const userCreate = z.object({
