@@ -1,4 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { VisitorTimeline } from './VisitorTimeline'
 import { Link, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { AlertCircle } from 'lucide-react'
@@ -128,6 +130,8 @@ export function CustomerDetailPage() {
         </CardContent>
       </Card>
 
+      <VisitHistory id={id} />
+
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Panel designs</CardTitle>
@@ -171,6 +175,32 @@ export function CustomerDetailPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+function VisitHistory({ id }: { id: string }) {
+  const [page, setPage] = useState(1)
+  const history = useQuery({
+    queryKey: ['admin', 'customer', id, 'visits', page],
+    queryFn: () => adminApi.customerVisits(id, page, 50),
+    placeholderData: keepPreviousData,
+    retry: false,
+  })
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Visit history</CardTitle>
+        <CardDescription>
+          {history.data ? `Visits from ${history.data.visitorIds} browser${history.data.visitorIds === 1 ? '' : 's'} that accepted tracking and signed in or sent a request.` : 'Loading…'}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {history.isError ? <p role="alert" className="text-sm text-destructive">Could not load the visit history.</p> : null}
+        {history.data ? (
+          <VisitorTimeline events={history.data.events} total={history.data.total} page={history.data.page} pageSize={history.data.pageSize} onPage={setPage} />
+        ) : null}
+      </CardContent>
+    </Card>
   )
 }
 

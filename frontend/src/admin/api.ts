@@ -5,7 +5,14 @@ export type Status = 'new' | 'contacted' | 'scheduled' | 'closed' | 'spam'
 export type SubmissionKind = 'service' | 'investor' | 'enquiry'
 export type Row = Record<string, unknown>
 export type Page<T = Row> = { items: T[]; total: number; page: number; pageSize: number }
-export type Query = { page?: number; pageSize?: number; q?: string; status?: string; from?: string; to?: string; sort?: string; dir?: string; assignee?: string }
+export type Query = { page?: number; pageSize?: number; q?: string; status?: string; from?: string; to?: string; sort?: string; dir?: string; assignee?: string; source?: string }
+export type VisitorRow = { visitorId: string; known: boolean; email: string | null; firstSeen: string; lastSeen: string; visits: number; pages: number; source: string }
+export type TimelineEvent =
+  | { type: 'view'; at: string; path: string; source: string; device: string }
+  | { type: 'signup' | 'signin'; at: string; email: string | null }
+  | { type: 'submission'; at: string; kind: string; ref: string }
+export type Timeline = { events: TimelineEvent[]; total: number; page: number; pageSize: number }
+export type VisitorDetail = Timeline & { visitorId: string; known: boolean; email: string | null; firstSeen: string | null; lastSeen: string | null; visits: number; pages: number; source: string | null }
 export type LeadRow = Row & {
   id: string
   ref: string
@@ -105,6 +112,10 @@ export const adminApi = {
   updateLead: (kind: SubmissionKind, id: string, input: { status?: Status; assigneeId?: string | null; internalNotes?: string | null }) =>
     request<{ id: string; status: Status; assigneeId: string | null }>(`/leads/${kind}/${id}`, { method: 'PATCH', body: input }),
   leadExportHref: (kind: SubmissionKind, query: Query) => `${apiBase}/api/admin/leads/${kind}/export${search(query)}`,
+  visitors: (query: Query) => request<Page<VisitorRow>>(`/visitors${search(query)}`),
+  visitor: (id: string, page: number, pageSize: number) => request<VisitorDetail>(`/visitors/${id}${search({ page, pageSize })}`),
+  customerVisits: (id: string, page: number, pageSize: number) =>
+    request<Timeline & { visitorIds: number }>(`/customers/${id}/visits${search({ page, pageSize })}`),
   customers: (query: Query) => request<Page<CustomerRow>>(`/customers${search(query)}`),
   customer: (id: string) => request<CustomerDetail>(`/customers/${id}`),
   setCustomerStatus: (id: string, status: 'active' | 'disabled') =>

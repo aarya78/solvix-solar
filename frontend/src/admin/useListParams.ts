@@ -11,6 +11,7 @@ export function useListParams(defaultPageSize = 20) {
   const to = params.get('to') ?? ''
   const sort = params.get('sort') ?? ''
   const dir = params.get('dir') ?? ''
+  const source = params.get('source') ?? ''
   const update = (changes: Record<string, string | undefined>) => {
     setParams((current) => {
       const next = new URLSearchParams(current)
@@ -21,5 +22,5 @@ export function useListParams(defaultPageSize = 20) {
       return next
     }, { replace: true })
   }
-  return { page, pageSize, q, status, from, to, sort, dir, update }
+  return { page, pageSize, q, status, from, to, sort, dir, source, update }
 }

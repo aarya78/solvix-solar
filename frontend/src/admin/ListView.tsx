@@ -61,10 +61,10 @@ export function SearchBox({ label, placeholder, value, onCommit }: { label: stri
 export function ListView<T extends Row>({
   label, queryKey, fetchPage, columns, rowKey, statusOptions, searchPlaceholder, searchHint, toolbar, emptyMessage, defaultPageSize = 20, searchable = true,
 }: Props<T>) {
-  const { page, pageSize, q, status, from, to, sort, dir, update } = useListParams(defaultPageSize)
+  const { page, pageSize, q, status, from, to, sort, dir, source, update } = useListParams(defaultPageSize)
   const query = useQuery({
-    queryKey: [...queryKey, page, pageSize, q, status, from, to, sort, dir],
-    queryFn: () => fetchPage({ page, pageSize, q: q || undefined, status: status || undefined, from: from || undefined, to: to || undefined, sort: sort || undefined, dir: dir || undefined }),
+    queryKey: [...queryKey, page, pageSize, q, status, from, to, sort, dir, source],
+    queryFn: () => fetchPage({ page, pageSize, q: q || undefined, status: status || undefined, from: from || undefined, to: to || undefined, sort: sort || undefined, dir: dir || undefined, source: source || undefined }),
     placeholderData: keepPreviousData,
   })
   const toggleSort = (key: string) => {

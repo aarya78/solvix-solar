@@ -6,6 +6,7 @@ import { env } from '../env.js'
 import { isBlockKey, isPublicBlock } from '../cms/catalog.js'
 import type { AdminStore } from './store.js'
 import { leadStore, type LeadStore } from './leads.js'
+import { timelineQuery, visitorQuery, visitorStore, type VisitorStore } from './visitors.js'
 import { createLeadsRouter } from './leads-router.js'
 import { fail, requireRole, sendCsv } from './http.js'
 import {
@@ -30,7 +31,7 @@ function publicUser(user: { id: string; email: string; displayName: string | nul
   return { id: user.id, email: user.email, displayName: user.displayName, role: user.role as Role }
 }
 
-export function createAdminRouter(store: AdminStore, leads: LeadStore = leadStore) {
+export function createAdminRouter(store: AdminStore, leads: LeadStore = leadStore, visitors: VisitorStore = visitorStore) {
   const router = Router()
   router.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
 
@@ -203,6 +204,33 @@ export function createAdminRouter(store: AdminStore, leads: LeadStore = leadStor
       const saved = await store.saveCmsBlock(key, input.value, input.publish, res.locals.admin.email)
       await store.audit(res.locals.admin.email, input.publish ? 'cms.publish' : 'cms.draft', `cms:${key}`, { publish: saved.publish })
       res.json({ key, published: saved.publish })
+    } catch (error) {
+      if (fail(res, error)) return
+      throw error
+    }
+  })
+
+  router.get('/visitors', requireRole('admin'), async (req, res) => {
+    const query = visitorQuery.safeParse(req.query)
+    if (!query.success) { res.status(400).json({ error: 'Invalid filter.' }); return }
+    res.json(await visitors.list(query.data))
+  })
+  router.get('/visitors/:id', requireRole('admin'), async (req, res) => {
+    try {
+      const id = idParam.parse(req.params.id)
+      const query = timelineQuery.parse(req.query)
+      res.json(await visitors.detail(id, query.page, query.pageSize))
+    } catch (error) {
+      if (fail(res, error)) return
+      throw error
+    }
+  })
+  router.get('/customers/:id/visits', requireRole('admin'), async (req, res) => {
+    try {
+      const id = idParam.parse(req.params.id)
+      const query = timelineQuery.parse(req.query)
+      await store.customerDetail(id)
+      res.json(await visitors.customerHistory(id, query.page, query.pageSize))
     } catch (error) {
       if (fail(res, error)) return
       throw error
