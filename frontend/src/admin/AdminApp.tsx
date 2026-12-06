@@ -8,6 +8,7 @@ import { AdminLayout } from './AdminLayout'
 import { AdminLogin } from './AdminLogin'
 import { adminApi, AdminApiError, setCsrfToken, type Session } from './api'
 import { AuditPage } from './pages/AuditPage'
+import { ComingSoonPage } from './pages/ComingSoonPage'
 import { ContentEditorPage, ContentPage } from './pages/ContentPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { OverviewPage } from './pages/OverviewPage'
@@ -75,17 +76,29 @@ export default function AdminApp() {
   const current = session.data
   if (!current) return <AdminLogin onSignedIn={signedIn} />
 
-  const isAdmin = current.user.role === 'admin'
+  const role = current.user.role
+  const isAdmin = role === 'admin'
   return (
     <AdminLayout user={current.user} onSignOut={signOut}>
       <Routes>
         <Route index element={<OverviewPage />} />
-        <Route path="submissions" element={<Navigate to="/admin/submissions/service" replace />} />
-        <Route path="submissions/:kind" element={<SubmissionsPage role={current.user.role} />} />
-        <Route path="customers" element={<CustomersPage role={current.user.role} />} />
+        <Route path="users" element={<Navigate to="/admin/users/registered" replace />} />
+        <Route path="users/registered" element={<CustomersPage role={role} />} />
+        <Route path="users/leads" element={<SubmissionsPage role={role} basePath="/admin/users/leads" fixedKind="enquiry" />} />
+        <Route path="users/visitors" element={<ComingSoonPage title="Visitors" description="Website visitor activity." />} />
+        <Route path="reports" element={<ComingSoonPage title="Reports" description="Summary reports across requests, customers and calculators." />} />
+        <Route path="requests" element={<SubmissionsPage role={role} basePath="/admin/requests" />} />
+        <Route path="requests/:kind" element={<SubmissionsPage role={role} basePath="/admin/requests" />} />
+        <Route path="submissions" element={<Navigate to="/admin/requests" replace />} />
+        <Route path="submissions/:kind" element={<SubmissionsPage role={role} basePath="/admin/requests" />} />
+        <Route path="customers" element={<Navigate to="/admin/users/registered" replace />} />
         <Route path="content" element={<ContentPage />} />
         <Route path="content/:key" element={<ContentEditorPage />} />
-        <Route path="users" element={isAdmin ? <UsersPage currentUserId={current.user.id} /> : <Forbidden />} />
+        <Route path="news" element={<ComingSoonPage title="News" description="Recent updates shown on the website." />} />
+        <Route path="calculator" element={<ComingSoonPage title="Calculator activity" description="Calculator runs and usage." />} />
+        <Route path="calculator/values" element={<ComingSoonPage title="Calculator values" description="Rates and constants used by the calculators." />} />
+        <Route path="panels" element={<ComingSoonPage title="Panel designs" description="Saved panel designs and templates." />} />
+        <Route path="team" element={isAdmin ? <UsersPage currentUserId={current.user.id} /> : <Forbidden />} />
         <Route path="audit" element={isAdmin ? <AuditPage /> : <Forbidden />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>

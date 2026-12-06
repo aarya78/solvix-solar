@@ -83,9 +83,11 @@ function StatusSelect({ kind, row }: { kind: SubmissionKind; row: Row }) {
   )
 }
 
-export function SubmissionsPage({ role }: { role: Role }) {
+type Props = { role: Role; basePath: string; fixedKind?: SubmissionKind }
+
+export function SubmissionsPage({ role, basePath, fixedKind }: Props) {
   const { kind: rawKind } = useParams()
-  const kind = kinds.find((item) => item === rawKind)
+  const kind = fixedKind ?? (rawKind === undefined ? 'service' : kinds.find((item) => item === rawKind))
   const { q, status } = useListParams()
   if (!kind) return <p className="text-sm text-muted-foreground">Unknown request list.</p>
 
@@ -98,17 +100,19 @@ export function SubmissionsPage({ role }: { role: Role }) {
             {role === 'admin' ? 'Full details, including customer contact information.' : 'Personal contact details are shown to admins only.'}
           </p>
         </div>
-        <nav aria-label="Request types" className="flex flex-wrap gap-2">
-          {kinds.map((item) => (
-            <NavLink
-              key={item}
-              to={`/admin/submissions/${item}`}
-              className={({ isActive }) => `rounded-full border px-3 py-1 text-sm ${isActive ? 'border-primary bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent'}`}
-            >
-              {kindLabels[item]}
-            </NavLink>
-          ))}
-        </nav>
+        {fixedKind ? null : (
+          <nav aria-label="Request types" className="flex flex-wrap gap-2">
+            {kinds.map((item) => (
+              <NavLink
+                key={item}
+                to={`${basePath}/${item}`}
+                className={({ isActive }) => `rounded-full border px-3 py-1 text-sm ${isActive ? 'border-primary bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent'}`}
+              >
+                {kindLabels[item]}
+              </NavLink>
+            ))}
+          </nav>
+        )}
       </div>
       <ListView<Row>
         key={kind}
