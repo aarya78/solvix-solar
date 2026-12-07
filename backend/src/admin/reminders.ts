@@ -96,10 +96,11 @@ export async function sendDueReminders(options: {
       try {
         await options.mailer(reminderMail(row, source.label, source.kind, to, assignee, options.siteUrl))
         result.sent += 1
-      } catch {
+      } catch (error) {
         await db.update(table).set({ reminderSentAt: null }).where(eq(table.id, row.id))
         result.failed += 1
-        console.error(`Reminder for ${source.kind} ${row.id} could not be sent; it will be retried.`)
+        const reason = error instanceof Error ? error.message : 'unknown error'
+        console.error(`Reminder for ${source.kind} ${row.id} could not be sent (${reason}); it will be retried.`)
       }
     }
   }
