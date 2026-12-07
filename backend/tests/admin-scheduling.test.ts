@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 import test from 'node:test'
 import express from 'express'
 import { eq } from 'drizzle-orm'
-import { contactEnquiries } from '../src/db/schema.js'
+import { adminUsers, contactEnquiries } from '../src/db/schema.js'
 
 process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost/test'
@@ -107,11 +107,28 @@ test('scheduling, closing and skipping leads; reminders to the owner; monthly re
       assert.equal(mails.length, 1)
     })
 
-    await t.test('without an owner address or email service, nothing is sent and nothing is marked as sent', async () => {
+    await t.test('the reminder goes to the assignee; unassigned or inactive assignees fall back to the owner', async () => {
+      await db.delete(contactEnquiries)
+      const [assignee] = await db.insert(adminUsers).values({ email: 'assignee@solvix.test', displayName: 'Assignee', role: 'editor', passwordHash: 'unused' }).returning({ id: adminUsers.id })
+      const [inactive] = await db.insert(adminUsers).values({ email: 'left@solvix.test', displayName: 'Left', role: 'editor', passwordHash: 'unused', active: false }).returning({ id: adminUsers.id })
+      await enquiry('ENQ-ASSIGNED', { status: 'scheduled', scheduledAt: todayAt10, assigneeId: assignee!.id })
+      await enquiry('ENQ-INACTIVE', { status: 'scheduled', scheduledAt: todayAt10, assigneeId: inactive!.id })
+      await enquiry('ENQ-UNASSIGNED', { status: 'scheduled', scheduledAt: todayAt10 })
+      const mails: { to: string; text: string }[] = []
+      const result = await sendDueReminders({ db: db as never, now, mailer: async (mail) => { mails.push(mail) }, ownerEmail: 'owner@solvix.test' })
+      assert.deepEqual([result.due, result.sent, result.noRecipient], [3, 3, 0])
+      const byRef = (ref: string) => mails.find((mail) => mail.text.includes(`Reference: ${ref}`))!
+      assert.equal(byRef('ENQ-ASSIGNED').to, 'assignee@solvix.test')
+      assert.match(byRef('ENQ-ASSIGNED').text, /Assigned to: assignee@solvix\.test/)
+      assert.equal(byRef('ENQ-INACTIVE').to, 'owner@solvix.test')
+      assert.equal(byRef('ENQ-UNASSIGNED').to, 'owner@solvix.test')
+    })
+
+    await t.test('without an owner address or assignee, the reminder waits until someone is assigned', async () => {
       await db.delete(contactEnquiries)
       await enquiry('ENQ-NOCFG', { status: 'scheduled', scheduledAt: todayAt10 })
       const noOwner = await sendDueReminders({ db: db as never, now, mailer: async () => undefined })
-      assert.equal(noOwner.skipped, 'OWNER_EMAIL is not set')
+      assert.deepEqual([noOwner.sent, noOwner.noRecipient], [0, 1])
       const noSmtp = await sendDueReminders({ db: db as never, now, mailer: null, ownerEmail: 'owner@solvix.test' })
       assert.equal(noSmtp.skipped, 'Email is not configured (RESEND_API_KEY and MAIL_FROM)')
       const [row] = await db.select().from(contactEnquiries)

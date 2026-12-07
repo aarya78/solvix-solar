@@ -6,6 +6,7 @@ import { env } from '../env.js'
 import { formatIst, istDayBounds } from './time.js'
 
 type LeadTable = typeof s.serviceRequests
+type Db = typeof productionDb
 
 const sources = [
   { kind: 'service', label: 'Service request', table: s.serviceRequests },
@@ -15,7 +16,7 @@ const sources = [
 
 export type ReminderMail = { to: string; subject: string; text: string }
 export type Mailer = (mail: ReminderMail) => Promise<void>
-export type ReminderResult = { due: number; sent: number; failed: number; skipped?: string }
+export type ReminderResult = { due: number; sent: number; failed: number; noRecipient: number; skipped?: string }
 
 /** Null when Resend is not configured; reminders then wait until it is. */
 export function resendMailer(): Mailer | null {
@@ -28,11 +29,20 @@ export function resendMailer(): Mailer | null {
   }
 }
 
-function reminderMail(row: Record<string, unknown>, label: string, kind: string, ownerEmail: string, siteUrl?: string): ReminderMail {
+/** The assignee's email when they are an active staff member; otherwise null. */
+async function assigneeEmail(db: Db, assigneeId: string | null): Promise<string | null> {
+  if (!assigneeId) return null
+  const [user] = await db.select({ email: s.adminUsers.email, active: s.adminUsers.active })
+    .from(s.adminUsers).where(eq(s.adminUsers.id, assigneeId))
+  return user?.active ? user.email : null
+}
+
+function reminderMail(row: Record<string, unknown>, label: string, kind: string, to: string, assignedTo: string | null, siteUrl?: string): ReminderMail {
   const when = row.scheduledAt instanceof Date ? formatIst(row.scheduledAt) : 'the agreed time'
   const name = String(row.name ?? 'Unknown')
   const lines = [
-    `You scheduled this ${label.toLowerCase()} for today, ${when} (IST).`,
+    `This ${label.toLowerCase()} is scheduled for today, ${when} (IST).`,
+    assignedTo ? `Assigned to: ${assignedTo}` : 'Not assigned yet, so this reminder went to the owner.',
     '',
     `Reference: ${String(row.ref)}`,
     `Name: ${name}`,
@@ -42,7 +52,7 @@ function reminderMail(row: Record<string, unknown>, label: string, kind: string,
   ]
   if (siteUrl) lines.push('', `Open in the admin: ${siteUrl}/admin/users/leads?tab=${kind}`)
   return {
-    to: ownerEmail,
+    to,
     subject: `Scheduled today: ${String(row.ref)} ${name} at ${when}`,
     text: lines.join('\n'),
   }
@@ -50,21 +60,22 @@ function reminderMail(row: Record<string, unknown>, label: string, kind: string,
 
 /**
  * Sends one email per scheduled enquiry whose appointment falls on today's India date.
+ * The email goes to the assignee. If nobody is assigned it goes to the owner. If there is
+ * neither, the enquiry is left unsent until someone is assigned.
  * Each reminder is claimed before sending and released if the send fails, so a failed
  * send is retried on the next run and two runs never send the same reminder twice.
  */
 export async function sendDueReminders(options: {
-  db?: typeof productionDb
+  db?: Db
   now: Date
   mailer: Mailer | null
   ownerEmail?: string
   siteUrl?: string
 }): Promise<ReminderResult> {
   const db = options.db ?? productionDb
-  if (!options.ownerEmail) return { due: 0, sent: 0, failed: 0, skipped: 'OWNER_EMAIL is not set' }
-  if (!options.mailer) return { due: 0, sent: 0, failed: 0, skipped: 'Email is not configured (RESEND_API_KEY and MAIL_FROM)' }
+  if (!options.mailer) return { due: 0, sent: 0, failed: 0, noRecipient: 0, skipped: 'Email is not configured (RESEND_API_KEY and MAIL_FROM)' }
   const { start, end } = istDayBounds(options.now)
-  const result: ReminderResult = { due: 0, sent: 0, failed: 0 }
+  const result: ReminderResult = { due: 0, sent: 0, failed: 0, noRecipient: 0 }
   for (const source of sources) {
     const table = source.table
     const rows = await db.select().from(table).where(and(
@@ -72,12 +83,18 @@ export async function sendDueReminders(options: {
     ))
     for (const row of rows) {
       result.due += 1
+      const assignee = await assigneeEmail(db, row.assigneeId)
+      const to = assignee ?? options.ownerEmail
+      if (!to) {
+        result.noRecipient += 1
+        continue
+      }
       const [claimed] = await db.update(table).set({ reminderSentAt: options.now })
         .where(and(eq(table.id, row.id), eq(table.status, 'scheduled'), isNull(table.reminderSentAt)))
         .returning({ id: table.id })
       if (!claimed) continue
       try {
-        await options.mailer(reminderMail(row, source.label, source.kind, options.ownerEmail, options.siteUrl))
+        await options.mailer(reminderMail(row, source.label, source.kind, to, assignee, options.siteUrl))
         result.sent += 1
       } catch {
         await db.update(table).set({ reminderSentAt: null }).where(eq(table.id, row.id))
