@@ -21,7 +21,7 @@ const server = app.listen(env.PORT, (error?: NodeJS.ErrnoException) => {
 if (env.REMINDERS_ENABLED) {
   const checkReminders = () => {
     runDueReminders()
-      .then((result) => { if (result.sent || result.failed || result.skipped) console.log('Reminder check:', JSON.stringify(result)) })
+      .then((result) => console.log('Reminder check:', JSON.stringify(result)))
       .catch(() => console.error('Reminder check failed.'))
   }
   checkReminders()
