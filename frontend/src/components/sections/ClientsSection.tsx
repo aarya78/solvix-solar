@@ -1,27 +1,52 @@
-import { cmsValue } from '@/lib/cms'
+﻿import { cmsValue } from '@/lib/cms'
 import { Reveal } from '@/components/common/Reveal'
-import { Section } from '@/components/common/Section'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import LogoLoop, { type LogoLoopItem } from '@/components/LogoLoop'
+
+const CLIENT_LOGO_FILES = [
+  'client-1.png',
+  'client-2.png',
+  'client-11.png',
+  'clients-3.png',
+  'clients-4.png',
+  'clients-5.png',
+  'clients-6.png',
+  'clients-7.png',
+  'clients-8.png',
+  'clients-9.png',
+  'clients-10.png',
+]
 
 export function ClientsSection() {
-  return (
-    <Section id="clients">
-      <SectionHeading
-        eyebrow={cmsValue("home.clients", "eyebrow_Customers_Served", "Customers Served")}
-        title={[cmsValue("home.clients", "text_Trusted_by_businesses", "Trusted by businesses "), cmsValue("home.clients", "text_that_matter", "that matter.")]}
-      />
+  const logos: LogoLoopItem[] = CLIENT_LOGO_FILES.map((file) => ({
+    src: `/assets/clients/${file}`,
+    alt: 'Solvix client logo',
+  }))
 
-      <Reveal>
-        <div className="rounded-lg border border-line bg-white p-[clamp(16px,4vw,48px)]">
-          <img
-            src={cmsValue("home.clients", "src_assetsclientspng", "/assets/clients.png")}
-            alt={cmsValue("home.clients", "alt_Client_logos_ABIS_IB_Group", "Client logos: ABIS, IB Group, Avinash, Aparna Carbons, ASH, Hotel Central Park, Shakambari Aromatics, Shreem, Golden Arm India, URC, Blue Earth Group")}
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-full"
-          />
-        </div>
+  return (
+    <section id="clients" className="flex h-dvh min-h-[560px] w-full scroll-mt-[76px] flex-col overflow-hidden bg-paper">
+      <div className="wrap shrink-0 pt-28">
+        <SectionHeading
+          eyebrow={cmsValue("home.clients", "eyebrow_Customers_Served", "Customers Served")}
+          title={[cmsValue("home.clients", "text_Trusted_by_businesses", "Trusted by businesses "), cmsValue("home.clients", "text_that_matter", "that matter.")]}
+        />
+      </div>
+
+      <Reveal delay={0.8} y={0} className="flex min-h-0 w-full flex-1 items-center">
+        <LogoLoop
+          logos={logos}
+          speed={80}
+          direction="left"
+          logoHeight={96}
+          gap={72}
+          pauseOnHover
+          fadeOut
+          fadeOutWidth={0.1}
+          scaleOnHover
+          ariaLabel="Customers served"
+          className="w-full"
+        />
       </Reveal>
-    </Section>
+    </section>
   )
 }

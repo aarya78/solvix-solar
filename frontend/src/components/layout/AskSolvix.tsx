@@ -95,7 +95,7 @@ export function AskSolvix() {
           onClick={() => setOpen(true)}
           aria-expanded={false}
           aria-controls="ask-solvix"
-          className="fixed z-45 flex cursor-pointer items-center gap-2.5 rounded-full bg-ink py-3 pr-4.5 pl-3.5 font-display text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(10,27,51,0.3)]"
+          className="fixed z-45 flex cursor-pointer items-center gap-2.5 rounded-lg bg-ink py-3 pr-4.5 pl-3.5 font-display text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(10,27,51,0.3)]"
           style={{
             right: "calc(20px + env(safe-area-inset-right, 0px))",
             bottom: "calc(88px + env(safe-area-inset-bottom, 0px))",
@@ -199,7 +199,7 @@ export function AskSolvix() {
                 type="button"
                 onClick={() => ask(c)}
                 disabled={preparing}
-                className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-3 py-1.5 font-display text-[13px] font-semibold text-ink transition-colors hover:border-blue hover:text-blue disabled:cursor-wait disabled:opacity-50"
+                className="cursor-pointer rounded-lg border-[1.5px] border-line bg-white px-3 py-1.5 font-display text-[13px] font-semibold text-ink transition-colors hover:border-blue hover:text-blue disabled:cursor-wait disabled:opacity-50"
               >
                 {c}
               </button>

@@ -108,9 +108,11 @@ export function ContactSection() {
               <dt className="font-display text-[12.5px] font-semibold tracking-[0.16em] text-sub uppercase">
                 {cmsValue("home.contact", "text_Office", "Office")}</dt>
               <dd className="mt-1.5 text-[17px] text-ink">
-                {cmsBlock("contact.details", CONTACT).address[0]}
-                <br />
-                {cmsBlock("contact.details", CONTACT).address[1]}
+                <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-ink no-underline hover:underline">
+                  {cmsBlock("contact.details", CONTACT).address[0]}
+                  <br />
+                  {cmsBlock("contact.details", CONTACT).address[1]}
+                </a>
               </dd>
             </div>
           </dl>
@@ -165,7 +167,7 @@ export function ContactSection() {
               />
             </div>
 
-            <Button type="submit" disabled={pending} className="rounded-full px-6 py-6 text-[15px]">
+            <Button type="submit" disabled={pending} className="rounded-lg px-6 py-6 text-[15px]">
               {pending && <Spinner aria-hidden="true" />}
               {pending ? cmsValue("home.contact", "text_Saving", "Saving…") : cmsValue("home.contact", "text_Send_enquiry", "Send enquiry")}
             </Button>

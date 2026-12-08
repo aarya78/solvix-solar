@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { consentSettingsEvent } from '@/lib/tracking'
+import { Header } from '@/components/layout/Header'
 
 const sections: { title: string; body: string[] }[] = [
   {
@@ -81,7 +82,8 @@ const sections: { title: string; body: string[] }[] = [
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-[860px] px-5 py-12 text-[#0A1B33]">
+    <main className="mx-auto max-w-[860px] px-5 pt-28 pb-12 text-[#0A1B33]">
+      <Header />
       <div role="note" className="mb-8 rounded-xl border border-[#F2A007] bg-[#FFF4E5] p-4 text-sm text-[#7A4A00]">
         <p className="font-semibold">DRAFT for review. Not yet published.</p>
         <p className="mt-1">Items in [square brackets] must be completed. This draft is not legal advice and must be checked by counsel against the Digital Personal Data Protection Act, 2023 and its rules before publication.</p>

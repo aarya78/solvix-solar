@@ -33,7 +33,7 @@ export function Segmented<T extends string>({
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
             className={cn(
-              'min-w-[120px] flex-1 cursor-pointer rounded-full border-[1.5px] p-3 font-display text-[15px] font-semibold transition-colors',
+              'min-w-[120px] flex-1 cursor-pointer rounded-lg border-[1.5px] p-3 font-display text-[15px] font-semibold transition-colors',
               value === o.value
                 ? 'border-blue bg-[#EEF4FC] text-blue'
                 : 'border-line bg-white text-body hover:border-ink',

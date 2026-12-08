@@ -14,7 +14,7 @@ export default function NotFoundPage() {
         <div className="mx-auto mt-6 h-[3px] w-14 rounded-sm bg-brand-gradient" />
         <p className="mt-6 text-sub">
           {cmsValue("notFound.page", "text_The_link_may_be_old", "The link may be old, or the page may have moved.")}</p>
-        <Button asChild className="mt-8 rounded-full px-7">
+        <Button asChild className="mt-8 rounded-lg px-7">
           <Link to={cmsValue("notFound.page", "to_copy", "/")}>{cmsValue("notFound.page", "text_Back_to_Solvix_Group", "Back to Solvix Group")}</Link>
         </Button>
       </div>

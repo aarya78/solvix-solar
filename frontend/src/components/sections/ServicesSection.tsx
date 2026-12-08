@@ -1,10 +1,14 @@
 import { cmsValue } from '@/lib/cms'
-import { Lightbulb, Sun, Zap } from 'lucide-react'
+import { ArrowRight, Lightbulb, Sun, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { MoreLink } from '@/components/common/MoreLink'
+import { Link } from 'react-router-dom'
 import { Reveal } from '@/components/common/Reveal'
 import { Section } from '@/components/common/Section'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import { ServiceRequestForm } from '@/components/sections/ServiceRequestSection'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import type { ServiceKind } from '@/data/serviceRequest'
 
 type ServiceCard = {
   id: string
@@ -62,11 +66,19 @@ function getSERVICES(): ServiceCard[] {
 export function ServicesSection() {
   return (
     <Section id="services" variant="soft">
-      <SectionHeading
-        eyebrow={cmsValue("home.services", "eyebrow_Service_Maintenance", "Service & Maintenance")}
-        title={[cmsValue("home.services", "text_We_keep_it", "We keep it "), cmsValue("home.services", "running", "running.")]}
-        lede={cmsValue("home.services", "lede_Repair_servicing_and_annual_maintenance", "Repair, servicing and annual maintenance contracts — for systems we installed and systems we didn't.")}
-      />
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading
+          className="mb-0"
+          eyebrow={cmsValue("home.services", "eyebrow_Service_Maintenance", "Service & Maintenance")}
+          title={[cmsValue("home.services", "text_We_keep_it", "We keep it "), cmsValue("home.services", "running", "running.")]}
+        />
+        <Button asChild className="h-auto rounded-lg bg-blue px-5 py-3 font-display text-[15px] font-semibold text-white hover:bg-blue-dark">
+          <Link to="/services">
+            See more services
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Button>
+      </div>
 
       <Reveal className="grid gap-5 md:grid-cols-3" stagger={0.1}>
         {getSERVICES().map(({ id, title, icon: Icon, items, cta }) => (
@@ -92,14 +104,25 @@ export function ServicesSection() {
               ))}
             </ul>
 
-            <MoreLink
-              href={cmsValue("home.services", "href_servicerequest", "#service-request")}
-              className="mt-auto"
-              // Read by the service-request form to preselect the right service.
-              data-service={id}
-            >
-              {cta}
-            </MoreLink>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button
+                  type="button"
+                  className="group mt-auto inline-flex cursor-pointer items-center gap-2.5 self-start border-b-[1.5px] border-ink pb-[3px] font-display text-[15px] font-semibold text-ink transition-colors hover:border-blue hover:text-blue"
+                >
+                  {cta}
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                </button>
+              </DialogTrigger>
+              <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+                <DialogHeader>
+                  <DialogTitle>{cta}</DialogTitle>
+                </DialogHeader>
+                <div className="text-[14px] [&_button]:!text-[13px] [&_input]:!text-[14px] [&_label]:!text-[13px] [&_textarea]:!text-[14px]">
+                  <ServiceRequestForm initialService={id as ServiceKind} showHeading={false} />
+                </div>
+              </DialogContent>
+            </Dialog>
           </article>
         ))}
       </Reveal>

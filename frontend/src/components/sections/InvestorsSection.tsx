@@ -292,7 +292,7 @@ export function InvestorsSection() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4.5">
-                <Button type="submit" disabled={pending} className="rounded-full px-6 py-6 text-[15px]">
+                <Button type="submit" disabled={pending} className="rounded-lg px-6 py-6 text-[15px]">
                   {pending && <Spinner aria-hidden="true" />}
                   {pending ? cmsValue("home.investors", "text_Saving", "Saving…") : cmsValue("home.investors", "text_Request_meeting", "Request meeting")}
                 </Button>

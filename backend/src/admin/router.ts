@@ -8,6 +8,8 @@ import type { AdminStore } from './store.js'
 import { leadStore, type LeadStore } from './leads.js'
 import { timelineQuery, visitorQuery, visitorStore, type VisitorStore } from './visitors.js'
 import { reportStore, summarise, type ReportStore } from './reports.js'
+import { articleStore, type ArticleStore } from '../articles/store.js'
+import { createAdminArticlesRouter } from '../articles/router.js'
 import { currentIstMonth, monthPattern } from './time.js'
 import { createLeadsRouter } from './leads-router.js'
 import { fail, requireRole, sendCsv } from './http.js'
@@ -33,7 +35,7 @@ function publicUser(user: { id: string; email: string; displayName: string | nul
   return { id: user.id, email: user.email, displayName: user.displayName, role: user.role as Role }
 }
 
-export function createAdminRouter(store: AdminStore, leads: LeadStore = leadStore, visitors: VisitorStore = visitorStore, reports: ReportStore = reportStore) {
+export function createAdminRouter(store: AdminStore, leads: LeadStore = leadStore, visitors: VisitorStore = visitorStore, reports: ReportStore = reportStore, articles: ArticleStore = articleStore) {
   const router = Router()
   router.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
 
@@ -86,6 +88,7 @@ export function createAdminRouter(store: AdminStore, leads: LeadStore = leadStor
   })
 
   router.use('/leads', createLeadsRouter(leads, store))
+  router.use('/articles', createAdminArticlesRouter(articles, store))
 
   router.get('/session', (_req, res) => {
     res.json({ user: publicUser(res.locals.admin), csrfToken: res.locals.admin.csrfToken, expiresAt: res.locals.admin.expiresAt })

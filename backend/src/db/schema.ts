@@ -400,6 +400,28 @@ export const visitorLinks = pgTable(
   ],
 );
 
+/* ===========================================================================
+   6. RECENT UPDATES (articles written by staff, shown on the home page and /news)
+   =========================================================================== */
+
+export const newsArticles = pgTable(
+  "news_articles",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    title: varchar("title", { length: 200 }).notNull(),
+    description: varchar("description", { length: 500 }).notNull(),
+    category: varchar("category", { length: 24 }).notNull(),
+    imageUrl: varchar("image_url", { length: 500 }).notNull(),
+    sourceUrl: varchar("source_url", { length: 500 }),
+    published: boolean("published").notNull().default(false),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedBy: varchar("updated_by", { length: 200 }),
+  },
+  (t) => [index("news_articles_category_idx").on(t.category, t.publishedAt)],
+);
+
 export type ServiceRequest = typeof serviceRequests.$inferSelect;
 export type NewServiceRequest = typeof serviceRequests.$inferInsert;
 export type InvestorRequest = typeof investorRequests.$inferSelect;

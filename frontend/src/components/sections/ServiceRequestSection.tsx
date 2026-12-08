@@ -1,7 +1,7 @@
 "use client"
 
 import { cmsBlock, cmsValue, cmsTemplate } from '@/lib/cms'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { FormDatePicker, FormFields, FormSelect, formControlClassName as inputClass } from '@/components/forms/FormControls'
 import { Reveal } from '@/components/common/Reveal'
@@ -31,29 +31,20 @@ function getSERVICES(): { id: ServiceKind; label: string }[] { return [
 ]
 }
 
-export function ServiceRequestSection() {
-  const [service, setService] = useState<ServiceKind>('solar')
+export function ServiceRequestForm({
+  initialService = 'solar',
+  showHeading = true,
+}: {
+  initialService?: ServiceKind
+  showHeading?: boolean
+}) {
+  const [service, setService] = useState<ServiceKind>(initialService)
   const [details, setDetails] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
   const [sent, setSent] = useState<{ ref: string; url: string } | null>(null)
 
   const form = getSERVICE_FORMS()[service]
-
-  // The "Book solar service →" links in the Services section carry a
-  // data-service attribute; clicking one should preselect that service here.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const link = (e.target as HTMLElement | null)?.closest('[data-service]')
-      const kind = link?.getAttribute('data-service') as ServiceKind | undefined
-      if (kind && kind in getSERVICE_FORMS()) {
-        setService(kind)
-        setDetails({})
-      }
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [])
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -118,12 +109,12 @@ export function ServiceRequestSection() {
   }
 
   return (
-    <Section id="service-request">
-      <SectionHeading
+    <>
+      {showHeading && <SectionHeading
         eyebrow={cmsValue("home.serviceRequest", "eyebrow_Request_a_Service", "Request a Service")}
         title={[cmsValue("home.serviceRequest", "text_Tell_us_what_needs_fixing", "Tell us what needs fixing. "), cmsValue("home.serviceRequest", "text_Well_take_it_from_there", "We'll take it from there.")]}
         lede={cmsValue("home.serviceRequest", "lede_Pick_your_service_and_answer", "Pick your service and answer a few quick questions. We'll save your request with a reference number. You can then share photos or follow up on WhatsApp.")}
-      />
+      />}
 
       <Reveal>
         <form
@@ -134,10 +125,17 @@ export function ServiceRequestSection() {
         >
           <FormFields disabled={pending}>
           {/* service picker */}
+          {showHeading && (
           <div className="mb-6.5 flex flex-col gap-2.5">
-            <span id="svc-label" className="font-display text-[15px] font-semibold text-ink">
-              {cmsValue("home.serviceRequest", "text_Service_needed", "Service needed")}</span>
-            <div className="flex flex-wrap gap-2" role="group" aria-labelledby="svc-label">
+            {showHeading && (
+              <span id="svc-label" className="font-display text-[15px] font-semibold text-ink">
+                {cmsValue("home.serviceRequest", "text_Service_needed", "Service needed")}</span>
+            )}
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label={cmsValue("home.serviceRequest", "text_Service_needed", "Service needed")}
+            >
               {getSERVICES().map((s) => (
                 <Button
                   key={s.id}
@@ -149,7 +147,7 @@ export function ServiceRequestSection() {
                     setDetails({})
                   }}
                   className={cn(
-                    'h-auto min-w-[130px] flex-1 cursor-pointer rounded-full border-[1.5px] p-3 font-display text-[15px] font-semibold transition-colors',
+                    'h-auto min-w-[130px] flex-1 cursor-pointer rounded-lg border-[1.5px] p-3 font-display text-[15px] font-semibold transition-colors',
                     service === s.id
                       ? 'border-blue bg-[#EEF4FC] text-blue'
                       : 'border-line bg-white text-body hover:border-ink',
@@ -160,6 +158,7 @@ export function ServiceRequestSection() {
               ))}
             </div>
           </div>
+          )}
 
           {/* conditional fields for the chosen service */}
           <div className="mb-5.5 grid gap-x-4.5 rounded-lg bg-[#F5F8FC] p-5 md:grid-cols-3">
@@ -218,7 +217,7 @@ export function ServiceRequestSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4.5">
-            <Button type="submit" disabled={pending} className="rounded-full px-6 py-6 text-[15px]">
+            <Button type="submit" disabled={pending} className="rounded-lg px-6 py-6 text-[15px]">
               {pending && <Spinner aria-hidden="true" />}
               {pending ? cmsValue("home.serviceRequest", "text_Saving", "Saving…") : cmsValue("home.serviceRequest", "text_Submit_service_request", "Submit service request")}
             </Button>
@@ -247,6 +246,14 @@ export function ServiceRequestSection() {
           </FormFields>
         </form>
       </Reveal>
+    </>
+  )
+}
+
+export function ServiceRequestSection() {
+  return (
+    <Section id="service-request">
+      <ServiceRequestForm />
     </Section>
   )
 }

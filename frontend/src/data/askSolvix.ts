@@ -60,7 +60,7 @@ export function getKNOWLEDGE(): Rule[] { return [
     pattern: /cost|price|rate|kitna|kharcha|budget|quotation|quote/i,
     answer: {
       text: cmsTemplate("site.assistant", "template_Price_depends_on_system_size", "Price depends on system size, panel and inverter brand, structure height and site. We give an itemised quotation with GST shown clearly after a free site survey. You can also WhatsApp {0}.", [cmsBlock("contact.details", CONTACT).phoneSecondary]),
-      link: { label: cmsValue("site.assistant", "label_Request_a_survey", "Request a survey"), href: cmsValue("site.assistant", "href_servicerequest", "#service-request") },
+      link: { label: cmsValue("site.assistant", "label_Request_a_survey", "Request a survey"), href: cmsValue("site.assistant", "href_servicerequest", "/services") },
     },
   },
   {
@@ -74,7 +74,7 @@ export function getKNOWLEDGE(): Rule[] { return [
     pattern: /clean|maint|amc|service|repair|kharab|not working|band/i,
     answer: {
       text: cmsValue("site.assistant", "text_We_service_solar_electrical_and", "We service solar, electrical and electronics systems — panel cleaning, inverter repair, panel breakdowns, street lights and more, plus annual maintenance contracts."),
-      link: { label: cmsValue("site.assistant", "label_Raise_a_service_request", "Raise a service request"), href: cmsValue("site.assistant", "href_servicerequest", "#service-request") },
+      link: { label: cmsValue("site.assistant", "label_Raise_a_service_request", "Raise a service request"), href: cmsValue("site.assistant", "href_servicerequest", "/services") },
     },
   },
   {
@@ -141,7 +141,7 @@ export function getKNOWLEDGE(): Rule[] { return [
     pattern: /invest|investor|funding|partner|dealer|dealership|franchise|meeting|milna|meet|collaborat/i,
     answer: {
       text: cmsTemplate("site.assistant", "template_We_welcome_investors_strategic_partners", "We welcome investors, strategic partners, dealers, government/PSU teams and suppliers. You can also email {0}.", [cmsBlock("contact.details", CONTACT).email]),
-      link: { label: cmsValue("site.assistant", "label_Request_a_meeting", "Request a meeting"), href: cmsValue("site.assistant", "href_investors", "#investors") },
+      link: { label: cmsValue("site.assistant", "label_Request_a_meeting", "Request a meeting"), href: cmsValue("site.assistant", "href_investors", "/investors") },
     },
   },
   {

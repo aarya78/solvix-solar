@@ -11,11 +11,9 @@ import { FilmSection } from '@/components/sections/FilmSection'
 import { FutureSection } from '@/components/sections/FutureSection'
 import { HeroSection } from '@/components/sections/HeroSection'
 import { ImpactSection } from '@/components/sections/ImpactSection'
-import { InvestorsSection } from '@/components/sections/InvestorsSection'
 import { ProjectsSection } from '@/components/sections/ProjectsSection'
 import { PricingSection } from '@/components/sections/PricingSection'
 import { ResearchSection } from '@/components/sections/ResearchSection'
-import { ServiceRequestSection } from '@/components/sections/ServiceRequestSection'
 import { ServicesSection } from '@/components/sections/ServicesSection'
 import { UpdatesSection } from '@/components/sections/UpdatesSection'
 import { useAccount } from '@/hooks/useAccount'
@@ -32,6 +30,8 @@ export default function HomePage() {
   const showPricing = !user || !isPremium(user)
   if (hash === '#calculator') return <Navigate to={cmsValue("home.page", "to_tools", "/tools")} replace />
   if (hash === '#contact') return <Navigate to={cmsValue("home.page", "to_contact", "/contact")} replace />
+  if (hash === '#investors') return <Navigate to="/investors" replace />
+  if (hash === '#service-request') return <Navigate to="/services" replace />
   if (hash === '#panel-designer') return <Navigate to={cmsValue("home.page", "to_toolstabpaneldesigner", "/tools?tab=panel-designer")} replace />
 
   return (
@@ -46,7 +46,6 @@ export default function HomePage() {
         <ImpactSection />
         <FutureSection />
         <ServicesSection />
-        <ServiceRequestSection />
         {showPricing && <PricingSection />}
 
         <ProjectsSection />
@@ -54,7 +53,6 @@ export default function HomePage() {
         <UpdatesSection />
         <ClientsSection />
         <CareersSection />
-        <InvestorsSection />
       </main>
 
       <Footer />

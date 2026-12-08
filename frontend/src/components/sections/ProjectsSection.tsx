@@ -1,14 +1,13 @@
 import { cmsValue } from '@/lib/cms'
-import { CmsImage } from '@/components/common/CmsImage'
-import { Reveal } from '@/components/common/Reveal'
 import { Section } from '@/components/common/Section'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import Masonry, { type MasonryItem } from '@/components/Masonry'
 
 type Deliverable = { src: string; category: string; caption: string }
 
 /**
  * Real photographs from Solvix project sites. These are the original camera
- * files, not the upscaled stock set, so they stay as plain <img>.
+ * files, not the upscaled stock set.
  */
 function getDELIVERABLES(): Deliverable[] { return [
   { src: 'solar2', category: "Solar · 16 kW on-grid", caption: "Balod, Chhattisgarh" },
@@ -27,6 +26,14 @@ function getDELIVERABLES(): Deliverable[] { return [
 }
 
 export function ProjectsSection() {
+  const items: MasonryItem[] = cmsValue("home.projects", "deliverables", getDELIVERABLES()).map((d) => ({
+    id: d.src,
+    img: /^(?:\/|https?:\/\/)/.test(d.src) ? d.src : `/assets/${d.src}.jpg`,
+    title: d.category,
+    description: d.caption,
+    alt: d.caption,
+  }))
+
   return (
     <Section id="projects" variant="soft">
       <SectionHeading
@@ -35,35 +42,16 @@ export function ProjectsSection() {
         lede={cmsValue("home.projects", "lede_Photos_from_our_own_project", "Photos from our own project sites across Chhattisgarh — solar plants, panels, lighting and power equipment.")}
       />
 
-      <Reveal
-        className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4"
-        stagger={0.04}
-      >
-        {cmsValue("home.projects", "deliverables", getDELIVERABLES()).map((d) => (
-          <figure
-            key={d.src}
-            className="group m-0 overflow-hidden rounded-lg border border-line bg-white"
-          >
-            <div className="overflow-hidden">
-              <CmsImage
-                src={/^(?:\/|https?:\/\/)/.test(d.src) ? d.src : `/assets/${d.src}.jpg`}
-                alt={d.caption}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.06]"
-              />
-            </div>
-            <figcaption className="px-3.5 pt-3 pb-3.5">
-              <small className="block font-display text-[11px] font-semibold tracking-[0.14em] text-blue uppercase">
-                {d.category}
-              </small>
-              <span className="font-display text-[15px] font-semibold text-ink">
-                {d.caption}
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-      </Reveal>
+      <Masonry
+        items={items}
+        columns="auto"
+        columnWidth={260}
+        gap={14}
+        radius={12}
+        captions="hover"
+        hoverEffect="zoom"
+        className="w-full"
+      />
     </Section>
   )
 }

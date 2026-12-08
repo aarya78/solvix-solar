@@ -809,7 +809,7 @@ function ToolButton({
   small?: boolean
 }) {
   const className = cn(
-    'inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] font-display font-semibold no-underline transition-colors',
+    'inline-flex cursor-pointer items-center gap-2 rounded-lg border-[1.5px] font-display font-semibold no-underline transition-colors',
     small ? 'px-3 py-1.5 text-[13px]' : 'px-4 py-2.5 text-sm',
     primary
       ? 'border-blue bg-blue text-white hover:bg-blue-dark'
