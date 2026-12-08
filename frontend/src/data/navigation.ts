@@ -1,4 +1,4 @@
-﻿export type MegaLink = {
+export type MegaLink = {
   label: string
   href: string
   hint: string
@@ -38,7 +38,7 @@ export const MEGA_MENUS: MegaMenu[] = [
       { label: 'Impact', href: '#impact', hint: 'Households, megawatts, clients' },
       { label: 'Customers Served', href: '#clients', hint: 'Businesses that trust us' },
       { label: 'Careers', href: '#careers', hint: "Build India's energy future" },
-      { label: 'Investors & Partners', href: '#investors', hint: 'Request a meeting' },
+      { label: 'Investors & Partners', href: '/investors', hint: 'Request a meeting' },
     ],
   },
   {
@@ -99,9 +99,10 @@ export const MEGA_MENUS: MegaMenu[] = [
 ]
 
 export const NAV_LINKS: NavItem[] = [
-  { label: 'Services', href: '#service-request' },
-  { label: 'Investors', href: '#investors' },
+  { label: 'Services', href: '/services' },
+  { label: 'Investors', href: '/investors' },
   { label: 'Careers', href: '#careers' },
+  { label: 'Recent Updates', href: '/news' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -110,14 +111,14 @@ export const MOBILE_LINKS: NavItem[] = [
   { label: 'About Us', href: '#about' },
   { label: 'Businesses', href: '#businesses' },
   { label: 'Sustainability', href: '#impact' },
-  { label: 'Request a Service', href: '#service-request' },
+  { label: 'Request a Service', href: '/services' },
   { label: 'Energy of Tomorrow', href: '#future' },
   { label: 'Solar & BESS Calculator', href: '/tools' },
   { label: 'Panel Designer free trial', href: '/tools?tab=panel-designer' },
   { label: 'Our Energy Journey', href: '#film' },
   { label: 'Research', href: '#research' },
   { label: 'Recent Updates', href: '#updates' },
-  { label: 'Investors & Partners', href: '#investors' },
+  { label: 'Investors & Partners', href: '/investors' },
   { label: 'Careers', href: '#careers' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -129,4 +130,5 @@ export const CONTACT = {
   phoneSecondary: '+91 83497 02904',
   email: 'info@solvixgroup.in',
   address: ['Bhilai', 'District Durg, Chhattisgarh 491001'],
+  mapsUrl: 'https://maps.app.goo.gl/SxoQy4LNZW7aSWAb9',
 } as const

@@ -392,7 +392,7 @@ export function HeroSection() {
   return (
     <section
       ref={root} tabIndex={0}
-      className={cn('relative isolate h-[calc(100dvh-77px)] min-h-[560px] w-full touch-pan-y overflow-hidden bg-navy-900 text-white', FOCUS)}
+      className={cn('relative isolate h-dvh min-h-[560px] w-full touch-pan-y overflow-hidden bg-navy-900 text-white', FOCUS)}
       aria-roledescription="carousel" aria-label={cmsValue("home.hero", "aria_label_Solvix_Group_highlights", "Solvix Group highlights")} aria-busy={isAnimating}
       data-active-slide={activeIndex + 1}
       onKeyDown={(event) => {
@@ -458,7 +458,7 @@ export function HeroSection() {
           aria-hidden={index !== activeIndex} inert={index !== activeIndex}
           className="pointer-events-none absolute inset-0 z-20" style={{ opacity: index === 0 ? 1 : 0 }}
         >
-          <div className="wrap flex h-full flex-col justify-center pt-4 pb-48 md:pb-24">
+          <div className="wrap flex h-full flex-col justify-center pt-20 pb-48 md:pb-24">
             <div className="pointer-events-auto w-full md:max-w-[56%] lg:max-w-[58%]">
               <p data-detail className="mb-4 font-display text-xs font-semibold tracking-[0.2em] text-gold uppercase md:text-sm">{slide.eyebrow}</p>
               <h1 data-headline-parallax className="font-display text-[clamp(30px,8.7vw,76px)] leading-[1.06] font-light tracking-[-0.025em] text-white md:text-[clamp(40px,5.4vw,76px)]">
@@ -467,7 +467,7 @@ export function HeroSection() {
               </h1>
               <p data-detail className="mt-4 max-w-[45ch] text-sm leading-relaxed text-white/90 md:text-base lg:text-lg">{slide.body}</p>
               <div data-detail className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 md:mt-8">
-                <Button asChild className={cn('rounded-full bg-white px-6 py-6 text-sm text-navy-900 hover:bg-white/90 md:text-[15px]', FOCUS)}>
+                <Button asChild className={cn('rounded-lg bg-white px-6 py-6 text-sm text-navy-900 hover:bg-white/90 md:text-[15px]', FOCUS)}>
                   <a href={slide.cta.href}>{slide.cta.label}</a>
                 </Button>
                 {slide.secondary && <a href={slide.secondary.href} className={cn('group inline-flex items-center gap-2 rounded-full font-display text-sm font-semibold text-white no-underline md:gap-3 md:text-[15px]', FOCUS)}>

@@ -138,7 +138,7 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
             variant="outline"
             type="button"
             onClick={() => onChange([{ ...EXAMPLE_FEEDER }])}
-            className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-4 py-2 font-display text-sm font-semibold text-ink transition-colors hover:border-ink"
+            className="cursor-pointer rounded-lg border-[1.5px] border-line bg-white px-4 py-2 font-display text-sm font-semibold text-ink transition-colors hover:border-ink"
           >
             {cmsValue("designer.feederRows", "text_Use_this_example", "Use this example")}</Button>
         </div>
@@ -149,7 +149,7 @@ export function FeederRows({ feeders, lang, onChange }: Props) {
           variant="outline"
           type="button"
           onClick={add}
-          className="cursor-pointer rounded-full border-[1.5px] border-line bg-white px-4 py-2 font-display text-sm font-semibold text-ink transition-colors hover:border-ink"
+          className="cursor-pointer rounded-lg border-[1.5px] border-line bg-white px-4 py-2 font-display text-sm font-semibold text-ink transition-colors hover:border-ink"
         >
           {cmsValue("designer.feederRows", "text_Add_feeder", "+ Add feeder")}</Button>
       </div>

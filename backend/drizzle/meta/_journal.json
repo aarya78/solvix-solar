@@ -78,6 +78,13 @@
       "when": 1796567696416,
       "tag": "0010_lead_schedule_closed_skipped",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796714196472,
+      "tag": "0011_news_articles",
+      "breakpoints": true
     }
   ]
 }

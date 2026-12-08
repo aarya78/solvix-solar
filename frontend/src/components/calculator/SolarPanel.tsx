@@ -145,7 +145,7 @@ export function SolarPanel() {
           {cmsValue("tools.solar", "text_Include_recommended_battery_storage_BESS", "Include recommended battery storage (BESS)")}</label>
 
         <SubmitCalculation busy={submission.busy} error={submission.error} canRetry={submission.canRetry} onSubmit={() => void submission.submit()} />
-        {r && <Button asChild className="rounded-full px-6 py-6 text-[15px]">
+        {r && <Button asChild className="rounded-lg px-6 py-6 text-[15px]">
           <a href={whatsapp} target="_blank" rel="noopener noreferrer">
             {cmsValue("tools.solar", "text_Book_a_free_site_survey", "Book a free site survey")}</a>
         </Button>}

@@ -87,6 +87,8 @@ export function ImpactSection() {
             key={item.tag}
             className="grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-2"
             stagger={0.15}
+            x={-120}
+            y={0}
           >
             {/* Alternate sides so the eye zig-zags down the column. */}
             <div

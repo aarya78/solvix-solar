@@ -188,7 +188,7 @@ export function BusinessesSection() {
           </ul>
 
           <div data-copy className="mt-auto flex flex-col items-start gap-4">
-            <Button asChild className="rounded-full px-6 py-6 text-[15px]">
+            <Button asChild className="rounded-lg px-6 py-6 text-[15px]">
               <a
                 href={`${cmsBlock("contact.details", CONTACT).whatsappUrl}?text=${encodeURIComponent(
                   cmsTemplate("home.businesses", "template_Hi_Solvix_I_would_like", "Hi Solvix, I would like to know more about {0}.", [vertical.name]),

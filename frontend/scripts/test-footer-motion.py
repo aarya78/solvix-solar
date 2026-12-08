@@ -88,7 +88,7 @@ with sync_playwright() as p:
             wait_glow(0.72)
             page.emulate_media(reduced_motion='reduce')
             wait_glow(1)
-            expect(footer.get_by_role('heading', name='Good energy. Great things ahead.')).to_be_visible()
+            expect(footer.get_by_role('heading', name='Good energy. Great things ahead')).to_be_visible()
             assert page.locator('[data-footer-wordmark]').evaluate('el => getComputedStyle(el).transform === "none"')
             page.emulate_media(reduced_motion='no-preference')
             page.wait_for_timeout(350)

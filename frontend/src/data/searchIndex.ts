@@ -89,7 +89,7 @@ export function getSEARCH_INDEX(): SearchEntry[] { return [
   {
     title: "Request a Service",
     hint: "Book a visit",
-    href: '#service-request',
+    href: '/services',
     keywords: 'book service request complaint repair visit urgent emergency',
   },
   {
@@ -137,7 +137,7 @@ export function getSEARCH_INDEX(): SearchEntry[] { return [
   {
     title: "Investors & Partners",
     hint: "Request a meeting",
-    href: '#investors',
+    href: '/investors',
     keywords: 'investor partner dealer channel psu government funding equity meeting',
   },
   {

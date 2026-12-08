@@ -15,12 +15,14 @@ import { createPublicMediaRouter } from './cms/media.js'
 import { createSiteRouter, siteDist } from './cms/site.js'
 import { createAdminRouter } from './admin/router.js'
 import { createTrackingRouter } from './tracking/router.js'
+import { createArticlesRouter } from './articles/router.js'
+import { articleStore, type ArticleStore } from './articles/store.js'
 import { trackingStore, type TrackingStore } from './tracking/store.js'
 import { visitorHooks } from './tracking/hooks.js'
 import { adminStore, type AdminStore } from './admin/store.js'
 import path from 'node:path'
 
-export function createApp(store: SubmissionStore = submissionStore, content: PublicContentStore = publicContentStore, account: AccountStore = accountStore, admin: AdminStore = adminStore, tracking: TrackingStore = trackingStore) {
+export function createApp(store: SubmissionStore = submissionStore, content: PublicContentStore = publicContentStore, account: AccountStore = accountStore, admin: AdminStore = adminStore, tracking: TrackingStore = trackingStore, articles: ArticleStore = articleStore) {
   const hooks = visitorHooks(tracking)
   const app = express()
 
@@ -50,7 +52,8 @@ export function createApp(store: SubmissionStore = submissionStore, content: Pub
   app.use('/api', createFormsRouter(store, 10, hooks))
   app.use('/api/account', createAccountRouter(account, hooks))
   app.use('/api/tracking', createTrackingRouter(tracking))
-  app.use('/api/admin', createAdminRouter(admin))
+  app.use('/api/articles', createArticlesRouter(articles))
+  app.use('/api/admin', createAdminRouter(admin, undefined, undefined, undefined, articles))
   app.use('/api/panel-jobs', createPanelsRouter(() => content.publishedPanels()))
   app.use('/api/cms', createCmsRouter(content))
   app.use('/api/media', createPublicMediaRouter(content.media))

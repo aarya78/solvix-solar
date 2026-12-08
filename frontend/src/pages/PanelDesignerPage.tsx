@@ -99,7 +99,7 @@ function Pill({
       aria-selected={selected}
       onClick={onClick}
       className={cn(
-        'min-h-[38px] cursor-pointer rounded-full border-[1.5px] px-3.5 py-1.5 font-display text-[13px] font-semibold transition-colors',
+        'min-h-[38px] cursor-pointer rounded-lg border-[1.5px] px-3.5 py-1.5 font-display text-[13px] font-semibold transition-colors',
         selected
           ? 'border-ink bg-ink text-white'
           : 'border-line bg-white text-ink hover:border-ink',
@@ -124,7 +124,7 @@ function GhostButton({
       type="button"
       onClick={onClick}
       className={cn(
-        'inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-4 py-2 font-display text-sm font-semibold transition-colors',
+        'inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border-[1.5px] px-4 py-2 font-display text-sm font-semibold transition-colors',
         primary
           ? 'border-blue bg-blue text-white hover:bg-blue-dark'
           : 'border-line bg-white text-ink hover:border-ink',
@@ -429,12 +429,12 @@ export default function PanelDesignerPage() {
             {cmsValue("panelDesigner.page", "text_PRO", "PRO")}</span>
           <button
             type="button"
-            className="min-h-9 cursor-pointer rounded-full border-[1.5px] border-white/30 px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-white/10"
+            className="min-h-9 cursor-pointer rounded-lg border-[1.5px] border-white/30 px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-white/10"
           >
             {cmsValue("panelDesigner.page", "text_Users", "Users")}</button>
           <Link
             to={cmsValue("panelDesigner.page", "to_copy", "/")}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border-[1.5px] border-white/30 px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-white/10"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border-[1.5px] border-white/30 px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-white/10"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             {cmsValue("panelDesigner.page", "text_Back_to_site", "Back to site")}</Link>

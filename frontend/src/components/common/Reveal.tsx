@@ -13,6 +13,8 @@ type Props = {
   stagger?: number
   /** Distance in px the element travels upward as it fades in. */
   y?: number
+  /** Distance in px the element travels in from the side as it fades in. */
+  x?: number
 }
 
 /**
@@ -29,6 +31,7 @@ export function Reveal({
   delay = 0,
   stagger,
   y = 24,
+  x = 0,
 }: Props) {
   const ref = useRef<HTMLElement>(null)
 
@@ -40,6 +43,7 @@ export function Reveal({
       if (Array.isArray(targets) && targets.length === 0) return
 
       gsap.from(targets, {
+        x,
         y,
         opacity: 0,
         duration: 0.8,

@@ -41,7 +41,7 @@ export function ProUpgrade() {
 
         <Button
           asChild
-          className="rounded-full bg-white px-6 py-6 text-[15px] text-ink hover:bg-[#EAF1FB]"
+          className="rounded-lg bg-white px-6 py-6 text-[15px] text-ink hover:bg-[#EAF1FB]"
         >
           <Link to={cmsValue("designer.proUpgrade", "to_subscription", "/subscription")}>{cmsValue("designer.proUpgrade", "text_View_Premium", "View Premium")}</Link>
         </Button>
