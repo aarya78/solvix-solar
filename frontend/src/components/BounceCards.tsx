@@ -406,7 +406,7 @@ export default function BounceCards({
         >
           {card.src && <CmsImage className={IMG} src={card.src} alt={card.alt} draggable={false} loading="lazy" />}
           {card.label && (
-            <span data-bounce-caption aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2545]/95 via-[#0B2545]/70 to-transparent px-3 pt-8 pb-3 text-left font-display text-xs leading-snug font-semibold text-white opacity-0 transition-opacity duration-200 group-data-[active]:opacity-100 sm:px-4 sm:pb-4 sm:text-sm">
+            <span data-bounce-caption aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041C46]/95 via-[#041C46]/70 to-transparent px-3 pt-8 pb-3 text-left font-display text-xs leading-snug font-semibold text-white opacity-0 transition-opacity duration-200 group-data-[active]:opacity-100 sm:px-4 sm:pb-4 sm:text-sm">
               {card.label}
             </span>
           )}

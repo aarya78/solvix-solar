@@ -85,7 +85,7 @@ export function ServicesSection() {
             key={id}
             className="flex flex-col gap-3 rounded-lg border border-line bg-white px-7.5 py-8.5 transition-[box-shadow,border-color] duration-250 hover:border-transparent hover:shadow-[0_18px_40px_rgba(10,27,51,0.08)]"
           >
-            <span className="grid size-12 place-items-center rounded-full bg-[#EEF4FC]">
+            <span className="grid size-12 place-items-center rounded-full bg-[#EAF2FF]">
               <Icon className="size-6 text-blue" strokeWidth={1.8} aria-hidden="true" />
             </span>
 

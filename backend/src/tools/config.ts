@@ -599,6 +599,50 @@ export const privatePanelSettings = {
   ],
   notes: "Internal defaults. Never sent to the public website.",
 };
+/* Panel Designer (public page) formula numbers and default rates.
+   The page's calculation is fixed in code; these numbers are what the admin
+   can change, and the page reads them from the published CMS block. */
+export const panelDesignerConfig = {
+  schemaVersion: 1,
+  parameters: {
+    steelDensity: 7.85,
+    busbarDensityAl: 0.8,
+    busbarDensityCu: 1.6,
+    busbarWeightFactorAl: 2.7,
+    busbarWeightFactorCu: 8.9,
+    busbarPhases: 3,
+    wireLengthPerWayM: 2.5,
+    floorBaseCost: 2400,
+    incomerFallbackA: 1000,
+  },
+  incomerRatingsA: [63, 100, 125, 160, 200, 250, 400, 630, 800],
+  rates: {
+    fabRate: 180,
+    paintRate: 90,
+    cncRate: 600,
+    busbarRate: 320,
+    wiringRate: 9,
+    controlRate: 400,
+    accessoriesRate: 1200,
+    labourRate: 1800,
+    testingRate: 300,
+    switchgearRate: 0,
+    switchgearMarginPct: 2.5,
+    profitPct: 20,
+    gstPct: 18,
+  },
+  formulaNotes: {
+    sheetArea: "Sheet area (m²) = (2·H·D + 2·W·D + H·W) / 1e6 × wastage",
+    steelWeight: "Steel (kg) = area (m²) × thickness (mm) × steelDensity for body, door, plate and gland plate",
+    busbarWeight: "Busbar (kg) = incomer ÷ busbar density ÷ 1000 × W ÷ 1000 × phases × busbar weight factor",
+    fabrication: "Fabrication = steel (kg) × fabRate; paint = area × paintRate",
+    wiring: "Wiring = ways × wire length per way (m) × wiringRate",
+    sellingPrice: "Selling price = cost × (1 + profit %); with GST = selling price × (1 + GST %)",
+    incomer: "Incomer = smallest standard rating in incomerRatingsA at or above the diversified design load, otherwise incomerFallbackA",
+  },
+  notes: "Panel Designer page formulas. Changes take effect after this block is published.",
+};
+
 export const toolDefaults = {
   solar: solarConfig,
   wind: windConfig,
@@ -612,6 +656,7 @@ export type WindConfig = typeof windConfig;
 export type BatteryConfig = typeof batteryConfig;
 export type PanelConfig = typeof panelConfig;
 export type AdvancedConfig = typeof advancedConfig;
+export type PanelDesignerConfig = typeof panelDesignerConfig;
 export type ToolConfigs = typeof toolDefaults;
 export const toolKinds = Object.keys(toolDefaults) as ToolKind[];
 export const toolContentDefaults = {
@@ -621,6 +666,7 @@ export const toolContentDefaults = {
   "calculator.panel.config": panelConfig,
   "calculator.panelAdvanced.config": advancedConfig,
   "panel.settings": privatePanelSettings,
+  "calculator.panelDesigner.config": panelDesignerConfig,
 };
 export function renderText(
   text: string | undefined,

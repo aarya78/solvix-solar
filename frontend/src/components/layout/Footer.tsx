@@ -124,7 +124,7 @@ export function Footer() {
               data-footer-reveal
               className="col-span-2 min-w-0 lg:col-span-1 lg:pr-12"
             >
-              <h2 className="max-w-[16ch] font-display text-[clamp(32px,3vw,46px)] leading-[1.06] font-semibold tracking-[-0.035em] text-[#FFF6EC]">
+              <h2 className="max-w-[16ch] font-display text-[clamp(32px,3vw,46px)] leading-[1.06] font-semibold tracking-[-0.035em] text-[#FFF6E0]">
                 {cmsValue("footer.content", "text_Good_energy", "Good energy")}
                 <br />
                 {cmsValue(
@@ -142,7 +142,7 @@ export function Footer() {
               </p>
               <Button
                 asChild
-                className="mt-4 h-auto max-w-full justify-between gap-4 rounded-xl bg-[#FFF4E5] px-4 py-3 text-[#0A1B33] shadow-none hover:bg-white sm:px-5"
+                className="mt-4 h-auto max-w-full justify-between gap-4 rounded-xl bg-[#FFF6E0] px-4 py-3 text-[#041C46] shadow-none hover:bg-white sm:px-5"
               >
                 <a
                   href={`mailto:${cmsBlock("contact.details", CONTACT).email}`}
@@ -214,7 +214,7 @@ export function Footer() {
                   [col.heading.toLowerCase()],
                 )}
               >
-                <h3 className="mb-3 font-display text-base font-semibold text-[#FFF6EC]">
+                <h3 className="mb-3 font-display text-base font-semibold text-[#FFF6E0]">
                   {col.heading}
                 </h3>
                 <ul className="space-y-1">
@@ -222,7 +222,7 @@ export function Footer() {
                     <li key={link.label}>
                       <a
                         href={homeHref(link.href)}
-                        className="inline-flex min-h-11 items-center text-[#ACB9CB] no-underline underline-offset-4 transition-colors hover:text-[#FFF6EC] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD29A] sm:min-h-10"
+                        className="inline-flex min-h-11 items-center text-[#ACB9CB] no-underline underline-offset-4 transition-colors hover:text-[#FFF6E0] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD29A] sm:min-h-10"
                       >
                         {link.label}
                       </a>
@@ -255,7 +255,7 @@ export function Footer() {
             >
               <Link
                 to="/privacy"
-                className="inline-flex min-h-10 items-center underline-offset-4 hover:text-[#FFF6EC] hover:underline"
+                className="inline-flex min-h-10 items-center underline-offset-4 hover:text-[#FFF6E0] hover:underline"
               >
                 Privacy policy
               </Link>
@@ -264,7 +264,7 @@ export function Footer() {
                 onClick={() =>
                   window.dispatchEvent(new Event(consentSettingsEvent))
                 }
-                className="inline-flex min-h-10 items-center underline-offset-4 hover:text-[#FFF6EC] hover:underline"
+                className="inline-flex min-h-10 items-center underline-offset-4 hover:text-[#FFF6E0] hover:underline"
               >
                 Privacy &amp; tracking
               </button>
@@ -272,7 +272,7 @@ export function Footer() {
             <Button
               asChild
               variant="ghost"
-              className="gap-2 rounded-lg text-[#FFF6EC] hover:bg-white/10 hover:text-white"
+              className="gap-2 rounded-lg text-[#FFF6E0] hover:bg-white/10 hover:text-white"
             >
               <a href={cmsValue("footer.content", "href_top", "#top")}>
                 {cmsValue("footer.content", "text_Back_to_top", "Back to top")}
@@ -290,7 +290,7 @@ export function Footer() {
           <div
             data-footer-glow
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[-25%] bottom-[-48%] h-[270%] origin-bottom blur-[32px] [background:radial-gradient(ellipse_at_50%_100%,#FFE0A0_0%,#F2A007_25%,#E65C0B_43%,rgba(230,92,11,0.16)_62%,transparent_78%)]"
+            className="pointer-events-none absolute inset-x-[-25%] bottom-[-48%] h-[270%] origin-bottom blur-[32px] [background:radial-gradient(ellipse_at_50%_100%,#FFE0A0_0%,#F59E0B_25%,#E65C0B_43%,rgba(230,92,11,0.16)_62%,transparent_78%)]"
           />
           <div className="wrap relative w-full">
             <a
@@ -300,7 +300,7 @@ export function Footer() {
                 "aria_label_Solvix_Group_back_to_top",
                 "Solvix Group — back to top",
               )}
-              className="mx-auto block aspect-[1200/210] w-[90%] overflow-hidden rounded-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#FFF6EC]"
+              className="mx-auto block aspect-[1200/210] w-[90%] overflow-hidden rounded-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#FFF6E0]"
             >
               <svg
                 data-footer-wordmark
@@ -314,7 +314,7 @@ export function Footer() {
                   textAnchor="middle"
                   textLength="1180"
                   lengthAdjust="spacingAndGlyphs"
-                  className="fill-[#FFF6EC] font-display text-[300px] font-extrabold tracking-[-18px]"
+                  className="fill-[#FFF6E0] font-display text-[300px] font-extrabold tracking-[-18px]"
                 >
                   {cmsValue("footer.content", "text_SOLVIX", "SOLVIX")}
                 </text>

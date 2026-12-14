@@ -35,7 +35,7 @@ export function Segmented<T extends string>({
             className={cn(
               'min-w-[120px] flex-1 cursor-pointer rounded-lg border-[1.5px] p-3 font-display text-[15px] font-semibold transition-colors',
               value === o.value
-                ? 'border-blue bg-[#EEF4FC] text-blue'
+                ? 'border-blue bg-[#EAF2FF] text-blue'
                 : 'border-line bg-white text-body hover:border-ink',
             )}
           >

@@ -82,14 +82,14 @@ const sections: { title: string; body: string[] }[] = [
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-[860px] px-5 pt-28 pb-12 text-[#0A1B33]">
+    <main className="mx-auto max-w-[860px] px-5 pt-28 pb-12 text-[#041C46]">
       <Header />
-      <div role="note" className="mb-8 rounded-xl border border-[#F2A007] bg-[#FFF4E5] p-4 text-sm text-[#7A4A00]">
+      <div role="note" className="mb-8 rounded-xl border border-[#F59E0B] bg-[#FFF6E0] p-4 text-sm text-[#7A4A00]">
         <p className="font-semibold">DRAFT for review. Not yet published.</p>
         <p className="mt-1">Items in [square brackets] must be completed. This draft is not legal advice and must be checked by counsel against the Digital Personal Data Protection Act, 2023 and its rules before publication.</p>
       </div>
       <h1 className="font-display text-[clamp(30px,4vw,44px)] font-semibold tracking-tight">Privacy policy</h1>
-      <p className="mt-2 text-sm text-[#5B6B82]">Policy version draft-2026-12. Applies to solvixgroup website visitors, customers and people who send us requests.</p>
+      <p className="mt-2 text-sm text-[#566178]">Policy version draft-2026-12. Applies to solvixgroup website visitors, customers and people who send us requests.</p>
 
       <div className="mt-8 flex flex-col gap-8">
         {sections.map((section) => (
@@ -105,12 +105,12 @@ export default function PrivacyPage() {
       <div className="mt-10 flex flex-wrap gap-4 text-sm">
         <button
           type="button"
-          className="font-medium text-[#1F6FD1] underline-offset-4 hover:underline"
+          className="font-medium text-[#0B5ED7] underline-offset-4 hover:underline"
           onClick={() => window.dispatchEvent(new Event(consentSettingsEvent))}
         >
           Privacy &amp; tracking settings
         </button>
-        <Link to="/" className="font-medium text-[#1F6FD1] underline-offset-4 hover:underline">Back to home</Link>
+        <Link to="/" className="font-medium text-[#0B5ED7] underline-offset-4 hover:underline">Back to home</Link>
       </div>
     </main>
   )

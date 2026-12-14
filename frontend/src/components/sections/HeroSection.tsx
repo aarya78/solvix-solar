@@ -20,7 +20,6 @@ const TINT = 0.3
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy-900'
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 export function HeroSection() {
   const reducedMotion = useReducedMotion()
@@ -41,10 +40,8 @@ export function HeroSection() {
     const contents = Array.from(element.querySelectorAll<HTMLElement>('[data-content]'))
     const words = Array.from(element.querySelectorAll<HTMLElement>('[data-word]'))
     const roll = element.querySelector<HTMLElement>('[data-roll]')
-    const marker = element.querySelector<HTMLElement>('[data-marker]')
     const progress = element.querySelector<HTMLElement>('[data-progress]')
     const steps = count - 1
-    const focusOf = (i: number) => slides[i]?.focus ?? [50, 50]
     let rest = -1
 
     const paint = () => {
@@ -106,12 +103,6 @@ export function HeroSection() {
 
       if (roll) roll.style.transform = `translate3d(0, ${-t}em, 0)`
       if (progress) progress.style.transform = `scaleY(${p})`
-      if (marker) {
-        const [ax, ay] = focusOf(idx)
-        const [bx, by] = focusOf(to)
-        marker.style.left = `${lerp(ax, bx, mix)}%`
-        marker.style.top = `${lerp(ay, by, mix)}%`
-      }
 
       const current = mix < 0.5 ? idx : to
       if (current !== rest) {
@@ -166,11 +157,6 @@ export function HeroSection() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-3 bg-gold mix-blend-color" style={{ opacity: TINT }} />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-navy-900/40 md:bg-navy-900/30" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-navy-900/90 via-navy-900/50 to-transparent" />
-
-        <div aria-hidden="true" data-marker className="pointer-events-none absolute z-25 hidden size-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold md:block">
-          <span className="absolute inset-x-0 top-1/2 h-px bg-gold" />
-          <span className="absolute inset-y-0 left-1/2 w-px bg-gold" />
-        </div>
 
         {slides.map((slide, index) => {
           const plain = slide.heading[0].split(' ').filter(Boolean).map((text) => ({ text, bold: false }))

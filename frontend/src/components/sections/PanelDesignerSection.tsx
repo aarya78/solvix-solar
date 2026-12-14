@@ -325,7 +325,7 @@ export function PanelDesignerSection() {
 
         {/* getting started checklist */}
         {!allDone && (
-          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-[#C9D6E8] bg-[#FAFCFF] px-3.5 py-3 text-[13.5px] text-sub">
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-[#C9D6E8] bg-[#F4F8FD] px-3.5 py-3 text-[13.5px] text-sub">
             <b className="mr-1 font-display text-ink">{cmsValue("home.panelDesigner", "text_Getting_started", "Getting started")}</b>
             {checklist.map((c) => (
               <span
@@ -333,14 +333,14 @@ export function PanelDesignerSection() {
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1',
                   c.done
-                    ? 'border-[#BFE5CD] bg-[#EFFAF3] text-[#14532D]'
+                    ? 'border-[#BFE5CD] bg-[#EDF7EA] text-[#14532D]'
                     : 'border-line bg-white',
                 )}
               >
                 <i
                   className={cn(
                     'size-2 rounded-full border-[1.5px]',
-                    c.done ? 'border-[#2E9D5B] bg-[#2E9D5B]' : 'border-[#A9B8CD]',
+                    c.done ? 'border-[#2E7D1E] bg-[#2E7D1E]' : 'border-[#A9B8CD]',
                   )}
                   aria-hidden="true"
                 />
@@ -714,7 +714,7 @@ export function PanelDesignerSection() {
             id="pd-summary"
             readOnly
             value={summary}
-            className="min-h-[220px] w-full resize-y rounded-lg border-[1.5px] border-line bg-[#FAFCFF] px-3.5 py-3 font-mono text-sm leading-[1.55] text-body"
+            className="min-h-[220px] w-full resize-y rounded-lg border-[1.5px] border-line bg-[#F4F8FD] px-3.5 py-3 font-mono text-sm leading-[1.55] text-body"
           />
           <div className="mt-3 flex flex-wrap items-center gap-2.5">
             <ToolButton primary onClick={copySummary}>

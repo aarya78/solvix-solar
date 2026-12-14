@@ -1,5 +1,6 @@
 import { cmsValue, cmsTemplate } from "@/lib/cms";
 import {
+  ArrowUpRight,
   ChevronDown,
   LayoutGrid,
   LogOut,
@@ -51,7 +52,7 @@ export function AccountMenu() {
             [user.displayName],
           )}
           disabled={logout.isPending}
-          className="flex max-w-[132px] shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-line bg-white py-1.5 pr-2 pl-1.5 text-ink transition-colors hover:border-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue sm:max-w-[200px]"
+          className="flex max-w-[132px] shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-transparent py-1.5 pr-2 pl-1.5 text-ink transition-colors hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue sm:max-w-[200px]"
         >
           <span
             aria-hidden="true"
@@ -74,15 +75,16 @@ export function AccountMenu() {
       <DropdownMenuContent
         align="end"
         sideOffset={10}
-        className="w-48 rounded-xl border-line p-2"
+        className="w-56 rounded-[18px] border border-ink/[0.07] bg-[#f4f4f6]/90 p-2 shadow-[0_24px_48px_-24px_rgba(24,24,27,0.3),0_6px_16px_-10px_rgba(24,24,27,0.16)] backdrop-blur-xl"
       >
-        <DropdownMenuItem asChild className="cursor-pointer rounded-lg py-2.5">
+        <DropdownMenuItem asChild className="cursor-pointer rounded-[10px] py-2 text-sm font-medium text-ink focus:bg-ink/5 focus:text-ink">
           <Link to={cmsValue("account.accountMenu", "to_account", "/account")}>
             <UserRound aria-hidden="true" />
             {cmsValue("account.accountMenu", "text_My_account", "My account")}
+            <ArrowUpRight aria-hidden="true" className="ml-auto" />
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className="cursor-pointer rounded-lg py-2.5">
+        <DropdownMenuItem asChild className="cursor-pointer rounded-[10px] py-2 text-sm font-medium text-ink focus:bg-ink/5 focus:text-ink">
           <Link to={cmsValue("account.accountMenu", "to_tools", "/tools")}>
             <LayoutGrid aria-hidden="true" />
             {cmsValue(
@@ -90,12 +92,13 @@ export function AccountMenu() {
               "text_Engineering_tools",
               "Engineering tools",
             )}
+            <ArrowUpRight aria-hidden="true" className="ml-auto" />
           </Link>
         </DropdownMenuItem>
         {canUsePanelDesigner(user) && (
           <DropdownMenuItem
             asChild
-            className="cursor-pointer rounded-lg py-2.5"
+            className="cursor-pointer rounded-[10px] py-2 text-sm font-medium text-ink focus:bg-ink/5 focus:text-ink"
           >
             <Link
               to={cmsValue(
@@ -110,14 +113,15 @@ export function AccountMenu() {
                 "text_Panel_designer",
                 "Panel designer",
               )}
+              <ArrowUpRight aria-hidden="true" className="ml-auto" />
             </Link>
           </DropdownMenuItem>
         )}
-        <DropdownMenuSeparator className="bg-line" />
+        <DropdownMenuSeparator className="bg-ink/10" />
         <DropdownMenuItem
           variant="destructive"
           disabled={logout.isPending}
-          className="cursor-pointer rounded-lg py-2.5"
+          className="cursor-pointer rounded-[10px] py-2 text-sm font-medium text-ink focus:bg-ink/5 focus:text-ink"
           onSelect={() =>
             logout.mutate(undefined, {
               onError: () =>

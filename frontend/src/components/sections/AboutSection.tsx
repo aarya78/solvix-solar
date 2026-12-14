@@ -157,7 +157,7 @@ export function AboutSection() {
       ref={sectionRef}
       id="about"
       aria-labelledby="founder-title"
-      className="relative isolate scroll-mt-[76px] overflow-clip bg-[#EEF5FC] text-ink"
+      className="relative isolate scroll-mt-[76px] overflow-clip bg-navy text-white"
     >
       <div ref={sceneRef} data-founder-scene className="relative">
         <div
@@ -165,10 +165,6 @@ export function AboutSection() {
           data-founder-stage
           className="relative isolate overflow-hidden px-6 py-16 sm:px-10 sm:py-20"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(ellipse_at_50%_100%,rgba(242,160,7,0.32),transparent_65%)]"
-          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-10 -z-10 blur-[20px]"
@@ -181,16 +177,16 @@ export function AboutSection() {
           <div
             data-founder-night
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-ink [clip-path:inset(0%_0%_100%_0%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-navy [clip-path:inset(0%_0%_100%_0%)]"
           />
           <div
             ref={introRef}
             data-founder-intro
-            className="text-center text-ink"
+            className="text-center text-white"
           >
             <h2
               id="founder-title"
-              className="font-display text-[clamp(40px,7vw,96px)] leading-[1.08] font-semibold tracking-[-0.045em] text-current"
+              className="font-display text-[clamp(44px,7vw,96px)] leading-[1.08] font-semibold tracking-[-0.02em] text-current"
             >
               {cmsValue(
                 "home.about",
@@ -202,7 +198,7 @@ export function AboutSection() {
           <div
             ref={quoteRef}
             data-founder-quote
-            className="mt-10 text-ink lg:mt-14"
+            className="mt-10 text-white lg:mt-14"
           >
             <blockquote className="mx-auto max-w-[1060px] rounded-2xl bg-blue px-5 py-8 text-center font-display text-[clamp(26px,3.6vw,54px)] leading-[1.22] font-medium tracking-[-0.025em] text-white lg:rounded-none lg:bg-transparent lg:p-0 lg:text-current">
               {getQUOTE_PARTS().map((part, partIndex) => (
@@ -226,22 +222,22 @@ export function AboutSection() {
       <div
         ref={messageRef}
         data-founder-message
-        className="relative bg-ink px-6 py-12 sm:px-10 sm:py-16"
+        className="relative bg-navy px-6 py-12 sm:px-10 sm:py-16"
       >
         <Card
           ref={letterRef}
           data-founder-letter
-          className="relative mx-auto w-full max-w-[1120px] gap-0 overflow-hidden rounded-2xl border-0 bg-yellow-400/40 p-[4px] shadow-[0_20px_60px_-35px_rgba(10,27,51,0.35)]"
+          className="relative mx-auto w-full max-w-[1120px] gap-0 overflow-hidden rounded-[20px] border-0 bg-sun/40 p-[5px] py-[5px] shadow-[0_20px_60px_-35px_rgba(4,28,70,0.35)]"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 motion-reduce:hidden">
             <MovingBorder duration={8000} rx="16" ry="16">
-              <div className="h-48 w-48 bg-[radial-gradient(#facc15_40%,transparent_70%)]" />
+              <div className="h-48 w-48 bg-[radial-gradient(#F59E0B_40%,transparent_70%)]" />
             </MovingBorder>
           </div>
-          <CardContent className="relative grid gap-7 rounded-[12px] bg-[#F8FBFF] p-6 sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:p-10">
+          <CardContent className="relative grid gap-7 rounded-[15px] bg-[#F7FAFF] p-6 text-navy sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:p-10">
             <p
               data-founder-letter-part
-              className="grid font-display text-[clamp(18px,1.65vw,23px)] leading-[1.65] font-medium text-ink text-justify"
+              className="grid font-display text-[20px] leading-[1.5] font-semibold text-navy lg:text-[25px] text-left"
             >
               <span aria-hidden="true" className="invisible [grid-area:1/1]">{cmsValue("home.about", "paragraphs", PARAGRAPHS)[0]}</span>
               <TextType
@@ -251,14 +247,14 @@ export function AboutSection() {
                 typingSpeed={12}
                 loop={false}
                 startOnVisible
-                cursorColor="#facc15"
+                cursorColor="#F59E0B"
                 cursorGlide={false}
               />
             </p>
             <div className="flex flex-col justify-between gap-7">
               <p
                 data-founder-letter-part
-                className="grid text-base leading-[1.8] text-[#415670] sm:text-[17px] text-justify"
+                className="grid text-[16px] leading-[1.8] text-body sm:text-[17px]"
               >
                 <span aria-hidden="true" className="invisible [grid-area:1/1]">{cmsValue("home.about", "paragraphs", PARAGRAPHS)[1]}</span>
                 <TextType
@@ -268,14 +264,14 @@ export function AboutSection() {
                   typingSpeed={12}
                   loop={false}
                   startOnVisible
-                  cursorColor="#facc15"
+                  cursorColor="#F59E0B"
                   cursorGlide={false}
                 />
               </p>
             </div>
             <p
               data-founder-letter-part
-              className="text-center font-display text-lg leading-relaxed font-medium text-ink sm:text-xl lg:col-span-2"
+              className="text-center font-display text-lg leading-relaxed font-semibold text-navy sm:text-xl lg:col-span-2"
             >
               <span className="sr-only">{PROMISE}</span>
               <span aria-hidden="true">
@@ -289,17 +285,17 @@ export function AboutSection() {
                 ))}
               </span>
             </p>
-              <p
-                data-founder-letter-part
-                className="flex items-center gap-3 font-display text-sm font-semibold text-ink sm:text-base"
-              >
-                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-sun" />
-                {cmsValue(
-                  "home.about",
-                  "text_Founder_Solvix_Group",
-                  "Founder, Solvix Group",
-                )}
-              </p>
+            <p
+              data-founder-letter-part
+              className="flex items-center gap-3 font-display text-sm font-semibold text-navy sm:text-base"
+            >
+              <span aria-hidden="true" className="h-px w-8 shrink-0 bg-sun" />
+              {cmsValue(
+                "home.about",
+                "text_Founder_Solvix_Group",
+                "Founder, Solvix Group",
+              )}
+            </p>
           </CardContent>
         </Card>
       </div>

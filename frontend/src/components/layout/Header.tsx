@@ -41,7 +41,7 @@ export function Header() {
       <div className="wrap pointer-events-none absolute inset-x-0 top-2">
         <div data-header-bar className="pointer-events-auto relative flex h-[76px] items-center">
           <CardNav
-                logo={<img src={cmsValue("site.logo", "headerImage", "/assets/logo/logo.png")} alt="" draggable={false} className="logo-flicker" />}
+                logo={<img src={cmsValue("site.logo", "headerImage", "/assets/logo/logo.png")} alt="" draggable={false} />}
                 logoAlt={cmsValue("navigation.labels", "aria_label_Solvix_Group_home", "Solvix Group home")}
                 logoHref={homeHref("#top")}
                 items={menuItems}
