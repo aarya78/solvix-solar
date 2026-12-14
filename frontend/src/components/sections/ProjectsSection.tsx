@@ -37,7 +37,6 @@ export function ProjectsSection() {
   return (
     <Section id="projects" variant="soft">
       <SectionHeading
-        eyebrow={cmsValue("home.projects", "eyebrow_Our_Deliverables", "Our Deliverables")}
         title={[cmsValue("home.projects", "text_Real_work", "Real work, "), cmsValue("home.projects", "text_delivered_on_site", "delivered on site.")]}
         lede={cmsValue("home.projects", "lede_Photos_from_our_own_project", "Photos from our own project sites across Chhattisgarh — solar plants, panels, lighting and power equipment.")}
       />

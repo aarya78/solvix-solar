@@ -37,7 +37,7 @@ export const MEGA_MENUS: MegaMenu[] = [
       { label: "Founder's Message", href: '#about', hint: 'Why Solvix exists' },
       { label: 'Impact', href: '#impact', hint: 'Households, megawatts, clients' },
       { label: 'Customers Served', href: '#clients', hint: 'Businesses that trust us' },
-      { label: 'Careers', href: '#careers', hint: "Build India's energy future" },
+      { label: 'Careers', href: '/careers', hint: "Build India's energy future" },
       { label: 'Investors & Partners', href: '/investors', hint: 'Request a meeting' },
     ],
   },
@@ -101,7 +101,7 @@ export const MEGA_MENUS: MegaMenu[] = [
 export const NAV_LINKS: NavItem[] = [
   { label: 'Services', href: '/services' },
   { label: 'Investors', href: '/investors' },
-  { label: 'Careers', href: '#careers' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Recent Updates', href: '/news' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -119,7 +119,7 @@ export const MOBILE_LINKS: NavItem[] = [
   { label: 'Research', href: '#research' },
   { label: 'Recent Updates', href: '#updates' },
   { label: 'Investors & Partners', href: '/investors' },
-  { label: 'Careers', href: '#careers' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
 ]
 

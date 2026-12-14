@@ -3,7 +3,6 @@ import { Reveal } from '@/components/common/Reveal'
 import { cn } from '@/lib/utils'
 
 type Props = {
-  eyebrow: string
   /** Headline split as [plain, emphasised, plain?] so the bold half stands out. */
   title: [string, string, string?]
   /** Supporting paragraph, shown to the right of the heading on wide screens. */
@@ -18,12 +17,10 @@ type Props = {
 }
 
 /**
- * The heading block that opens every section: small uppercase eyebrow, a large
- * light headline with one emphasised phrase, and an optional lede or link
- * aligned to the baseline on the right.
+ * The heading block that opens every section: a large light headline with one
+ * emphasised phrase, and an optional lede or link aligned to the baseline on the right.
  */
 export function SectionHeading({
-  eyebrow,
   title,
   lede,
   action,
@@ -42,14 +39,6 @@ export function SectionHeading({
       stagger={0.12}
     >
       <div>
-        <p
-          className={cn(
-            'mb-3.5 font-display text-[13px] font-semibold tracking-[0.16em] uppercase',
-            dark ? 'text-amber-ink' : 'text-sub',
-          )}
-        >
-          {eyebrow}
-        </p>
         <h2
           className={cn(
             'text-[clamp(32px,4vw,52px)] leading-[1.12] font-light tracking-[-0.01em]',

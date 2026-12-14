@@ -1,13 +1,15 @@
 import { cmsValue } from '@/lib/cms'
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { animate } from 'motion'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import { ConsentBanner } from './components/layout/ConsentBanner'
 import { PageViewTracker } from './components/layout/PageViewTracker'
+import { ArcRevealHero } from './components/ui/arc-preloader-hero'
 
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
+const CareersPage = lazy(() => import('./pages/CareersPage'))
 const InvestorsPage = lazy(() => import('./pages/InvestorsPage'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
 const NewsPage = lazy(() => import('./pages/NewsPage'))
@@ -37,6 +39,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/news': 'Recent Updates',
   '/services': 'Services',
   '/investors': 'Investors & Partners',
+  '/careers': 'Careers',
   '/contact': 'Contact',
   '/privacy': 'Privacy Policy',
   '/tools': 'Tools',
@@ -50,9 +53,20 @@ function pageTitle(pathname: string) {
   return PAGE_TITLES[pathname] ?? 'Solvix Group'
 }
 
+const INTRO_GREETINGS = [
+  { text: 'Welcome.' },
+  { text: 'to' },
+  { text: 'Solvix Group.' },
+]
+
 export default function App() {
   const location = useLocation()
   const [shown, setShown] = useState(location)
+  const [introOpen, setIntroOpen] = useState(true)
+  // Unmount after the intro's own fade-out, otherwise the page cuts in abruptly.
+  const finishIntro = useCallback(() => {
+    window.setTimeout(() => setIntroOpen(false), 250)
+  }, [])
   const [phase, setPhase] = useState<'idle' | 'reveal'>('idle')
   const curtainRef = useRef<HTMLDivElement>(null)
   const [title, setTitle] = useState('')
@@ -91,6 +105,15 @@ export default function App() {
 
   return (
     <>
+    {introOpen && (
+      <ArcRevealHero
+        greetings={INTRO_GREETINGS}
+        onComplete={finishIntro}
+        className="fixed inset-0 z-[300] min-h-0 bg-transparent [--background:var(--ink)] [--foreground:var(--paper)]"
+        introClassName="bg-white"
+        greetingClassName="font-display font-light text-ink"
+      />
+    )}
     <ScrollToTop />
     <div
       ref={curtainRef}
@@ -110,6 +133,7 @@ export default function App() {
       <Route path="/services" element={<Suspense fallback={<div className="p-8">Loading services…</div>}><ServicesPage /></Suspense>} />
       <Route path="/investors" element={<Suspense fallback={<div className="p-8">Loading investors…</div>}><InvestorsPage /></Suspense>} />
       <Route path="/privacy" element={<Suspense fallback={<div className="p-8">Loading privacy policy…</div>}><PrivacyPage /></Suspense>} />
+      <Route path="/careers" element={<Suspense fallback={<div className="p-8">Loading careers.</div>}><CareersPage /></Suspense>} />
       <Route path="/contact" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_contact", "Loading contact…")}</div>}><ContactPage /></Suspense>} />
       <Route path="/login" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_signin", "Loading sign-in…")}</div>}><LoginPage /></Suspense>} />
       <Route path="/account" element={<Suspense fallback={<div className="p-8">{cmsValue("site.app", "text_Loading_account", "Loading account…")}</div>}><AccountPage /></Suspense>} />

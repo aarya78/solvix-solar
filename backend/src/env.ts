@@ -31,6 +31,14 @@ const schema = z
     MAIL_FROM: z.union([z.email(), z.literal('')]).optional(),
     /** Link to the admin site used in reminder emails, e.g. https://solvixgroup.in */
     PUBLIC_SITE_URL: z.union([z.url(), z.literal('')]).optional(),
+    /** Supabase project URL, used to store uploaded resumes. */
+    SUPABASE_URL: z.union([z.url(), z.literal('')]).optional(),
+    /** Server-only key with access to the resumes bucket. Never expose to the browser. */
+    SUPABASE_SERVICE_ROLE_KEY: z.string().trim().optional(),
+    /** Private Storage bucket that holds uploaded resumes. */
+    SUPABASE_RESUMES_BUCKET: z.string().trim().min(1).default('resumes'),
+    /** Storage bucket for site images. */
+    SUPABASE_IMAGES_BUCKET: z.string().trim().min(1).default('images'),
     /** Runs the reminder check inside the API every 5 minutes. Off by default; use the cron command otherwise. */
     REMINDERS_ENABLED: z.stringbool().default(false),
   })

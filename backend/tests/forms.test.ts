@@ -28,7 +28,7 @@ async function withApi(run: (post: (path: string, data: unknown) => Promise<Resp
     writes.push(data)
     return { ref: data.ref, createdAt: new Date('2026-11-29T12:00:00Z') }
   }
-  const store: SubmissionStore = { service: save, investor: save, enquiry: save }
+  const store: SubmissionStore = { service: save, investor: save, enquiry: save, job: save }
   const server = createApp(store).listen(0, '127.0.0.1')
   await once(server, 'listening')
   const { port } = server.address() as AddressInfo

@@ -79,7 +79,7 @@ export function ContactSection() {
 
   return (
     <Section id="contact" variant="soft">
-      <SectionHeading eyebrow={cmsValue("home.contact", "eyebrow_Contact_Us", "Contact Us")} title={[cmsValue("home.contact", "text_Lets_power", "Let's power "), cmsValue("home.contact", "text_your_tomorrow", "your tomorrow.")]} />
+      <SectionHeading title={[cmsValue("home.contact", "text_Lets_power", "Let's power "), cmsValue("home.contact", "text_your_tomorrow", "your tomorrow.")]} />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <Reveal className="min-w-0">

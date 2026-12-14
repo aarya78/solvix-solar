@@ -3,11 +3,32 @@ import { Link } from 'react-router-dom'
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { BatteryCharging, CircuitBoard, Sun, Wind, Zap } from 'lucide-react'
-import { PricingPlans } from '@/components/account/PricingPlans'
+import { PricingTable } from '@/components/common/PricingTable'
 import { Section } from '@/components/common/Section'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { PREMIUM_FEATURES, PREMIUM_PLANS, formatPrice, getYEARLY_SAVING } from '@/data/pricing'
 import { ScrollTrigger, gsap } from '@/lib/gsap'
+
+function getPlans() {
+  const saving = getYEARLY_SAVING()
+  const features = cmsValue("site.pricing", "premiumFeatures", PREMIUM_FEATURES)
+  return cmsValue("site.pricing", "premiumPlans", PREMIUM_PLANS).map((plan) => {
+    const yearly = plan.id === 'yearly'
+    return {
+      id: plan.id,
+      name: plan.name,
+      description: plan.description,
+      priceLabel: formatPrice(plan.price),
+      period: plan.period,
+      features,
+      cta: cmsValue("account.pricingPlans", "text_Upgrade_Now", "Upgrade Now"),
+      href: cmsValue("account.pricingPlans", "to_paneldesigner", "/panel-designer"),
+      featured: yearly,
+      tag: yearly ? `${cmsValue("account.pricingPlans", "text_Save", "Save ")}${formatPrice(saving)}` : undefined,
+    }
+  })
+}
 
 export function PricingSection() {
   const sceneRef = useRef<HTMLDivElement>(null)
@@ -70,7 +91,13 @@ export function PricingSection() {
           <Button asChild className="h-11 rounded-lg bg-ink px-5 text-white hover:bg-navy"><a href={cmsValue("home.pricing", "href_premiumplans", "#premium-plans")}>{cmsValue("home.pricing", "text_Explore_plans", "Explore plans")}</a></Button>
         </div>
       </div>
-      <div id="premium-plans" className="scroll-mt-24 border-t border-line pt-5"><PricingPlans /></div>
+      <div id="premium-plans" className="scroll-mt-24 border-t border-line pt-5">
+        <PricingTable plans={getPlans()} />
+        <div className="mt-5 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-sub">
+          <Zap className="mt-0.5 size-3.5 shrink-0 text-blue" aria-hidden="true" />
+          <p>{cmsValue("account.pricingPlans", "text_Start_with_20_free_credits", "Start with 20 free credits. Premium features and checkout are coming soon. No payment or automatic subscription is activated today.")}</p>
+        </div>
+      </div>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-line pt-7 text-sub sm:gap-x-12" aria-label={cmsValue("home.pricing", "aria_label_Engineering_disciplines", "Engineering disciplines")}>
         {[{ icon: Sun, label: cmsValue("home.pricing", "label_Solar_energy", "Solar energy") }, { icon: Wind, label: cmsValue("home.pricing", "label_Wind_power", "Wind power") }, { icon: BatteryCharging, label: cmsValue("home.pricing", "label_Energy_storage", "Energy storage") }, { icon: CircuitBoard, label: cmsValue("home.pricing", "label_Electrical_panels", "Electrical panels") }].map(({ icon: Icon, label }) => <span key={label} className="flex items-center gap-2 font-display text-sm font-semibold"><Icon className="size-5 text-ink" aria-hidden="true" />{label}</span>)}
       </div>

@@ -17,7 +17,6 @@ export function CareersSection() {
   return (
     <Section id="careers" variant="soft">
       <SectionHeading
-        eyebrow={cmsValue("home.careers", "eyebrow_Join_Us", "Join Us")}
         title={[cmsValue("home.careers", "text_Build_Indias", "Build India's "), cmsValue("home.careers", "text_cleanenergy_future", "clean-energy future"), cmsValue("home.careers", "text_with_us", " with us.")]}
         action={
           <MoreLink

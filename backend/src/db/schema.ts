@@ -79,6 +79,27 @@ export const serviceRequests = pgTable(
   ],
 );
 
+/** Application form on the Careers page (#roles). The resume file lives in the Supabase `resumes` bucket. */
+export const jobApplications = pgTable(
+  "job_applications",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    ref: varchar("ref", { length: 24 }).notNull().unique(),
+    name: varchar("name", { length: 160 }).notNull(),
+    phone: varchar("phone", { length: 32 }).notNull(),
+    address: text("address").notNull(),
+    resumeName: varchar("resume_name", { length: 200 }).notNull(),
+    resumeType: varchar("resume_type", { length: 8 }).notNull(),
+    resumePath: varchar("resume_path", { length: 300 }).notNull(),
+    sourceUrl: text("source_url"),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("job_applications_created_idx").on(t.createdAt)],
+);
+
 /** "Request a meeting" form in the Investors & Partners section (#investors). */
 export const investorRequests = pgTable(
   "investor_requests",

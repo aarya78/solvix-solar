@@ -111,7 +111,6 @@ export function ServiceRequestForm({
   return (
     <>
       {showHeading && <SectionHeading
-        eyebrow={cmsValue("home.serviceRequest", "eyebrow_Request_a_Service", "Request a Service")}
         title={[cmsValue("home.serviceRequest", "text_Tell_us_what_needs_fixing", "Tell us what needs fixing. "), cmsValue("home.serviceRequest", "text_Well_take_it_from_there", "We'll take it from there.")]}
         lede={cmsValue("home.serviceRequest", "lede_Pick_your_service_and_answer", "Pick your service and answer a few quick questions. We'll save your request with a reference number. You can then share photos or follow up on WhatsApp.")}
       />}

@@ -20,8 +20,6 @@ export function ProUpgrade() {
       className="mt-5.5 grid items-center gap-6 rounded-xl bg-ink p-[clamp(22px,3.4vw,36px)] text-[#C9D5E6] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
     >
       <div>
-        <p className="mb-2 font-display text-[12.5px] font-semibold tracking-[0.16em] text-amber-ink uppercase">
-          {cmsValue("designer.proUpgrade", "text_Solvix_Premium_From_1299month", "Solvix Premium · From ₹1,299/month")}</p>
         <h3 className="mb-3.5 text-[clamp(22px,2.4vw,28px)] font-normal text-white">
           {cmsValue("designer.proUpgrade", "text_More_tools_for_your_next", "More tools for your next panel project.")}</h3>
 

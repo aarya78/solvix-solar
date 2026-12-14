@@ -69,7 +69,6 @@ export function ServicesSection() {
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
           className="mb-0"
-          eyebrow={cmsValue("home.services", "eyebrow_Service_Maintenance", "Service & Maintenance")}
           title={[cmsValue("home.services", "text_We_keep_it", "We keep it "), cmsValue("home.services", "running", "running.")]}
         />
         <Button asChild className="h-auto rounded-lg bg-blue px-5 py-3 font-display text-[15px] font-semibold text-white hover:bg-blue-dark">

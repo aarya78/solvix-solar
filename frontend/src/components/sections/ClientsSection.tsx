@@ -1,4 +1,4 @@
-﻿import { cmsValue } from '@/lib/cms'
+import { cmsValue } from '@/lib/cms'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import LogoLoop, { type LogoLoopItem } from '@/components/LogoLoop'
@@ -27,7 +27,6 @@ export function ClientsSection() {
     <section id="clients" className="flex h-dvh min-h-[560px] w-full scroll-mt-[76px] flex-col overflow-hidden bg-paper">
       <div className="wrap shrink-0 pt-28">
         <SectionHeading
-          eyebrow={cmsValue("home.clients", "eyebrow_Customers_Served", "Customers Served")}
           title={[cmsValue("home.clients", "text_Trusted_by_businesses", "Trusted by businesses "), cmsValue("home.clients", "text_that_matter", "that matter.")]}
         />
       </div>

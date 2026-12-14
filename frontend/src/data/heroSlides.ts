@@ -7,12 +7,15 @@ export type HeroSlide = {
   cta: { label: string; href: string }
   /** Secondary energy journey link, only on the opening slide. */
   secondary?: { label: string; href: string }
+  /** Where the scroll marker rests on this clip, in % from the left and top. */
+  focus?: [number, number]
   video: { mp4: string; webm: string; poster: string }
 }
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'group',
+    focus: [72, 40],
     eyebrow: 'Solvix Group',
     heading: ['Powering tomorrow, ', 'sustainably.'],
     body: 'Solar, wind, battery storage, electrical infrastructure, smart lighting, tyre-recovered materials and industrial automation — engineered in Chhattisgarh, backed by published research.',
@@ -25,6 +28,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'solar',
+    focus: [62, 58],
     eyebrow: 'Solvix Solar',
     heading: ['From rooftop ', 'to megawatt.'],
     body: 'Full solar EPC with PM Surya Ghar subsidy support and lifetime O&M.',
@@ -37,6 +41,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'storage',
+    focus: [40, 62],
     eyebrow: 'Solvix Energy Storage',
     heading: ['Store the sun. ', 'Use it after dark.'],
     body: 'Battery energy storage (BESS) for homes, industry and solar parks — sized with our own battery-cooling research.',
@@ -49,6 +54,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'wind',
+    focus: [30, 42],
     eyebrow: 'Solvix Wind',
     heading: ['Clean power, ', 'day and night.'],
     body: 'Solar–wind hybrid systems with battery storage that replace diesel generators.',
@@ -61,6 +67,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'electronics',
+    focus: [55, 48],
     eyebrow: 'Solvix Electronics',
     heading: ['Lighting up ', 'cities and highways.'],
     body: 'LED and solar street lights, high masts and flood lighting across Chhattisgarh.',

@@ -46,6 +46,22 @@ export const serviceSubmission = z.object({
   }
 })
 
+const MAX_RESUME_BYTES = 3 * 1024 * 1024
+
+export const jobSubmission = z.object({
+  name: common.name,
+  phone,
+  address: z.string().trim().min(1, 'Please enter your address.').max(2000),
+  resumeName: z.string().trim().min(1, 'Please attach your resume.').max(200),
+  resumeType: z.enum(['pdf', 'doc', 'docx']),
+  resumeData: z
+    .string()
+    .regex(/^[A-Za-z0-9+/]+={0,2}$/, 'Please attach your resume again.')
+    .refine((value) => Buffer.byteLength(value, 'base64') <= MAX_RESUME_BYTES, 'Resume must be 3 MB or smaller.'),
+})
+
+export type JobSubmission = z.infer<typeof jobSubmission>
+
 export const investorSubmission = z.object({
   ...common,
   organisation: optionalText(200),

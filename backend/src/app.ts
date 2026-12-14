@@ -34,6 +34,7 @@ export function createApp(store: SubmissionStore = submissionStore, content: Pub
       credentials: true,
     }),
   )
+  app.use('/api/job-applications', express.json({ limit: '4mb' }))
   app.use(express.json({ limit: '32kb' }))
   app.use(express.urlencoded({ extended: false, limit: '32kb' }))
   app.use(morgan(env.isProd ? 'combined' : 'dev'))
