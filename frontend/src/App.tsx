@@ -59,13 +59,30 @@ const INTRO_GREETINGS = [
   { text: 'Solvix Group.' },
 ]
 
+// The welcome intro plays once per browser; after that it is skipped on every reload and visit.
+const INTRO_SEEN_KEY = 'solvix-intro-seen'
+
+function hasSeenIntro() {
+  try {
+    return window.localStorage.getItem(INTRO_SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
 export default function App() {
   const location = useLocation()
   const [shown, setShown] = useState(location)
   // The intro and the route curtain are for the public site only, never the admin panel.
-  const [introOpen, setIntroOpen] = useState(() => !location.pathname.startsWith('/admin'))
+  // Decided before the first render, so a returning visitor never sees the intro flash.
+  const [introOpen, setIntroOpen] = useState(() => !location.pathname.startsWith('/admin') && !hasSeenIntro())
   // Unmount after the intro's own fade-out, otherwise the page cuts in abruptly.
   const finishIntro = useCallback(() => {
+    try {
+      window.localStorage.setItem(INTRO_SEEN_KEY, '1')
+    } catch {
+      /* private mode: the intro may show again next visit */
+    }
     window.setTimeout(() => setIntroOpen(false), 250)
   }, [])
   const [phase, setPhase] = useState<'idle' | 'reveal'>('idle')
