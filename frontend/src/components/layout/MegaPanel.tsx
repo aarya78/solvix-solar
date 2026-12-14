@@ -37,9 +37,6 @@ export function MegaPanel({ menu, open, onNavigate }: Props) {
     >
       <div className="wrap grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
-          <p className="font-display text-[13px] font-semibold tracking-[0.16em] text-sub uppercase">
-            {menu.eyebrow}
-          </p>
           <p className="mt-3.5 font-display text-[26px] leading-[1.25] font-light text-ink">
             {before}
             <b className="font-semibold">{emphasis}</b>

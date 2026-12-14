@@ -1,6 +1,7 @@
 import { cmsValue } from '@/lib/cms'
 import { Picture } from '@/components/common/Picture'
 import { Reveal } from '@/components/common/Reveal'
+import { ScribbleTimeline } from '@/components/common/ScribbleTimeline'
 import { SectionHeading } from '@/components/common/SectionHeading'
 
 function getMILESTONES() { return [
@@ -73,28 +74,13 @@ export function FutureSection() {
 
       <div className="wrap relative">
         <SectionHeading
-          eyebrow={cmsValue("home.future", "eyebrow_Energy_of_Tomorrow", "Energy of Tomorrow")}
           title={[cmsValue("home.future", "text_Where_Indias_energy_is_going", "Where India's energy is going, "), cmsValue("home.future", "text_and_how_we_get_you", "and how we get you there.")]}
           lede={cmsValue("home.future", "lede_Six_shifts_that_will_reshape", "Six shifts that will reshape how India makes, stores and uses power this decade — and what Solvix offers in each.")}
           dark
         />
 
-        {/* National targets, as a horizontal timeline. */}
-        <Reveal
-          className="mb-11 grid grid-cols-2 gap-y-5 border-t border-white/20 lg:grid-cols-4"
-          stagger={0.08}
-        >
-          {cmsValue("home.future", "milestones", getMILESTONES()).map((m) => (
-            <div key={m.year + m.label} className="relative pt-5.5 pr-5">
-              <span
-                className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-sun"
-                aria-hidden="true"
-              />
-              <b className="block font-display text-3xl font-bold text-white">{m.year}</b>
-              <span className="text-[14.5px] text-[#B5C3D8]">{m.label}</span>
-            </div>
-          ))}
-        </Reveal>
+        {/* National targets, drawn as a scribbled line that paints in on scroll. */}
+        <ScribbleTimeline milestones={cmsValue("home.future", "milestones", getMILESTONES())} />
 
         <Reveal className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
           {cmsValue("home.future", "shifts", getSHIFTS()).map((s) => (

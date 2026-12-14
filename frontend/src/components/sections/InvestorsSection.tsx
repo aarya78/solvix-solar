@@ -184,7 +184,6 @@ export function InvestorsSection() {
 
       <div className="wrap relative">
         <SectionHeading
-          eyebrow={cmsValue("home.investors", "eyebrow_Investors_Partnerships", "Investors & Partnerships")}
           title={[cmsValue("home.investors", "text_Grow_with_us", "Grow with us. "), cmsValue("home.investors", "text_Lets_meet", "Let's meet.")]}
           lede={cmsValue("home.investors", "lede_For_investors_strategic_partners_dealers", "For investors, strategic partners, dealers, government and PSU teams, suppliers and research institutions who want to build India's clean-energy future with Solvix.")}
           dark
@@ -192,8 +191,6 @@ export function InvestorsSection() {
 
         <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
           <Reveal stagger={0.1}>
-            <p className="mb-4 font-display text-[13px] font-semibold tracking-[0.16em] text-amber-ink uppercase">
-              {cmsValue("home.investors", "text_Why_Solvix", "Why Solvix")}</p>
             <ul className="grid">
               {cmsValue("home.investors", "why", getWHY()).map((w) => (
                 <li key={w.stat} className="border-b border-white/12 py-3.5">
@@ -203,8 +200,6 @@ export function InvestorsSection() {
               ))}
             </ul>
 
-            <p className="mt-7.5 mb-3.5 font-display text-[13px] font-semibold tracking-[0.16em] text-amber-ink uppercase">
-              {cmsValue("home.investors", "text_Growth_areas", "Growth areas")}</p>
             <div className="flex flex-wrap gap-2">
               {cmsValue("home.investors", "growth", GROWTH).map((g) => (
                 <span
@@ -216,8 +211,6 @@ export function InvestorsSection() {
               ))}
             </div>
 
-            <p className="mt-7.5 mb-3.5 font-display text-[13px] font-semibold tracking-[0.16em] text-amber-ink uppercase">
-              {cmsValue("home.investors", "text_Ways_to_work_with_us", "Ways to work with us")}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {cmsValue("home.investors", "ways", getWAYS()).map((w) => (
                 <div

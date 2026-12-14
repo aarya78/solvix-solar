@@ -79,7 +79,7 @@ function getIMPACTS(): Impact[] {
 export function ImpactSection() {
   return (
     <Section id="impact">
-      <SectionHeading eyebrow={cmsValue("home.impact", "eyebrow_Impact", "Impact")} title={[cmsValue("home.impact", "text_For_a", "For a "), cmsValue("home.impact", "text_sustainable_tomorrow", "sustainable tomorrow.")]} />
+      <SectionHeading title={[cmsValue("home.impact", "text_For_a", "For a "), cmsValue("home.impact", "text_sustainable_tomorrow", "sustainable tomorrow.")]} />
 
       <div className="grid gap-[clamp(48px,6vw,88px)]">
         {getIMPACTS().map((item, i) => (
@@ -102,10 +102,7 @@ export function ImpactSection() {
             </div>
 
             <div>
-              <span className="font-display text-[13px] font-semibold tracking-[0.16em] text-blue uppercase">
-                {item.tag}
-              </span>
-              <p className="mt-1.5 mb-4.5 text-[15px] text-sub">{item.kicker}</p>
+              <p className="mb-4.5 text-[15px] text-sub">{item.kicker}</p>
               <p className="text-[clamp(36px,4.6vw,64px)] leading-[1.05] font-light text-ink">
                 {item.stat}
               </p>

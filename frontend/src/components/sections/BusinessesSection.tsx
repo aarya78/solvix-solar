@@ -85,7 +85,6 @@ export function BusinessesSection() {
   return (
     <Section id="businesses" variant="soft">
       <SectionHeading
-        eyebrow={cmsValue("home.businesses", "eyebrow_Businesses", "Businesses")}
         title={[cmsValue("home.businesses", "text_One_group", "One group. "), cmsValue("home.businesses", "text_Every_part_of_the_energy", "Every part of the energy chain.")]}
         action={<MoreLink href={cmsValue("home.businesses", "href_contact", "/contact")}>{cmsValue("home.businesses", "text_Talk_to_our_team", "Talk to our team")}</MoreLink>}
       />
@@ -156,13 +155,6 @@ export function BusinessesSection() {
         </div>
 
         <div className="flex flex-col gap-3.5 p-[clamp(28px,4vw,48px)]">
-          <p
-            data-copy
-            className="font-display text-[13px] font-semibold tracking-[0.16em] text-sub uppercase"
-          >
-            {vertical.name}
-          </p>
-
           <h3
             data-copy
             className="text-[clamp(26px,2.6vw,34px)] leading-[1.15] font-normal text-ink"

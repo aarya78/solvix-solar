@@ -28,7 +28,6 @@ export function UpdatesSection() {
   return (
     <Section id="updates" variant="soft">
       <SectionHeading
-        eyebrow={cmsValue('home.updates', 'eyebrow_Recent_Updates', 'Recent Updates')}
         title={[cmsValue('home.updates', 'text_Whats_new_in', "What's new in "), cmsValue('home.updates', 'text_Indias_energy_market', "India's energy market.")]}
         lede={cmsValue('home.updates', 'lede_Latest_news_from_across_our', 'Latest news from across our domains.')}
       />
