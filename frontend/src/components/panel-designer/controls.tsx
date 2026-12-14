@@ -1,6 +1,7 @@
 import { cmsValue, cmsTemplate } from '@/lib/cms'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { Lang } from '@/data/panelDesignerText'
 import { PANEL_TEXT } from '@/data/panelDesignerText'
@@ -38,8 +39,39 @@ export function HelpTip({ topic, lang }: { topic: string; lang: Lang }) {
 
 /* ---------- a labelled field with optional unit suffix/prefix ---------- */
 
-export const pdInputClass =
-  'w-full min-w-0 rounded-lg border-[1.5px] border-line bg-white px-3 py-2.5 font-display text-[15.5px] font-semibold text-ink tabular focus:border-blue focus:outline-none'
+export const pdInputClass = 'w-full min-w-0 font-display font-semibold tabular'
+
+/* A select styled by the shared shadcn Select, with the page's option list. */
+export function PdSelect({
+  id,
+  label,
+  value,
+  onValueChange,
+  options,
+}: {
+  id?: string
+  label: string
+  value: string
+  onValueChange: (value: string) => void
+  options: { value: string; label: string }[]
+}) {
+  return (
+    <Select value={value} onValueChange={onValueChange}>
+      <SelectTrigger id={id} aria-label={label} className={pdInputClass}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          {options.map((o) => (
+            <SelectItem key={o.value} value={o.value}>
+              {o.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  )
+}
 
 export function PdField({
   id,
@@ -121,7 +153,7 @@ export function PdSeg<T extends string>({
             className={cn(
               'flex-1 cursor-pointer rounded-lg border-[1.5px] p-2.5 font-display text-[14.5px] font-semibold transition-colors',
               value === o.value
-                ? 'border-blue bg-[#EEF4FC] text-blue'
+                ? 'border-blue bg-[#EAF2FF] text-blue'
                 : 'border-line bg-white text-ink hover:border-ink',
             )}
           >
@@ -159,7 +191,7 @@ export function StepCard({
         </i>
         {title}
         {demo && (
-          <span className="ml-auto rounded-full bg-[#FFF4E5] px-2.5 py-1 text-[11.5px] tracking-[0.14em] text-[#7A4A00]">
+          <span className="ml-auto rounded-full bg-[#FFF6E0] px-2.5 py-1 text-[11.5px] tracking-[0.14em] text-[#7A4A00]">
             {cmsValue("designer.controls", "text_DEMO", "DEMO")}</span>
         )}
       </h3>
@@ -175,7 +207,7 @@ export function Warnings({ list }: { list: string[] }) {
   return (
     <div className="mt-3 grid gap-1.5">
       {list.map((m) => (
-        <p key={m} className="rounded-md bg-[#FFF6E6] px-2.5 py-1.5 text-[13px] text-[#8A4B00]">
+        <p key={m} className="rounded-md bg-[#FFF6E0] px-2.5 py-1.5 text-[13px] text-[#8A4B00]">
           {m}
         </p>
       ))}
@@ -200,7 +232,7 @@ export function PdOut({
     <div
       className={cn(
         'rounded-lg px-4 py-3.5',
-        highlight ? 'bg-[#EEF4FC]' : 'bg-soft',
+        highlight ? 'bg-[#EAF2FF]' : 'bg-soft',
         wide && 'col-span-full',
       )}
     >

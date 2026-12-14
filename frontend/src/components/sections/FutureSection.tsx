@@ -93,7 +93,7 @@ export function FutureSection() {
               </span>
               <h3 className="text-[22px] font-semibold text-white">{s.title}</h3>
               <p className="text-[15px] text-[#B5C3D8]">{s.body}</p>
-              <p className="mt-auto border-t border-white/12 pt-3.5 text-[#DCE6F3]">
+              <p className="mt-auto border-t border-white/12 pt-3.5 text-[#EAF2FF]">
                 <b className="font-semibold text-[#7FB4FF]">{cmsValue("home.future", "text_Solvix", "Solvix:")}</b> {s.solvix}
               </p>
             </article>

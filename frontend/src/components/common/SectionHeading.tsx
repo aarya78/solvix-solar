@@ -41,12 +41,12 @@ export function SectionHeading({
       <div>
         <h2
           className={cn(
-            'text-[clamp(32px,4vw,52px)] leading-[1.12] font-light tracking-[-0.01em]',
+            'text-[clamp(32px,4vw,52px)] leading-[1.12] font-semibold tracking-[-0.01em]',
             dark ? 'text-white' : 'text-ink',
           )}
         >
           {before}
-          <b className="font-semibold">{emphasis}</b>
+          <b className="font-bold">{emphasis}</b>
           {after}
         </h2>
         {rule && <div className="mt-5 h-[3px] w-14 rounded-sm bg-brand-gradient" />}

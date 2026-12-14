@@ -62,7 +62,8 @@ const INTRO_GREETINGS = [
 export default function App() {
   const location = useLocation()
   const [shown, setShown] = useState(location)
-  const [introOpen, setIntroOpen] = useState(true)
+  // The intro and the route curtain are for the public site only, never the admin panel.
+  const [introOpen, setIntroOpen] = useState(() => !location.pathname.startsWith('/admin'))
   // Unmount after the intro's own fade-out, otherwise the page cuts in abruptly.
   const finishIntro = useCallback(() => {
     window.setTimeout(() => setIntroOpen(false), 250)
@@ -76,7 +77,8 @@ export default function App() {
     if (location === shown) return
     const curtain = curtainRef.current
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!curtain || reduced || location.pathname === shown.pathname) {
+    const inAdmin = location.pathname.startsWith('/admin') || shown.pathname.startsWith('/admin')
+    if (!curtain || reduced || inAdmin || location.pathname === shown.pathname) {
       setShown(location)
       return
     }
@@ -111,7 +113,7 @@ export default function App() {
         onComplete={finishIntro}
         className="fixed inset-0 z-[300] min-h-0 bg-transparent [--background:var(--ink)] [--foreground:var(--paper)]"
         introClassName="bg-white"
-        greetingClassName="font-display font-light text-ink"
+        greetingClassName="font-display font-semibold text-ink"
       />
     )}
     <ScrollToTop />
@@ -122,7 +124,7 @@ export default function App() {
       style={{ transform: 'translateY(100%)' }}
     >
       <span
-        className={`font-display text-4xl font-light text-white transition-opacity duration-500 sm:text-6xl ${titleVisible ? 'opacity-100' : 'opacity-0'}`}
+        className={`font-display text-4xl font-semibold text-white transition-opacity duration-500 sm:text-6xl ${titleVisible ? 'opacity-100' : 'opacity-0'}`}
       >
         {title}
       </span>

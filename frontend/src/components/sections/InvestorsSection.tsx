@@ -204,7 +204,7 @@ export function InvestorsSection() {
               {cmsValue("home.investors", "growth", GROWTH).map((g) => (
                 <span
                   key={g}
-                  className="rounded-full border border-white/25 px-3.5 py-1.5 text-[13.5px] text-[#DCE6F3]"
+                  className="rounded-full border border-white/25 px-3.5 py-1.5 text-[13.5px] text-[#EAF2FF]"
                 >
                   {g}
                 </span>
@@ -304,7 +304,7 @@ export function InvestorsSection() {
               {sent && (
                 <div
                   role="status"
-                  className="mt-5 rounded-lg border-[1.5px] border-[#2E9D5B] bg-[#EFFAF3] px-5 py-4.5 text-[#14532D]"
+                  className="mt-5 rounded-lg border-[1.5px] border-[#2E7D1E] bg-[#EDF7EA] px-5 py-4.5 text-[#14532D]"
                 >
                   <b className="font-display">{cmsValue("home.investors", "text_Reference", "Reference ")}{sent.ref}</b>
                   <br />

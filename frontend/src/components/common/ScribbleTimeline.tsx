@@ -32,7 +32,7 @@ const PATH = buildPath()
 
 const COATS = [
   { color: '#7FB4FF', width: 26 },
-  { color: '#F2A007', width: 16 },
+  { color: '#F59E0B', width: 16 },
   { color: '#FFE7A8', width: 6 },
 ]
 

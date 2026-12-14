@@ -36,10 +36,10 @@ const ARTICLE_PAGES: Record<string, string> = {
 }
 
 const PALETTE = [
-  { color: '#0a1b33', ink: '#ffffff' },
-  { color: '#f2a007', ink: '#0a1b33' },
-  { color: '#ffffff', ink: '#0a1b33' },
-  { color: '#dce6f3', ink: '#0a1b33' },
+  { color: '#041C46', ink: '#ffffff' },
+  { color: '#F59E0B', ink: '#041C46' },
+  { color: '#ffffff', ink: '#041C46' },
+  { color: '#EAF2FF', ink: '#041C46' },
 ]
 
 export function ResearchSection() {

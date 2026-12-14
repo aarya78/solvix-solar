@@ -17,9 +17,9 @@ import { type WindResult, fmtKw, inr, nf, TURBINE_SIZES } from '@/lib/calculator
 import { cn } from '@/lib/utils'
 
 const VERDICT_TONE = {
-  lo: 'bg-[#FFF4E5] text-[#7A4A00]',
-  mid: 'bg-[#EEF4FC] text-[#0B4C9C]',
-  hi: 'bg-[#EFFAF3] text-[#14532D]',
+  lo: 'bg-[#FFF6E0] text-[#7A4A00]',
+  mid: 'bg-[#EAF2FF] text-[#0B4C9C]',
+  hi: 'bg-[#EDF7EA] text-[#14532D]',
 } as const
 
 export function WindPanel() {

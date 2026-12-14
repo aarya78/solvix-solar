@@ -46,7 +46,7 @@ export function ConsentBanner() {
   return (
     <section
       aria-label="Privacy choices"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E3E8EF] bg-white p-4 text-[#0A1B33] shadow-[0_-8px_24px_rgba(10,27,51,0.08)]"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E3E8EF] bg-white p-4 text-[#041C46] shadow-[0_-8px_24px_rgba(10,27,51,0.08)]"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl text-sm leading-relaxed">
@@ -56,7 +56,7 @@ export function ConsentBanner() {
             <p>
               We use first-party analytics to understand which pages are useful: page visited, referring site, campaign tags and device type. No IP addresses,
               fingerprinting or keystrokes. Choose accept or reject. Either is equally easy. See our{' '}
-              <Link to="/privacy" className="font-medium text-[#1F6FD1] underline-offset-4 hover:underline">privacy policy</Link>.
+              <Link to="/privacy" className="font-medium text-[#0B5ED7] underline-offset-4 hover:underline">privacy policy</Link>.
             </p>
           )}
           {error ? <p role="alert" className="mt-2 text-[#c62828]">{error}</p> : null}

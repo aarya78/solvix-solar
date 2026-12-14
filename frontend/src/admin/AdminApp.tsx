@@ -18,6 +18,7 @@ import { ArticlesAdminPage } from "./pages/ArticlesAdminPage";
 import { ContentEditorPage, ContentPage } from "./pages/ContentPage";
 import { CustomersPage } from "./pages/CustomersPage";
 import { OverviewPage } from "./pages/OverviewPage";
+import { PanelDesignerValuesPage } from "./pages/PanelDesignerValuesPage";
 import { SubmissionsPage } from "./pages/SubmissionsPage";
 import { UsersPage } from "./pages/UsersPage";
 
@@ -168,12 +169,7 @@ export default function AdminApp() {
         />
         <Route
           path="calculator/values"
-          element={
-            <ComingSoonPage
-              title="Calculator values"
-              description="Rates and constants used by the calculators."
-            />
-          }
+          element={<PanelDesignerValuesPage />}
         />
         <Route
           path="panels"

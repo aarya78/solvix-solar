@@ -15,13 +15,13 @@ export function PricingPlans({ checkoutPreview = false }: { checkoutPreview?: bo
   const [selected, setSelected] = useState<Plan | null>(null)
   return <>
     <div className="grid gap-5 lg:grid-cols-2" aria-label={cmsValue("account.pricingPlans", "aria_label_Premium_pricing_plans", "Premium pricing plans")}>
-      {cmsValue("site.pricing", "premiumPlans", PREMIUM_PLANS).map((plan) => <SpotlightCard key={plan.id} theme="light" spotlightColor="#1f6fd1" intensity={0.65} spotlightSize={360} proximity={0} flare={false} data-premium-plan={plan.id} style={{ backgroundColor: '#F5F7F8', boxShadow: 'none' }} className="flex min-w-0 flex-col gap-7 rounded-2xl border border-transparent p-0 py-7 sm:py-8">
+      {cmsValue("site.pricing", "premiumPlans", PREMIUM_PLANS).map((plan) => <SpotlightCard key={plan.id} theme="light" spotlightColor="#0B5ED7" intensity={0.65} spotlightSize={360} proximity={0} flare={false} data-premium-plan={plan.id} style={{ backgroundColor: '#F5F7F8', boxShadow: 'none' }} className="flex min-w-0 flex-col gap-7 rounded-2xl border border-transparent p-0 py-7 sm:py-8">
         <CardHeader className="gap-5 px-5 sm:px-7 lg:min-h-24">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-5">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <CardTitle role="heading" aria-level={3} className="font-display text-xl font-semibold text-ink">{plan.name}</CardTitle>
-                {plan.id === 'yearly' && <Badge className="rounded-full bg-[#E4EDFF] text-[#2856A4] hover:bg-[#E4EDFF]">{cmsValue("account.pricingPlans", "text_Save", "Save ")}{formatPrice(getYEARLY_SAVING())}</Badge>}
+                {plan.id === 'yearly' && <Badge className="rounded-full bg-[#EAF2FF] text-[#2856A4] hover:bg-[#EAF2FF]">{cmsValue("account.pricingPlans", "text_Save", "Save ")}{formatPrice(getYEARLY_SAVING())}</Badge>}
               </div>
               <CardDescription className="mt-2 max-w-64 text-sm leading-relaxed text-sub">{plan.description}</CardDescription>
             </div>

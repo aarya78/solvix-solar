@@ -148,7 +148,7 @@ export function ServiceRequestForm({
                   className={cn(
                     'h-auto min-w-[130px] flex-1 cursor-pointer rounded-lg border-[1.5px] p-3 font-display text-[15px] font-semibold transition-colors',
                     service === s.id
-                      ? 'border-blue bg-[#EEF4FC] text-blue'
+                      ? 'border-blue bg-[#EAF2FF] text-blue'
                       : 'border-line bg-white text-body hover:border-ink',
                   )}
                 >
@@ -160,7 +160,7 @@ export function ServiceRequestForm({
           )}
 
           {/* conditional fields for the chosen service */}
-          <div className="mb-5.5 grid gap-x-4.5 rounded-lg bg-[#F5F8FC] p-5 md:grid-cols-3">
+          <div className="mb-5.5 grid gap-x-4.5 rounded-lg bg-[#F4F8FD] p-5 md:grid-cols-3">
             {form.fields.map((field) => (
               <div key={field.id} className="mb-5.5 flex flex-col gap-2.5">
                 <Label
@@ -228,7 +228,7 @@ export function ServiceRequestForm({
           {sent && (
             <div
               role="status"
-              className="mt-5 rounded-lg border-[1.5px] border-[#2E9D5B] bg-[#EFFAF3] px-5 py-4.5 text-[#14532D]"
+              className="mt-5 rounded-lg border-[1.5px] border-[#2E7D1E] bg-[#EDF7EA] px-5 py-4.5 text-[#14532D]"
             >
               <b className="font-display">{cmsValue("home.serviceRequest", "text_Reference", "Reference ")}{sent.ref}</b>
               <br />
