@@ -2393,66 +2393,106 @@ const editorialDefaults = {
     "aria_label_Loading_Panel_Designer": "Loading Panel Designer"
   },
   "seo.home": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
+    "title": "Solar EPC & Energy Solutions in Bhilai | Solvix Group",
+    "description": "Solvix Group designs and installs solar, battery storage, wind and LT/HT panels from Bhilai, Chhattisgarh. Request a free site survey.",
     "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
     "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
+    "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
+    "noIndex": false
+  },
+  "seo.services": {
+    "title": "Solar & Electrical Service and Maintenance | Solvix Group",
+    "description": "Book solar panel cleaning, inverter repair, electrical panel service and annual maintenance contracts with Solvix Group in Bhilai, Chhattisgarh.",
+    "ogTitle": "Solar & Electrical Service and Maintenance | Solvix Group",
+    "ogDescription": "Book solar panel cleaning, inverter repair, electrical panel service and annual maintenance contracts with Solvix Group in Bhilai, Chhattisgarh.",
+    "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
+    "noIndex": false
+  },
+  "seo.investors": {
+    "title": "Investors & Partnerships | Solvix Group",
+    "description": "Solvix Group welcomes investors and channel partners in solar, storage and electrical infrastructure. Request a meeting with our team in Bhilai.",
+    "ogTitle": "Investors & Partnerships | Solvix Group",
+    "ogDescription": "Solvix Group welcomes investors and channel partners in solar, storage and electrical infrastructure. Request a meeting with our team in Bhilai.",
+    "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
+    "noIndex": false
+  },
+  "seo.careers": {
+    "title": "Careers in Solar & Electrical Engineering | Solvix Group",
+    "description": "Join Solvix Group in Bhilai. Open roles for engineers, technicians and sales, plus internships for engineering students.",
+    "ogTitle": "Careers in Solar & Electrical Engineering | Solvix Group",
+    "ogDescription": "Join Solvix Group in Bhilai. Open roles for engineers, technicians and sales, plus internships for engineering students.",
+    "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
+    "noIndex": false
+  },
+  "seo.news": {
+    "title": "Solar, Wind & Storage News for India | Solvix Group",
+    "description": "Latest solar, wind, battery storage and policy news for India, refreshed from leading publications and curated by Solvix Group.",
+    "ogTitle": "Solar, Wind & Storage News for India | Solvix Group",
+    "ogDescription": "Latest solar, wind, battery storage and policy news for India, refreshed from leading publications and curated by Solvix Group.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.contact": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
-    "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
-    "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
+    "title": "Contact Solvix Group | Solar EPC, Bhilai, Chhattisgarh",
+    "description": "Call or email Solvix Group, or request a free site survey. Based in Bhilai, Durg district, Chhattisgarh 491001.",
+    "ogTitle": "Contact Solvix Group | Solar EPC, Bhilai, Chhattisgarh",
+    "ogDescription": "Call or email Solvix Group, or request a free site survey. Based in Bhilai, Durg district, Chhattisgarh 491001.",
+    "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
+    "noIndex": false
+  },
+  "seo.privacy": {
+    "title": "Privacy Policy | Solvix Group",
+    "description": "How Solvix Group handles anonymous visit analytics and the details you share in enquiries.",
+    "ogTitle": "Privacy Policy | Solvix Group",
+    "ogDescription": "How Solvix Group handles anonymous visit analytics and the details you share in enquiries.",
+    "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
+    "noIndex": false
+  },
+  "seo.panelDesigner": {
+    "title": "Free LT Panel Designer & Costing Tool | Solvix Group",
+    "description": "Size an LT panel, estimate sheet weight and fabrication cost, and get a suggested incomer and busbar. Free trial from Solvix Group.",
+    "ogTitle": "Free LT Panel Designer & Costing Tool | Solvix Group",
+    "ogDescription": "Size an LT panel, estimate sheet weight and fabrication cost, and get a suggested incomer and busbar. Free trial from Solvix Group.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.login": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
-    "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
-    "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
+    "title": "Sign in | Solvix Group",
+    "description": "Sign in to your Solvix Group account to use the engineering tools.",
+    "ogTitle": "Sign in | Solvix Group",
+    "ogDescription": "Sign in to your Solvix Group account to use the engineering tools.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": true
   },
   "seo.account": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
-    "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
-    "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
+    "title": "My account | Solvix Group",
+    "description": "Manage your Solvix Group account, credits and saved work.",
+    "ogTitle": "My account | Solvix Group",
+    "ogDescription": "Manage your Solvix Group account, credits and saved work.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": true
   },
   "seo.subscription": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
-    "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
-    "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
-    "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
-    "noIndex": false
-  },
-  "seo.tools": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
-    "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
-    "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
+    "title": "Your plan | Solvix Group",
+    "description": "View and manage your Solvix Group plan.",
+    "ogTitle": "Your plan | Solvix Group",
+    "ogDescription": "View and manage your Solvix Group plan.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": true
   },
-  "seo.panelDesigner": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
-    "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
-    "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
+  "seo.tools": {
+    "title": "Engineering tools | Solvix Group",
+    "description": "Solar, wind and storage calculators and the Panel Designer from Solvix Group.",
+    "ogTitle": "Engineering tools | Solvix Group",
+    "ogDescription": "Solar, wind and storage calculators and the Panel Designer from Solvix Group.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
-    "noIndex": false
+    "noIndex": true
   },
   "seo.notFound": {
-    "title": "Solvix Group — Powering Tomorrow, Sustainably",
-    "description": "Solvix Group – Solar EPC & technical consultancy from Bhilai, Chhattisgarh. Solar, wind, electrical capex, electronics, service & maintenance.",
-    "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
-    "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
+    "title": "Page not found | Solvix Group",
+    "description": "This page does not exist. Return to the Solvix Group home page.",
+    "ogTitle": "Page not found | Solvix Group",
+    "ogDescription": "This page does not exist. Return to the Solvix Group home page.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": true
   },
@@ -2587,5 +2627,25 @@ const editorialDefaults = {
 }
 
 export const contentDefaults = { ...editorialDefaults, ...toolContentDefaults }
+
+/**
+ * Public URL path -> `seo.*` block. One map for the server-rendered head and
+ * the browser, so a route cannot be left out of one and silently fall through
+ * to `notFound` (which is noindex). Paths missing from here are real 404s.
+ */
+export const seoPages = {
+  '/': 'home',
+  '/services': 'services',
+  '/investors': 'investors',
+  '/careers': 'careers',
+  '/news': 'news',
+  '/contact': 'contact',
+  '/privacy': 'privacy',
+  '/login': 'login',
+  '/account': 'account',
+  '/subscription': 'subscription',
+  '/tools': 'tools',
+  '/panel-designer': 'panelDesigner',
+} as const
 export type BlockKey = keyof typeof contentDefaults
 export type ContentBlocks = typeof contentDefaults

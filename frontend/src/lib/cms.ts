@@ -7,6 +7,7 @@ import {
 } from '../../../backend/src/cms/catalog'
 export {
   contentDefaults,
+  seoPages,
   type BlockKey,
 } from '../../../backend/src/cms/catalog'
 

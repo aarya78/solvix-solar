@@ -5,6 +5,10 @@
     "lib": ["ES2023"],
     "types": ["node"],
     "skipLibCheck": true,
+    /* vite.config.ts imports backend sources; resolve their zod from the frontend install (backend/node_modules does not exist on Vercel). */
+    "paths": {
+      "zod": ["./node_modules/zod/index.d.ts"]
+    },
 
     /* Bundler mode */
     "module": "nodenext",

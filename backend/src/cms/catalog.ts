@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { contentDefaults, type BlockKey, type ContentBlocks } from './defaults.js'
+import { contentDefaults, seoPages, type BlockKey, type ContentBlocks } from './defaults.js'
 import {toolSchemas,toolContentDefaults} from '../tools/config.js'
 
-export { contentDefaults, type BlockKey, type ContentBlocks }
+export { contentDefaults, seoPages, type BlockKey, type ContentBlocks }
 export const blockKeys = Object.keys(contentDefaults) as BlockKey[]
 export const isBlockKey = (key: string): key is BlockKey => Object.hasOwn(contentDefaults, key)
 export const isPublicBlock = (key:string) => key !== 'panel.settings'
