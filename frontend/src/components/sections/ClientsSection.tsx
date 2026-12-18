@@ -1,6 +1,7 @@
 import { cmsValue } from '@/lib/cms'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import { useIsMobile } from '@/hooks/use-mobile'
 import LogoLoop, { type LogoLoopItem } from '@/components/LogoLoop'
 
 const CLIENT_LOGO_FILES = [
@@ -18,6 +19,7 @@ const CLIENT_LOGO_FILES = [
 ]
 
 export function ClientsSection() {
+  const compact = useIsMobile()
   const logos: LogoLoopItem[] = CLIENT_LOGO_FILES.map((file) => ({
     src: `/assets/clients/${file}`,
     alt: 'Solvix client logo',
@@ -36,8 +38,8 @@ export function ClientsSection() {
           logos={logos}
           speed={80}
           direction="left"
-          logoHeight={96}
-          gap={72}
+          logoHeight={compact ? 64 : 96}
+          gap={compact ? 44 : 72}
           pauseOnHover
           fadeOut
           fadeOutWidth={0.1}
