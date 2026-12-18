@@ -131,7 +131,7 @@ export function getSEARCH_INDEX(): SearchEntry[] { return [
   {
     title: "Careers",
     hint: "Join us",
-    href: '#careers',
+    href: '/careers',
     keywords: 'career job internship hiring cv engineer technician sales',
   },
   {

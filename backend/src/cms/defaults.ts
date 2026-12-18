@@ -437,7 +437,7 @@ const editorialDefaults = {
     "text_Openland_groundmounted_solar_needs_roughly": "Open-land (ground-mounted) solar needs roughly 4 acres per MW — so 1 acre fits about 250 kW, generating ~30,000 units a month in Chhattisgarh. Switch the calculator to \"Land / roof area\" for your exact plot.",
     "label_Open_the_land_calculator": "Open the land calculator",
     "label_Request_a_survey": "Request a survey",
-    "href_servicerequest": "#service-request",
+    "href_servicerequest": "/services",
     "text_With_subsidy_home_rooftop_systems": "With subsidy, home rooftop systems often pay back in around 4–6 years, then keep saving for 20+ more. Your exact figure depends on your tariff and usage — the calculator shows monthly and yearly savings.",
     "label_Calculate": "Calculate",
     "text_We_service_solar_electrical_and": "We service solar, electrical and electronics systems — panel cleaning, inverter repair, panel breakdowns, street lights and more, plus annual maintenance contracts.",
@@ -463,9 +463,9 @@ const editorialDefaults = {
     "label_Read_more": "Read more",
     "href_research": "#research",
     "label_Request_a_meeting": "Request a meeting",
-    "href_investors": "#investors",
+    "href_investors": "/investors",
     "label_Careers": "Careers",
-    "href_careers": "#careers",
+    "href_careers": "/careers",
     "text_Namaste_Ask_me_about_solar": "Namaste! Ask me about solar subsidy, battery storage, land-wise plant size, service or anything about Solvix.",
     "text_Good_question_our_team_can": "Good question — our team can answer that best.",
     "label_Ask_on_WhatsApp": "Ask on WhatsApp",
@@ -765,12 +765,12 @@ const editorialDefaults = {
         },
         {
           "label": "Careers",
-          "href": "#careers",
+          "href": "/careers",
           "hint": "Build India's energy future"
         },
         {
           "label": "Investors & Partners",
-          "href": "#investors",
+          "href": "/investors",
           "hint": "Request a meeting"
         }
       ]
@@ -891,15 +891,15 @@ const editorialDefaults = {
   "navigation.links": [
     {
       "label": "Services",
-      "href": "#service-request"
+      "href": "/services"
     },
     {
       "label": "Investors",
-      "href": "#investors"
+      "href": "/investors"
     },
     {
       "label": "Careers",
-      "href": "#careers"
+      "href": "/careers"
     },
     {
       "label": "Contact",
@@ -921,7 +921,7 @@ const editorialDefaults = {
     },
     {
       "label": "Request a Service",
-      "href": "#service-request"
+      "href": "/services"
     },
     {
       "label": "Energy of Tomorrow",
@@ -949,11 +949,11 @@ const editorialDefaults = {
     },
     {
       "label": "Investors & Partners",
-      "href": "#investors"
+      "href": "/investors"
     },
     {
       "label": "Careers",
-      "href": "#careers"
+      "href": "/careers"
     },
     {
       "label": "Contact",
@@ -1406,7 +1406,7 @@ const editorialDefaults = {
       {
         "title": "Request a Service",
         "hint": "Book a visit",
-        "href": "#service-request",
+        "href": "/services",
         "keywords": "book service request complaint repair visit urgent emergency"
       },
       {
@@ -1448,13 +1448,13 @@ const editorialDefaults = {
       {
         "title": "Careers",
         "hint": "Join us",
-        "href": "#careers",
+        "href": "/careers",
         "keywords": "career job internship hiring cv engineer technician sales"
       },
       {
         "title": "Investors & Partners",
         "hint": "Request a meeting",
-        "href": "#investors",
+        "href": "/investors",
         "keywords": "investor partner dealer channel psu government funding equity meeting"
       },
       {
@@ -2129,7 +2129,7 @@ const editorialDefaults = {
     "eyebrow_Service_Maintenance": "Service & Maintenance",
     "text_We_keep_it": "We keep it ",
     "lede_Repair_servicing_and_annual_maintenance": "Repair, servicing and annual maintenance contracts — for systems we installed and systems we didn't.",
-    "href_servicerequest": "#service-request",
+    "href_servicerequest": "/services",
     "running": "running.",
     "cards": [
       {
