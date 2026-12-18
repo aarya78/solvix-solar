@@ -37,7 +37,7 @@ export function Header() {
   ];
 
   return (
-    <header id="site-header" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0">
+    <header id="site-header" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0">
       <div className="wrap pointer-events-none absolute inset-x-0 top-2">
         <div data-header-bar className="pointer-events-auto relative flex h-[76px] items-center">
           <CardNav
@@ -51,10 +51,10 @@ export function Header() {
                 maxWidth={1280}
                 linkComponent={NavLink}
                 ariaLabel={cmsValue("navigation.labels", "aria_label_Main", "Main")}
-                style={{ "--cn-max": "100%", "--cn-bar": "60px", "--cn-logo": "38px" } as CSSProperties}
+                style={{ "--cn-max": "100%", "--cn-bar": "60px", "--cn-logo": "38px", "--cn-reserve": "140px" } as CSSProperties}
               />
 
-          <div className="absolute inset-y-0 right-0 z-20 flex items-center pr-4">
+          <div className="absolute inset-y-0 right-0 z-20 flex items-center pr-2 sm:pr-4">
             <AccountMenu />
           </div>
           {/* <HeaderSearch /> */}

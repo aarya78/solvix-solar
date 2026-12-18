@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { changeConsent, consentSettingsEvent, getConsent, type Consent } from '@/lib/tracking'
 
 /** Accept and reject share one size, variant and position, so refusing takes no more effort than accepting. */
-const choiceClass = 'min-w-36 flex-1 sm:flex-none'
+const choiceClass = 'min-w-28 flex-1 sm:min-w-36 sm:flex-none'
 
 export function ConsentBanner() {
   const { pathname } = useLocation()
@@ -46,10 +46,10 @@ export function ConsentBanner() {
   return (
     <section
       aria-label="Privacy choices"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E3E8EF] bg-white p-4 text-[#041C46] shadow-[0_-8px_24px_rgba(10,27,51,0.08)]"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E3E8EF] bg-white px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] text-[#041C46] sm:p-4 shadow-[0_-8px_24px_rgba(10,27,51,0.08)]"
     >
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-2xl text-sm leading-relaxed">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-2xl text-[13px] leading-snug sm:text-sm sm:leading-relaxed">
           {decided ? (
             <p>You have accepted anonymous visit analytics. You can withdraw at any time, which also deletes the visit records we hold for this browser.</p>
           ) : (
@@ -61,7 +61,7 @@ export function ConsentBanner() {
           )}
           {error ? <p role="alert" className="mt-2 text-[#c62828]">{error}</p> : null}
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           {decided ? (
             <Button variant="outline" disabled={pending} className={choiceClass} onClick={() => void choose('withdraw')}>
               Withdraw consent

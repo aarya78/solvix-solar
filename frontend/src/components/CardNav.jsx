@@ -347,6 +347,25 @@ const CardNav = ({
 
   useEffect(() => () => window.clearTimeout(leaveRef.current), []);
 
+  // Phone menu: keep the page from scrolling behind it. Wheel input is stopped
+  // before the smooth scroller sees it, except inside the menu itself.
+  useEffect(() => {
+    if (!open || !narrow) return undefined;
+    const html = document.documentElement;
+    const previous = html.style.overflow;
+    html.style.overflow = 'hidden';
+    const onWheel = event => {
+      if (event.target instanceof Node && contentRef.current?.contains(event.target)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    return () => {
+      html.style.overflow = previous;
+      window.removeEventListener('wheel', onWheel, { capture: true });
+    };
+  }, [open, narrow]);
+
   useLayoutEffect(() => {
     const panel = panelRef.current;
     const bar = barRef.current;
@@ -465,7 +484,7 @@ const CardNav = ({
           {cta && !narrow && ctaButton(cta, false)}
         </div>
 
-        <div ref={contentRef} id={contentId} className={CONTENT} aria-hidden={!open}>
+        <div ref={contentRef} id={contentId} className={CONTENT} aria-hidden={!open} data-lenis-prevent>
           <div className={CARDS}>
             {items.map((item, index) => (
               <div

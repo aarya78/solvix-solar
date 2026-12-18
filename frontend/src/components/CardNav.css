@@ -185,21 +185,40 @@
   filter: var(--cn-cta-hover);
 }
 
+/* Narrow (phones): hamburger on the left, logo beside it, and room kept free
+   on the right (--cn-reserve) for the page's own account button. */
 .card-nav[data-narrow] .card-nav__bar {
-  grid-template-columns: auto 1fr auto;
-}
-
-.card-nav[data-narrow] .card-nav__logo {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
-  padding-left: 14px;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-right: calc(var(--cn-inset) + var(--cn-reserve, 0px));
 }
 
 .card-nav[data-narrow] .card-nav__menu {
-  grid-column: 3;
+  grid-column: 1;
   grid-row: 1;
-  justify-self: end;
+  justify-self: start;
+  justify-content: center;
+  width: calc(var(--cn-bar) - var(--cn-inset) * 2);
+  min-width: 44px;
+  padding: 0;
+}
+
+/* The word stays for screen readers; only the icon is drawn. */
+.card-nav[data-narrow] .card-nav__menu-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.card-nav[data-narrow] .card-nav__logo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  min-width: 0;
+  height: min(var(--cn-logo), 32px);
+  padding-left: 6px;
 }
 
 .card-nav__content {
@@ -217,6 +236,13 @@
 
 .card-nav__content {
   visibility: hidden;
+}
+
+/* On phones the open menu can be taller than the screen: scroll inside it. */
+.card-nav[data-narrow] .card-nav__content {
+  max-height: calc(100dvh - var(--cn-bar) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .card-nav[data-shown] .card-nav__content {

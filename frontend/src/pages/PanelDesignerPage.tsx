@@ -479,7 +479,7 @@ export default function PanelDesignerPage() {
           </StepCard>
 
           <StepCard id="pd-enclosure" n={3} title={cmsValue("panelDesigner.page", "title_Enclosure_sheet", "Enclosure & sheet")}>
-            <div className="mb-3 flex gap-1.5" role="group" aria-label={cmsValue("panelDesigner.page", "aria_label_Size_mode", "Size mode")}>
+            <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label={cmsValue("panelDesigner.page", "aria_label_Size_mode", "Size mode")}>
               {([['auto', cmsValue("panelDesigner.page", "text_Auto_size", "Auto size")], ['man', cmsValue("panelDesigner.page", "text_Manual_from_customer_GA", "Manual (from customer GA)")]] as const).map(([v, l]) => (
                 <Button
                   key={v}
@@ -487,7 +487,7 @@ export default function PanelDesignerPage() {
                   aria-pressed={sizeMode === v}
                   variant={sizeMode === v ? 'default' : 'outline'}
                   onClick={() => setSizeMode(v)}
-                  className="h-auto flex-1 py-2.5"
+                  className="h-auto min-w-0 flex-1 py-2.5 whitespace-normal"
                 >
                   {l}
                 </Button>
