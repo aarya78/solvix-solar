@@ -132,3 +132,15 @@ export const CONTACT = {
   address: ['Bhilai', 'District Durg, Chhattisgarh 491001'],
   mapsUrl: 'https://maps.app.goo.gl/SxoQy4LNZW7aSWAb9',
 } as const
+
+/**
+ * Homepage anchors that used to hold these sections. Content already saved in the
+ * CMS database can still carry them, so navigation resolves them to the real pages.
+ */
+const LEGACY_PAGE_ANCHORS: Record<string, string> = {
+  '#careers': '/careers',
+  '#investors': '/investors',
+  '#service-request': '/services',
+}
+
+export const pageHref = (href: string) => LEGACY_PAGE_ANCHORS[href] ?? href

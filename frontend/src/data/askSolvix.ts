@@ -148,7 +148,7 @@ export function getKNOWLEDGE(): Rule[] { return [
     pattern: /job|career|intern|naukri|vacanc/i,
     answer: {
       text: cmsTemplate("site.assistant", "template_We_hire_engineers_technicians_and", "We hire engineers, technicians and sales staff, and take engineering interns. Send your CV to {0}.", [cmsBlock("contact.details", CONTACT).email]),
-      link: { label: cmsValue("site.assistant", "label_Careers", "Careers"), href: cmsValue("site.assistant", "href_careers", "#careers") },
+      link: { label: cmsValue("site.assistant", "label_Careers", "Careers"), href: cmsValue("site.assistant", "href_careers", "/careers") },
     },
   },
   {
