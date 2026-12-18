@@ -162,11 +162,13 @@ export function HeroSection() {
           const plain = slide.heading[0].split(' ').filter(Boolean).map((text) => ({ text, bold: false }))
           const bold = slide.heading[1].split(' ').filter(Boolean).map((text) => ({ text, bold: true }))
           const parts = [...plain, ...bold]
+          // One <h1> per page: the first slide owns it, the rest are styled identically as paragraphs.
+          const Heading = index === 0 ? 'h1' : 'p'
           return (
             <div key={slide.id} data-content={index} aria-roledescription="slide" aria-label={`${index + 1} of ${count}: ${slide.eyebrow}`} className="pointer-events-none absolute inset-0 z-20" style={{ opacity: index === 0 ? 1 : 0 }}>
               <div className="wrap flex h-full flex-col justify-center pt-20 pb-48 md:pb-24">
                 <div className="pointer-events-auto w-full md:max-w-[56%] lg:max-w-[58%]">
-                  <h1 className="font-display text-[clamp(30px,8.7vw,76px)] leading-[1.06] font-light tracking-[-0.025em] text-white md:text-[clamp(40px,5.4vw,76px)]">
+                  <Heading className="font-display text-balance text-[clamp(30px,8.7vw,76px)] leading-[1.06] font-light tracking-[-0.025em] text-white md:text-[clamp(40px,5.4vw,76px)]">
                     {parts.map((part, k) => (
                       <span key={k}>
                         <span className="inline-block overflow-hidden pb-1 align-top">
@@ -177,7 +179,7 @@ export function HeroSection() {
                         {' '}
                       </span>
                     ))}
-                  </h1>
+                  </Heading>
                   <p className="mt-4 max-w-[45ch] text-sm leading-relaxed text-white/90 md:text-base lg:text-lg">{slide.body}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 md:mt-8">
                     <Button asChild className={cn('rounded-lg bg-white px-6 py-6 text-sm text-navy-900 hover:bg-white/90 md:text-[15px]', FOCUS)}>

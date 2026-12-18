@@ -65,3 +65,17 @@ test('server-rendered SEO and bootstrap use published content and escape HTML/sc
   assert.equal((html.match(/name="description"/g) ?? []).length, 1)
   assert.match(html, /\\u003c\/script>/)
 })
+
+test('indexing policy: public business pages are indexable, private and unknown routes are not', () => {
+  const shell = '<html lang="en"><head><title>x</title></head><body></body></html>'
+  const robots = (path: string) =>
+    renderSiteHead(shell, path, {}).match(/name="robots" content="([^"]+)"/)?.[1]
+  const indexable = ['/', '/services', '/investors', '/careers', '/news', '/contact', '/privacy', '/panel-designer']
+  const excluded = ['/login', '/account', '/subscription', '/tools', '/not-a-page', '/admin']
+  for (const path of indexable) assert.equal(robots(path), 'index,follow', path)
+  for (const path of excluded) assert.equal(robots(path), 'noindex,follow', path)
+  // every indexable page has its own title and canonical, not the home page's
+  const titles = indexable.map((path) => renderSiteHead(shell, path, {}).match(/<title>([^<]*)<\/title>/)?.[1])
+  assert.equal(new Set(titles).size, indexable.length)
+  assert.match(renderSiteHead(shell, '/investors', {}), /rel="canonical" href="https:\/\/solvixgroup.in\/investors"/)
+})

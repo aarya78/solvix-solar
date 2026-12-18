@@ -7,6 +7,7 @@ import {
   setCmsBlocks,
   subscribeCms,
   contentDefaults,
+  seoPages,
   type BlockKey,
 } from '@/lib/cms'
 
@@ -54,18 +55,7 @@ export function CmsContent({ children }: { children: (version: number) => ReactN
     }
   }, [pathname])
   useEffect(() => {
-    const page =
-      (
-        {
-          '/': 'home',
-          '/contact': 'contact',
-          '/login': 'login',
-          '/account': 'account',
-          '/subscription': 'subscription',
-          '/tools': 'tools',
-          '/panel-designer': 'panelDesigner',
-        } as Record<string, string>
-      )[pathname] ?? 'notFound'
+    const page = Object.hasOwn(seoPages, pathname) ? seoPages[pathname as keyof typeof seoPages] : 'notFound'
     const key = `seo.${page}` as Extract<BlockKey, `seo.${string}`>
     const seo = cmsBlock(key, contentDefaults[key])
     const settings = cmsBlock('site.settings', contentDefaults['site.settings'])
