@@ -18,8 +18,9 @@ function staticPageHeads(): Plugin {
   return {
     name: 'static-page-heads',
     apply: 'build',
-    closeBundle() {
-      const dist = path.resolve(import.meta.dirname, 'dist')
+    // writeBundle only runs after the bundle was written, so a failed build surfaces its own error.
+    writeBundle(options) {
+      const dist = options.dir ?? path.resolve(import.meta.dirname, 'dist')
       const shell = readFileSync(path.join(dist, 'index.html'), 'utf8')
       for (const route of STATIC_HEAD_PATHS) {
         const html = renderSiteHead(shell, route, {}, { bootstrap: false, rewriteAssets: false })
