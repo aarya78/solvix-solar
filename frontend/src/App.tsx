@@ -59,15 +59,55 @@ const INTRO_GREETINGS = [
   { text: 'Solvix Group.' },
 ]
 
+/** Set once the welcome intro has played to the end, so it never replays in this browser. */
+const INTRO_SEEN_KEY = 'solvix_intro_seen'
+
+function hasSeenIntro() {
+  try {
+    return window.localStorage.getItem(INTRO_SEEN_KEY) === 'true'
+  } catch {
+    // Storage blocked (private mode, policy): show the intro, as a first visit would.
+    return false
+  }
+}
+
 export default function App() {
   const location = useLocation()
   const [shown, setShown] = useState(location)
   // The intro and the route curtain are for the public site only, never the admin panel.
-  const [introOpen, setIntroOpen] = useState(() => !location.pathname.startsWith('/admin'))
-  // Unmount after the intro's own fade-out, otherwise the page cuts in abruptly.
+  // Decided before the first render, so a returning visitor never sees the intro flash.
+  const [introOpen, setIntroOpen] = useState(() => !location.pathname.startsWith('/admin') && !hasSeenIntro())
+  // Called by the intro only after its reveal animation has finished, never earlier, so a
+  // visitor who leaves mid-intro sees it again next time. Setting the flag twice is harmless.
   const finishIntro = useCallback(() => {
+    try {
+      window.localStorage.setItem(INTRO_SEEN_KEY, 'true')
+    } catch {
+      /* storage blocked: the intro may show again next visit */
+    }
+    // Unmount after the intro's own fade-out, otherwise the page cuts in abruptly.
     window.setTimeout(() => setIntroOpen(false), 250)
   }, [])
+
+  // Keep the page from scrolling underneath the intro. Wheel input is stopped before the
+  // smooth scroller sees it; the lock is released as soon as the intro unmounts.
+  useEffect(() => {
+    if (!introOpen) return
+    const html = document.documentElement
+    const previous = html.style.overflow
+    html.style.overflow = 'hidden'
+    const stop = (event: Event) => {
+      event.preventDefault()
+      event.stopImmediatePropagation()
+    }
+    window.addEventListener('wheel', stop, { passive: false, capture: true })
+    window.addEventListener('touchmove', stop, { passive: false, capture: true })
+    return () => {
+      html.style.overflow = previous
+      window.removeEventListener('wheel', stop, { capture: true })
+      window.removeEventListener('touchmove', stop, { capture: true })
+    }
+  }, [introOpen])
   const [phase, setPhase] = useState<'idle' | 'reveal'>('idle')
   const curtainRef = useRef<HTMLDivElement>(null)
   const [title, setTitle] = useState('')
