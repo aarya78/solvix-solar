@@ -437,7 +437,7 @@ const editorialDefaults = {
     "text_Openland_groundmounted_solar_needs_roughly": "Open-land (ground-mounted) solar needs roughly 4 acres per MW — so 1 acre fits about 250 kW, generating ~30,000 units a month in Chhattisgarh. Switch the calculator to \"Land / roof area\" for your exact plot.",
     "label_Open_the_land_calculator": "Open the land calculator",
     "label_Request_a_survey": "Request a survey",
-    "href_servicerequest": "#service-request",
+    "href_servicerequest": "/services",
     "text_With_subsidy_home_rooftop_systems": "With subsidy, home rooftop systems often pay back in around 4–6 years, then keep saving for 20+ more. Your exact figure depends on your tariff and usage — the calculator shows monthly and yearly savings.",
     "label_Calculate": "Calculate",
     "text_We_service_solar_electrical_and": "We service solar, electrical and electronics systems — panel cleaning, inverter repair, panel breakdowns, street lights and more, plus annual maintenance contracts.",
@@ -463,9 +463,9 @@ const editorialDefaults = {
     "label_Read_more": "Read more",
     "href_research": "#research",
     "label_Request_a_meeting": "Request a meeting",
-    "href_investors": "#investors",
+    "href_investors": "/investors",
     "label_Careers": "Careers",
-    "href_careers": "#careers",
+    "href_careers": "/careers",
     "text_Namaste_Ask_me_about_solar": "Namaste! Ask me about solar subsidy, battery storage, land-wise plant size, service or anything about Solvix.",
     "text_Good_question_our_team_can": "Good question — our team can answer that best.",
     "label_Ask_on_WhatsApp": "Ask on WhatsApp",
@@ -765,12 +765,12 @@ const editorialDefaults = {
         },
         {
           "label": "Careers",
-          "href": "#careers",
+          "href": "/careers",
           "hint": "Build India's energy future"
         },
         {
           "label": "Investors & Partners",
-          "href": "#investors",
+          "href": "/investors",
           "hint": "Request a meeting"
         }
       ]
@@ -891,15 +891,15 @@ const editorialDefaults = {
   "navigation.links": [
     {
       "label": "Services",
-      "href": "#service-request"
+      "href": "/services"
     },
     {
       "label": "Investors",
-      "href": "#investors"
+      "href": "/investors"
     },
     {
       "label": "Careers",
-      "href": "#careers"
+      "href": "/careers"
     },
     {
       "label": "Contact",
@@ -921,7 +921,7 @@ const editorialDefaults = {
     },
     {
       "label": "Request a Service",
-      "href": "#service-request"
+      "href": "/services"
     },
     {
       "label": "Energy of Tomorrow",
@@ -949,11 +949,11 @@ const editorialDefaults = {
     },
     {
       "label": "Investors & Partners",
-      "href": "#investors"
+      "href": "/investors"
     },
     {
       "label": "Careers",
-      "href": "#careers"
+      "href": "/careers"
     },
     {
       "label": "Contact",
@@ -1406,7 +1406,7 @@ const editorialDefaults = {
       {
         "title": "Request a Service",
         "hint": "Book a visit",
-        "href": "#service-request",
+        "href": "/services",
         "keywords": "book service request complaint repair visit urgent emergency"
       },
       {
@@ -1448,13 +1448,13 @@ const editorialDefaults = {
       {
         "title": "Careers",
         "hint": "Join us",
-        "href": "#careers",
+        "href": "/careers",
         "keywords": "career job internship hiring cv engineer technician sales"
       },
       {
         "title": "Investors & Partners",
         "hint": "Request a meeting",
-        "href": "#investors",
+        "href": "/investors",
         "keywords": "investor partner dealer channel psu government funding equity meeting"
       },
       {
@@ -2129,7 +2129,7 @@ const editorialDefaults = {
     "eyebrow_Service_Maintenance": "Service & Maintenance",
     "text_We_keep_it": "We keep it ",
     "lede_Repair_servicing_and_annual_maintenance": "Repair, servicing and annual maintenance contracts — for systems we installed and systems we didn't.",
-    "href_servicerequest": "#service-request",
+    "href_servicerequest": "/services",
     "running": "running.",
     "cards": [
       {
@@ -2393,34 +2393,34 @@ const editorialDefaults = {
     "aria_label_Loading_Panel_Designer": "Loading Panel Designer"
   },
   "seo.home": {
-    "title": "Solar EPC & Energy Solutions in Bhilai | Solvix Group",
-    "description": "Solvix Group designs and installs solar, battery storage, wind and LT/HT panels from Bhilai, Chhattisgarh. Request a free site survey.",
+    "title": "Solar EPC Company in Bhilai, Chhattisgarh | Solvix Group",
+    "description": "Solvix Group designs and installs rooftop and commercial solar, battery storage and electrical panels in Bhilai, Chhattisgarh. Request a free site survey.",
     "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
     "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.services": {
-    "title": "Solar & Electrical Service and Maintenance | Solvix Group",
-    "description": "Book solar panel cleaning, inverter repair, electrical panel service and annual maintenance contracts with Solvix Group in Bhilai, Chhattisgarh.",
-    "ogTitle": "Solar & Electrical Service and Maintenance | Solvix Group",
-    "ogDescription": "Book solar panel cleaning, inverter repair, electrical panel service and annual maintenance contracts with Solvix Group in Bhilai, Chhattisgarh.",
+    "title": "Solar O&M Services in Bhilai | Solvix Group",
+    "description": "Solar O&M, solar plant maintenance, panel cleaning and inverter repair from Solvix Group in Bhilai, Chhattisgarh. Request a service visit.",
+    "ogTitle": "Solar O&M Services in Bhilai | Solvix Group",
+    "ogDescription": "Solar O&M, solar plant maintenance, panel cleaning and inverter repair from Solvix Group in Bhilai, Chhattisgarh. Request a service visit.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.investors": {
-    "title": "Investors & Partnerships | Solvix Group",
-    "description": "Solvix Group welcomes investors and channel partners in solar, storage and electrical infrastructure. Request a meeting with our team in Bhilai.",
-    "ogTitle": "Investors & Partnerships | Solvix Group",
-    "ogDescription": "Solvix Group welcomes investors and channel partners in solar, storage and electrical infrastructure. Request a meeting with our team in Bhilai.",
+    "title": "Solar Channel Partner in Chhattisgarh | Solvix Group",
+    "description": "Solvix Group welcomes investors, dealers and channel partners in solar, storage and electrical infrastructure. Request a meeting in Bhilai, Chhattisgarh.",
+    "ogTitle": "Solar Channel Partner in Chhattisgarh | Solvix Group",
+    "ogDescription": "Solvix Group welcomes investors, dealers and channel partners in solar, storage and electrical infrastructure. Request a meeting in Bhilai, Chhattisgarh.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.careers": {
-    "title": "Careers in Solar & Electrical Engineering | Solvix Group",
-    "description": "Join Solvix Group in Bhilai. Open roles for engineers, technicians and sales, plus internships for engineering students.",
-    "ogTitle": "Careers in Solar & Electrical Engineering | Solvix Group",
-    "ogDescription": "Join Solvix Group in Bhilai. Open roles for engineers, technicians and sales, plus internships for engineering students.",
+    "title": "Solar & Electrical Jobs in Bhilai | Solvix Group",
+    "description": "See open roles at Solvix Group in Bhilai: solar design engineer, BESS field technician, electrical panel designer and engineering internship. Send your CV.",
+    "ogTitle": "Solar & Electrical Jobs in Bhilai | Solvix Group",
+    "ogDescription": "See open roles at Solvix Group in Bhilai: solar design engineer, BESS field technician, electrical panel designer and engineering internship. Send your CV.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
@@ -2430,13 +2430,13 @@ const editorialDefaults = {
     "ogTitle": "Solar, Wind & Storage News for India | Solvix Group",
     "ogDescription": "Latest solar, wind, battery storage and policy news for India, refreshed from leading publications and curated by Solvix Group.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
-    "noIndex": false
+    "noIndex": true
   },
   "seo.contact": {
-    "title": "Contact Solvix Group | Solar EPC, Bhilai, Chhattisgarh",
-    "description": "Call or email Solvix Group, or request a free site survey. Based in Bhilai, Durg district, Chhattisgarh 491001.",
-    "ogTitle": "Contact Solvix Group | Solar EPC, Bhilai, Chhattisgarh",
-    "ogDescription": "Call or email Solvix Group, or request a free site survey. Based in Bhilai, Durg district, Chhattisgarh 491001.",
+    "title": "Contact Solvix Group | Solar Company in Bhilai",
+    "description": "Call, WhatsApp or email Solvix Group, or request a free site survey. Based in Bhilai, District Durg, Chhattisgarh 491001.",
+    "ogTitle": "Contact Solvix Group | Solar Company in Bhilai",
+    "ogDescription": "Call, WhatsApp or email Solvix Group, or request a free site survey. Based in Bhilai, District Durg, Chhattisgarh 491001.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
@@ -2449,9 +2449,9 @@ const editorialDefaults = {
     "noIndex": false
   },
   "seo.panelDesigner": {
-    "title": "Free LT Panel Designer & Costing Tool | Solvix Group",
+    "title": "LT Panel Design & Costing Tool | Solvix Group",
     "description": "Size an LT panel, estimate sheet weight and fabrication cost, and get a suggested incomer and busbar. Free trial from Solvix Group.",
-    "ogTitle": "Free LT Panel Designer & Costing Tool | Solvix Group",
+    "ogTitle": "LT Panel Design & Costing Tool | Solvix Group",
     "ogDescription": "Size an LT panel, estimate sheet weight and fabrication cost, and get a suggested incomer and busbar. Free trial from Solvix Group.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false

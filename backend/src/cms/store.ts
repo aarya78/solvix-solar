@@ -3,6 +3,7 @@ import { db as productionDb } from '../db/index.js'
 import { cmsBlocks, newsItems, panelJobs } from '../db/schema.js'
 import { panelData, type PublicPanelJob } from '../panels/validation.js'
 import { safeUrl } from './catalog.js'
+import { applySeoDefaults } from './seo-legacy.js'
 import { createMediaStore, type MediaStore } from './media.js'
 
 export interface PublicContentStore {
@@ -17,8 +18,9 @@ export function createPublicContentStore(db: typeof productionDb = productionDb)
   return {
     media: createMediaStore(db),
     async publishedContent() {
-      return db.select({ key: cmsBlocks.key, value: cmsBlocks.publishedValue }).from(cmsBlocks)
+      const rows = await db.select({ key: cmsBlocks.key, value: cmsBlocks.publishedValue }).from(cmsBlocks)
         .where(and(eq(cmsBlocks.published, true), isNull(cmsBlocks.deletedAt)))
+      return applySeoDefaults(rows)
     },
     async publishedNews(topic) {
       const rows = await db.select({ title: newsItems.title, link: newsItems.url, publishedAt: newsItems.publishedAt, source: newsItems.source }).from(newsItems)
