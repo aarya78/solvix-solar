@@ -56,6 +56,10 @@ const editorialDefaults = {
             "href": "#pricing"
           },
           {
+            "label": "News & Insights",
+            "href": "/news"
+          },
+          {
             "label": "Contact",
             "href": "/contact"
           }
@@ -900,6 +904,10 @@ const editorialDefaults = {
     {
       "label": "Careers",
       "href": "/careers"
+    },
+    {
+      "label": "News & Insights",
+      "href": "/news"
     },
     {
       "label": "Contact",

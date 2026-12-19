@@ -92,7 +92,7 @@ Off-grid and battery-backed designs add storage, but most rooftop systems sold t
 5. **Inspection and metering.** The utility inspects the plant and signs the metering agreement under state regulations before the system is commissioned.
 6. **Commissioning and handover**, including operating instructions and a note on safe cleaning.
 
-The MNRE guidelines for PM Surya Ghar describe the same sequence for subsidised residential systems: the vendor installs and educates the consumer on maintenance and safety, then the DISCOM inspects the system and the metering agreement is signed. Checked against the official MNRE guidelines on 19 December 2026. If you are considering the subsidy route, our [PM Surya Ghar eligibility and application guide](/news/pm-surya-ghar-yojana-eligibility-application-guide) goes through it in detail.
+The MNRE guidelines for PM Surya Ghar describe the same sequence for subsidised residential systems: the vendor installs and educates the consumer on maintenance and safety, then the DISCOM inspects the system and the metering agreement is signed. Based on the MNRE scheme guidelines (PDF published on mnre.gov.in in 2025), read on 19 December 2026; confirm the current position on the official portal. If you are considering the subsidy route, our [PM Surya Ghar eligibility and application guide](/news/pm-surya-ghar-yojana-eligibility-application-guide) goes through it in detail.
 
 ## What you gain from rooftop solar
 
@@ -233,7 +233,7 @@ Solar DC wiring stays live whenever light falls on the panels, even if the inver
 
 Maintenance includes paperwork. Keep a copy of your metering agreement, commissioning documents and warranty cards. If a meter fault or billing problem appears, your distribution company handles it, and your service provider can help you describe the issue. For Chhattisgarh, CSPDCL has a [solar portal](https://solar.cspdcl.co.in/) with current information for rooftop consumers.
 
-The MNRE guidelines for PM Surya Ghar also describe generation data being tracked on the national portal and the vendor educating the consumer on maintenance and safety. Checked against the official MNRE guidelines on 19 December 2026.
+The MNRE guidelines for PM Surya Ghar also describe generation data being tracked on the national portal and the vendor educating the consumer on maintenance and safety. Based on the MNRE scheme guidelines (PDF published on mnre.gov.in in 2025), read on 19 December 2026; confirm the current position on the official portal.
 
 ## A simple maintenance calendar
 
@@ -347,7 +347,7 @@ Remote sites cost more to supply and service. Shading, wind exposure and dust le
 
 Central financial assistance exists for residential rooftop systems, but not for commercial or industrial ones. The guidelines say the assistance is calculated on a benchmark basis for the first 2 kW and additional capacity up to 3 kW, with no additional assistance beyond 3 kW. We do not quote the rupee amounts here because they sit in official tables that can be revised; read them on the official source. State governments may add their own support, and we have not verified any Chhattisgarh top-up, so please check with CSPDCL or the state agency. Our [PM Surya Ghar application guide](/news/pm-surya-ghar-yojana-eligibility-application-guide) explains the process.
 
-Checked against the official MNRE guidelines on 19 December 2026. Scheme terms can change, so confirm on the official portal.
+Based on the MNRE scheme guidelines (PDF published on mnre.gov.in in 2025), read on 19 December 2026; confirm the current position on the official portal. Scheme terms can change, so confirm on the official portal.
 
 ## How the guidelines treat price
 
@@ -434,11 +434,11 @@ Cost estimates only mean something after a site visit. If you would like a quota
       PIB_CABINET,
       CSPDCL_SOLAR,
     ],
-    body: `PM Surya Ghar: Muft Bijli Yojana is the central government's rooftop solar scheme for households. Eligible residential consumers who install a grid-connected rooftop system through a registered vendor can receive central financial assistance (CFA), and everything runs through one national portal. This guide summarises the scheme's rules as set out in the official MNRE guidelines. Checked against the official MNRE guidelines on 19 December 2026. Confirm anything time-sensitive on the portal.
+    body: `PM Surya Ghar: Muft Bijli Yojana is the central government's rooftop solar scheme for households. Eligible residential consumers who install a grid-connected rooftop system through a registered vendor can receive central financial assistance (CFA), and everything runs through one national portal. This guide summarises the scheme's rules as set out in the official MNRE guidelines. Based on the MNRE scheme guidelines (PDF published on mnre.gov.in in 2025), read on 19 December 2026; confirm the current position on the official portal. Confirm anything time-sensitive on the portal.
 
 ## The scheme in brief
 
-According to the guidelines, the scheme was approved on 29 February 2024, has an outlay of Rs 75,021 crore, and is to be implemented till FY 2026-27. Its stated objectives include achieving 1 crore rooftop solar installations in the residential sector. The scheme is fund-limited: the national portal accepts up to 1 crore active applications, and only those are considered for release of assistance. Because the programme runs to FY 2026-27, check the portal for its current status before you plan around it.
+According to the guidelines, the scheme was approved on 29 February 2024, has an outlay of Rs 75,021 crore, and is to be implemented till FY 2026-27. That period ends in a few months, and it may be extended or closed, so confirm the scheme is still accepting applications before you plan around it. Its stated objectives include achieving 1 crore rooftop solar installations in the residential sector. The scheme is fund-limited: the national portal accepts up to 1 crore active applications, and only those are considered for release of assistance. Because the programme runs to FY 2026-27, check the portal for its current status before you plan around it.
 
 ## Who is eligible
 
@@ -462,7 +462,7 @@ The guidelines express the assistance as a share of a benchmark cost:
 - **Additional capacity up to 3 kW:** 40% of the benchmark cost of the additional capacity.
 - **Beyond 3 kW:** no additional assistance.
 
-Assistance is based on the installed DC capacity of the modules, not the inverter rating. The benchmark cost can be revised, so read the current rupee amounts on the official portal instead of relying on a number from an article or an advertisement. The guidelines also say that states may add their own subsidy, integrated with the national portal. We could not verify any Chhattisgarh state top-up amount, so please ask CSPDCL or the state agency whether one applies. CSPDCL's [solar portal](https://solar.cspdcl.co.in/) is the starting point for local information.
+Assistance is based on the installed DC capacity of the modules, not the inverter rating. The benchmark cost can be revised, so read the current rupee amounts on the official portal instead of relying on a number from an article or an advertisement. The guidelines also say that states may supplement the central assistance, subject to the scheme guidelines. We could not verify any Chhattisgarh state top-up amount, so please ask CSPDCL or the state agency whether one applies. CSPDCL's [solar portal](https://solar.cspdcl.co.in/) is the starting point for local information.
 
 ## Application steps
 
@@ -596,7 +596,7 @@ That list helps you judge a service visit: you should leave knowing what was che
 
 If the inverter is under warranty, report the fault to the supplier in writing and follow the warranty process; unauthorised repairs can complicate a claim. Out of warranty, ask for a written diagnosis before deciding. Repair may suit a simple fault; replacement may make sense if failures repeat or parts are unavailable. When replacing, the new inverter must suit the array, and for grid-connected systems the DISCOM may need to be informed, depending on local rules.
 
-Subsidised systems have rules too. The MNRE guidelines for PM Surya Ghar say assistance is based on the module capacity and that the inverter should meet the technical specification defined in the scheme. Checked against the official MNRE guidelines on 19 December 2026.
+Subsidised systems have rules too. The MNRE guidelines for PM Surya Ghar say assistance is based on the module capacity and that the inverter should meet the technical specification defined in the scheme. Based on the MNRE scheme guidelines (PDF published on mnre.gov.in in 2025), read on 19 December 2026; confirm the current position on the official portal.
 
 ## Prevent repeat problems
 
@@ -719,7 +719,7 @@ Both options connect through your distribution company, which decides on meterin
 
 ### Subsidy eligibility
 
-For the central residential scheme, the MNRE guidelines describe eligible systems as grid-connected plants tagged to a residential connection and installed on a roof, terrace, balcony or elevated structure. They also state that no central financial assistance applies to commercial, industrial or government segments, and that off-grid installations are not eligible. Checked against the official MNRE guidelines on 19 December 2026. Because rules can change, confirm on the official portal. Our [PM Surya Ghar guide](/news/pm-surya-ghar-yojana-eligibility-application-guide) summarises what we could verify.
+For the central residential scheme, the MNRE guidelines describe eligible systems as grid-connected plants tagged to a residential connection and installed on a roof, terrace, balcony or elevated structure. They also state that no central financial assistance applies to commercial, industrial or government segments, and that off-grid installations are not eligible. Based on the MNRE scheme guidelines (PDF published on mnre.gov.in in 2025), read on 19 December 2026; confirm the current position on the official portal. Because rules can change, confirm on the official portal. Our [PM Surya Ghar guide](/news/pm-surya-ghar-yojana-eligibility-application-guide) summarises what we could verify.
 
 ## A quick decision guide
 
@@ -818,7 +818,7 @@ Grid-connected systems connect through your distribution company, which sets the
 
 ## Subsidy: what applies and what does not
 
-The central residential assistance under PM Surya Ghar does not extend to businesses. The MNRE guidelines say no assistance is provided to non-residential segments, including government, commercial and industrial. Checked against the official MNRE guidelines on 19 December 2026. Other incentives, tax treatments or financing routes may exist or change over time; we have not verified any here, so ask your financial and tax advisers and check official notifications. Do not budget on an incentive you have not confirmed.
+The central residential assistance under PM Surya Ghar does not extend to businesses. The MNRE guidelines say no assistance is provided to non-residential segments, including government, commercial and industrial. Based on the MNRE scheme guidelines (PDF published on mnre.gov.in in 2025), read on 19 December 2026; confirm the current position on the official portal. Other incentives, tax treatments or financing routes may exist or change over time; we have not verified any here, so ask your financial and tax advisers and check official notifications. Do not budget on an incentive you have not confirmed.
 
 ## Module and equipment rules
 

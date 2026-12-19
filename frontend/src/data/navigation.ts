@@ -102,7 +102,7 @@ export const NAV_LINKS: NavItem[] = [
   { label: 'Services', href: '/services' },
   { label: 'Investors', href: '/investors' },
   { label: 'Careers', href: '/careers' },
-  { label: 'Recent Updates', href: '/news' },
+  { label: 'News & Insights', href: '/news' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -144,3 +144,14 @@ const LEGACY_PAGE_ANCHORS: Record<string, string> = {
 }
 
 export const pageHref = (href: string) => LEGACY_PAGE_ANCHORS[href] ?? href
+
+export const NEWS_LINK = { label: 'News & Insights', href: '/news' } as const
+
+/**
+ * Stored navigation and footer content (saved in the CMS database before the News page had
+ * articles) may not list /news. Keep a crawlable link in place regardless, without duplicating one
+ * an editor already added.
+ */
+export function withNewsLink<T extends { label: string; href: string }>(links: T[]): (T | typeof NEWS_LINK)[] {
+  return links.some((l) => l.href === NEWS_LINK.href || l.href === '/news/') ? links : [...links, NEWS_LINK]
+}

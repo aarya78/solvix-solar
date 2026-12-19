@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { fail } from '../admin/http.js'
 import { idParam } from '../admin/policy.js'
 import type { AdminStore } from '../admin/store.js'
+import { unlinkMissingArticles } from './markdown.js'
 import { articleInput, articlePatch, adminListQuery, publicListQuery, recentQuery, slugParam } from './policy.js'
 import type { ArticleStore } from './store.js'
 
@@ -31,7 +32,8 @@ export function createArticlesRouter(store: ArticleStore) {
     if (!slug.success) { res.status(404).json({ error: 'Article not found.' }); return }
     const article = await store.getPublishedBySlug(slug.data)
     if (!article) { res.status(404).json({ error: 'Article not found.' }); return }
-    res.json({ article, related: await store.relatedPublished(article.slug!, article.category, 3) })
+    const live = new Set((await store.publishedForSitemap()).map((a) => a.slug))
+    res.json({ article: { ...article, body: article.body ? unlinkMissingArticles(article.body, live) : article.body }, related: await store.relatedPublished(article.slug!, article.category, 3) })
   })
 
   return router

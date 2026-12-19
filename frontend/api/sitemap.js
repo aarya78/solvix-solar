@@ -29,14 +29,14 @@ async function fetchXml(url, ms, fetchImpl) {
   return isValidSitemap(xml) ? xml : null
 }
 
-export async function resolveSitemap(fetchImpl = fetch) {
+export async function resolveSitemap(fetchImpl = fetch, { apiMs = 8000, staticMs = 5000 } = {}) {
   try {
-    const xml = await fetchXml(API_SITEMAP, 8000, fetchImpl)
+    const xml = await fetchXml(API_SITEMAP, apiMs, fetchImpl)
     if (xml) { lastGood = xml; return { xml, source: 'api' } }
   } catch { /* fall through to the next layer */ }
   if (lastGood) return { xml: lastGood, source: 'function-memory' }
   try {
-    const xml = await fetchXml(STATIC_SITEMAP, 5000, fetchImpl)
+    const xml = await fetchXml(STATIC_SITEMAP, staticMs, fetchImpl)
     if (xml) return { xml, source: 'static-fallback' }
   } catch { /* fall through */ }
   return null
@@ -44,8 +44,8 @@ export async function resolveSitemap(fetchImpl = fetch) {
 
 export function resetForTests() { lastGood = null }
 
-export default async function handler(_req, res) {
-  const found = await resolveSitemap()
+export default async function handler(_req, res, fetchImpl = fetch) {
+  const found = await resolveSitemap(fetchImpl)
   if (!found) {
     res.status(503).setHeader('Retry-After', '300')
     res.setHeader('Content-Type', 'text/plain; charset=utf-8').setHeader('Cache-Control', 'no-store')

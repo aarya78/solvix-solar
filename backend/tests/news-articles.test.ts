@@ -171,6 +171,17 @@ test('news articles: drafts, publishing, slugs, admin rules, head metadata, inde
     assert.deepEqual(crumbs.itemListElement.map((i: { position: number }) => i.position), [1, 2, 3])
   })
 
+  await t.test('links to sibling articles that are not published are not rendered as links', async () => {
+    const list = await (await adminCall('/api/admin/articles')).json() as { items: { id: string; slug: string }[] }
+    const id = list.items.find((i) => i.slug === 'first-draft')!.id
+    await adminCall(`/api/admin/articles/${id}`, { method: 'PATCH', body: { body: 'See [the sibling](/news/second-draft) and [contact us](/contact).' } })
+    const api = await (await call('/api/articles/first-draft')).json() as { article: { body: string } }
+    assert.equal(api.article.body, 'See the sibling and [contact us](/contact).')
+    const html = await (await call('/api/site?path=/news/first-draft')).text()
+    assert.equal(html.includes('/news/second-draft'), false)
+    assert.ok(html.includes('href="/contact"'))
+  })
+
   await t.test('/news stays noindex with no full articles and becomes indexable once one is published', async () => {
     // A legacy card alone must not make /news indexable.
     const before = await articles.publishedForSitemap()
@@ -276,4 +287,54 @@ test('static sitemap file matches the generator and the Vercel function never se
   // nothing anywhere -> null (handler answers 503 plain text)
   fn.resetForTests()
   assert.equal(await fn.resolveSitemap(thrown), null)
+})
+
+test('sitemap function: timeout, invalid XML, cold start and the HTTP response it sends', async () => {
+  const fn = await import('../../frontend/api/sitemap.js') as {
+    default: (req: unknown, res: unknown, f: typeof fetch) => Promise<void>
+    resolveSitemap: (f: typeof fetch, o?: { apiMs?: number; staticMs?: number }) => Promise<{ xml: string; source: string } | null>
+    resetForTests: () => void
+  }
+  const staticXml = renderSitemap([])
+  const live = renderSitemap([{ slug: 'live-post', modifiedAt: new Date('2026-12-19') }])
+  const ok = (body: string) => ({ ok: true, text: async () => body }) as unknown as Response
+  const hang = ((_url: string, init: { signal: AbortSignal }) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))))) as unknown as typeof fetch
+  const byUrl = (api: () => Promise<Response>) => (async (url: string) => (String(url).includes('onrender') ? api() : ok(staticXml))) as unknown as typeof fetch
+
+  fn.resetForTests()
+  // API timeout on a cold instance: static fallback within the timeout window, not a hang
+  const started = Date.now()
+  const timedOut = await fn.resolveSitemap(((url: string, init: { signal: AbortSignal }) => (String(url).includes('onrender') ? (hang as unknown as (u: string, i: unknown) => Promise<Response>)(url, init) : Promise.resolve(ok(staticXml)))) as unknown as typeof fetch, { apiMs: 50 })
+  assert.equal(timedOut!.source, 'static-fallback')
+  assert.ok(Date.now() - started < 2000)
+  // invalid XML shapes are never served (HTML, truncated, wrong root, empty urlset, injected script)
+  for (const bad of ['<html><body>Bad Gateway</body></html>', live.slice(0, 120), '<?xml version="1.0" encoding="UTF-8"?><feed/>', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>', live.replace('<url>', '<script/><url>')]) {
+    fn.resetForTests()
+    const r = await fn.resolveSitemap(byUrl(async () => ok(bad)))
+    assert.equal(r!.source, 'static-fallback', bad.slice(0, 30))
+    assert.equal(r!.xml, staticXml)
+  }
+  // handler: healthy -> 200 application/xml with edge caching; failure everywhere -> 503 plain text, never HTML
+  const send = async (f: typeof fetch) => {
+    const headers: Record<string, string> = {}
+    const res = { code: 0, body: '', status(c: number) { this.code = c; return this }, setHeader(k: string, v: string) { headers[k.toLowerCase()] = v; return this }, end(b: string) { this.body = b } }
+    await fn.default({}, res, f)
+    return { res, headers }
+  }
+  fn.resetForTests()
+  const healthy = await send(byUrl(async () => ok(live)))
+  assert.equal(healthy.res.code, 200)
+  assert.match(healthy.headers['content-type']!, /^application\/xml/)
+  assert.match(healthy.headers['cache-control']!, /s-maxage=900.*stale-while-revalidate/)
+  assert.equal(healthy.headers['x-sitemap-source'], 'api')
+  fn.resetForTests()
+  const degraded = await send(byUrl(async () => { throw new Error('502') }))
+  assert.equal(degraded.headers['x-sitemap-source'], 'static-fallback')
+  assert.match(degraded.headers['cache-control']!, /s-maxage=60$/)
+  fn.resetForTests()
+  const nothing = await send((async () => { throw new Error('offline') }) as unknown as typeof fetch)
+  assert.equal(nothing.res.code, 503)
+  assert.match(nothing.headers['content-type']!, /^text\/plain/)
+  assert.equal(nothing.headers['retry-after'], '300')
+  assert.equal(/<html|<urlset/i.test(nothing.res.body), false)
 })

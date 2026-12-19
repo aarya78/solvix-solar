@@ -5,6 +5,7 @@ import { isBlockKey, isPublicBlock, validateBlock, type BlockKey } from './catal
 import { renderSiteHead } from './head.js'
 import { articlePage } from '../articles/render.js'
 import { slugParam } from '../articles/policy.js'
+import { unlinkMissingArticles } from '../articles/markdown.js'
 import type { ArticleStore } from '../articles/store.js'
 import { resolveBlock } from './catalog.js'
 import { seoPages } from './defaults.js'
@@ -56,7 +57,9 @@ export function createSiteRouter(
       catch { res.status(503).send('Article temporarily unavailable'); return }
       if (!article) { res.status(404).send(renderSiteHead(shell, path, blocks)); return }
       const settings = resolveBlock('site.settings', blocks['site.settings'])
-      res.send(renderSiteHead(shell, path, blocks, { page: articlePage(article, settings.origin, settings.name) }))
+      const live = new Set(((await articles?.publishedForSitemap()) ?? []).map((a) => a.slug))
+      const visible = { ...article, body: article.body ? unlinkMissingArticles(article.body, live) : article.body }
+      res.send(renderSiteHead(shell, path, blocks, { page: articlePage(visible, settings.origin, settings.name) }))
       return
     }
     // /news is noindex until at least one full article is published, then it indexes by itself.

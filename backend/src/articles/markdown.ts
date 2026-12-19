@@ -122,3 +122,11 @@ export const markdownToHtml = (source: string) => blocksToHtml(parseMarkdown(sou
 export function plainText(nodes: Inline[]): string {
   return nodes.map((n) => (n.t === 'text' ? n.v : plainText(n.c))).join('')
 }
+
+/**
+ * Articles link to each other. Until a sibling is published its URL would be a 404, so links to
+ * /news/<slug> pages that are not live are replaced by their plain text.
+ */
+export function unlinkMissingArticles(markdown: string, liveSlugs: ReadonlySet<string>): string {
+  return markdown.replace(/\[([^\]]+)\]\(\/news\/([a-z0-9-]+)\/?\)/g, (m, text: string, slug: string) => (liveSlugs.has(slug) ? m : text))
+}

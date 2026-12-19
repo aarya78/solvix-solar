@@ -108,5 +108,65 @@ Unpublish articles in the admin (removes them from the site and sitemap at once)
 - `seed.test.ts` hero-slide mismatch (pre-existing).
 - Article 4 relies on the MNRE guidelines PDF; portal and PIB pages were unreachable to the agent.
 - Admin "Sections"/CMS and home "Recent Updates" tabs are unchanged; articles with slugs appear there and link to their pages.
-- Header navigation does not yet link to `/news` (add a link once articles are live).
+- (Resolved in this update) Header and footer now link to News & Insights.
 - Articles are general education; no company-news items exist yet.
+
+---
+
+# Staging verification (2026-12-19)
+
+## 13. What could and could not be done
+| Requested | Status |
+|---|---|
+| Confirm the DB is isolated staging | **No staging database exists or was provided.** `backend/.env` points at a hosted Supabase pooler whose environment I cannot confirm, so it was **never used**: no migration, seed or query touched it. |
+| Local PostgreSQL in Docker | Docker Desktop's engine did not start on this machine. |
+| Used instead | A disposable **in-process PostgreSQL (PGlite)** running the real SQL migrations (0000 to 0013), the real seed code and the real API (`createApp`). It matches production's SQL dialect but is not the managed database, so connection pooling, permissions and the `drizzle-kit migrate` journal path are untested. |
+| Vercel preview connected to staging | **Not done.** No Vercel CLI/credentials here, and `vercel.json` proxies `/api` to the production Render service, so a preview would call production, which does not have this code or migration 0013. Needs a staging Render service plus a preview-specific API origin (see section 16). |
+| Preview not indexable | Not applicable until a preview exists; recommended: Vercel preview deployments send `X-Robots-Tag: noindex` by default, but confirm on the real preview. |
+
+## 14. Seed results (PGlite staging, after applying 0013 to a database that already held a legacy card)
+- Dry run: **8 would be inserted as drafts, 0 skipped, 0 failed validation.** Nothing written.
+- Seed: **8 inserted as drafts**, 0 skipped, 0 failed.
+- Second run after editing one article by hand: **0 inserted, 8 skipped**. The edited title survived, 9 rows total (8 + legacy card), 1 published (the legacy card, untouched), 0 seeded articles published.
+- The real CLI (`npm run db:seed:articles -- --dry-run`) was not run because it needs a network Postgres; the same functions it calls were run, and the CLI argument handling is trivial (`--dry-run` or nothing; anything else prints usage).
+
+## 15. Publication lifecycle (real API over the staging database)
+| State | Article API | Article page | /news robots | Sitemap |
+|---|---|---|---|---|
+| All drafts | 404 | 404, `noindex,follow` | `noindex,follow` | 6 static URLs, no `/news` |
+| One article published | 200 | 200, `index,follow` | `index,follow` | 8 URLs: static pages, `/news`, the article |
+| Unpublished again | 404 | 404, `noindex,follow` | `noindex,follow` | back to 6 URLs |
+
+Published page checked: unique title, self-canonical (`https://solvixgroup.in/news/<slug>`), `og:type=article` with title, url and image, JSON-LD `BlogPosting` and `BreadcrumbList`, one `<h1>`, about 1,250 words of article text in the server HTML (no JavaScript needed), the article listed on `/news` with a `/news/<slug>` link. Unknown slug and draft slug: genuine 404. **Bug found and fixed:** published articles linked to sibling articles that were still drafts (404 links). The server now renders links to unpublished articles as plain text (`unlinkMissingArticles`, with a test); they become links automatically as siblings are published.
+
+## 16. Vercel preview: what is needed
+1. A staging API (Render service with its own database; run `db:migrate` and `db:seed:articles` there).
+2. A preview-only API origin: `vercel.json` has the Render URL hard-coded in rewrites, so the preview needs an environment-specific copy of those rewrites (or Vercel's preview-scoped rewrite via a separate project/`vercel.staging.json`).
+3. Then re-run the checks in sections 15 and 17 against the preview URL, including the mobile checks and the admin editor over HTTPS.
+Offer: give me the staging API URL (and a Vercel token or the preview URL) and I will run them.
+
+## 17. Sitemap failure tests (Vercel function logic, automated in `tests/news-articles.test.ts`)
+| Scenario | Result |
+|---|---|
+| Healthy API | 200, `application/xml`, `s-maxage=900, stale-while-revalidate=86400`, `X-Sitemap-Source: api` |
+| API 502 / network error, warm instance | last good copy from memory (`function-memory`) |
+| API timeout (hanging request) | aborted at the timeout, falls back (static file on a cold instance); no hang |
+| API returns HTML, truncated XML, wrong root, empty `urlset` or an injected `<script>` | rejected by validation; fallback served |
+| Cold start + API down | `sitemap-static.xml` (static pages only), `s-maxage=60` |
+| Everything unavailable | **503, `text/plain`, `Retry-After: 300`**, no HTML, no empty sitemap |
+| Database failure inside the API | API serves its own last good copy (`stale`) or 503 plain text |
+
+Limits of the in-memory copy: Vercel function instances are created and recycled at any time, so memory is only a best-effort layer and a cold instance during an API outage serves the static, article-less sitemap (valid, but temporarily missing article URLs). The edge cache (`s-maxage` with `stale-while-revalidate`) is what normally protects crawlers. These automated tests run the function code with simulated `fetch`; they are **not** a test of the deployed Vercel behaviour (cache headers, routing precedence), which needs the preview.
+
+## 18. Navigation
+"News & Insights" (`/news`) was added to the header's More menu (so it appears in the mobile hamburger too) and to the footer's Company column, as real `<a href>` links. Saved CMS navigation/footer content that predates this is handled in code (`withNewsLink`), so the link appears even where the stored content does not list it, and is never duplicated. Checked at 1440, 768 and 390 px: link present in the menu and footer, no horizontal overflow, hamburger still opens and lists all items. The desktop layout and mobile menu are otherwise unchanged.
+
+## 19. Government-scheme claims: independent re-check
+A second, independent pass checked every scheme statement in the articles against the MNRE guidelines PDF (57 pages): approval date, outlay, implementation period, 1 crore application limit, residential-only eligibility, subsidy structure (60% of benchmark for the first 2 kW, 40% for the additional capacity up to 3 kW, none beyond), DC-capacity basis, domestic-content requirement, application steps, deemed feasibility up to 10 kW, 15-day processing, loan credit order. **Result: no contradictions found.** `pmsuryaghar.gov.in` and PIB returned 403 and the CSPDCL portal rendered no content, so those could not be consulted; anything depending on them (state top-up, CSPDCL rules) stays unstated. Wording changed after the check: the "checked" note now says it is based on the 2025 MNRE PDF and to confirm the current position on the portal; article 4 now warns that the scheme period (to FY 2026-27) ends in a few months and may be extended or closed; "states may add their own subsidy, integrated with the national portal" became "states may supplement the central assistance, subject to the scheme guidelines" (the portal-integration part was not in the source).
+Official rupee figures exist in the PDF (benchmark cost, central assistance per kW, caps, effective 13 Feb 2024) but are **deliberately not in the articles** because the benchmark can be revised; adding them is an owner decision.
+
+## 20. The unrelated `seed.test.ts` failure: root cause (not fixed here)
+`tests/seed.test.ts` first asserts that every `CONTENT_BLOCKS` entry in `backend/src/db/seed-data.ts` equals `contentDefaults` in `backend/src/cms/defaults.ts`. The hero's secondary button reads **"Watch our film"** in `seed-data.ts` but **"Explore our energy journey"** in `defaults.ts`. The default was changed in the UI commits of 5 and 8 December ("Update ui" `9ba970b`, "Improve design ui" `94e0fce`) and the seed snapshot was never updated. The test is not part of `npm run test:no-db`, so CI-style runs did not notice. Fix (separate PR): update the label in `seed-data.ts` to match `defaults.ts`, or confirm which wording is intended. Production is unaffected because the seed only inserts missing rows.
+
+## 21. Production deployment and rollback (unchanged, with additions)
+See sections 10 and 11. Additions: seed only after the migration; publish all eight together, or accept that sibling links appear gradually; verify on a real preview/staging before production.
