@@ -2401,9 +2401,9 @@ const editorialDefaults = {
     "noIndex": false
   },
   "seo.services": {
-    "title": "Solar O&M Services & Maintenance in Bhilai | Solvix Group",
+    "title": "Solar O&M Services in Bhilai | Solvix Group",
     "description": "Solar O&M, solar plant maintenance, panel cleaning and inverter repair from Solvix Group in Bhilai, Chhattisgarh. Request a service visit.",
-    "ogTitle": "Solar O&M Services & Maintenance in Bhilai | Solvix Group",
+    "ogTitle": "Solar O&M Services in Bhilai | Solvix Group",
     "ogDescription": "Solar O&M, solar plant maintenance, panel cleaning and inverter repair from Solvix Group in Bhilai, Chhattisgarh. Request a service visit.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false

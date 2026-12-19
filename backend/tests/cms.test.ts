@@ -115,6 +115,19 @@ test('stored legacy SEO titles no longer override current defaults, edited ones 
   assert.equal(out[2]!.value, 1)
 })
 
+test('every superseded /services title is replaced, and a custom services title survives', async () => {
+  const { applySeoDefaults } = await import('../src/cms/seo-legacy.js')
+  const base = contentDefaults['seo.services']
+  for (const title of ['Solar & Electrical Service and Maintenance | Solvix Group', 'Solar O&M & Panel Maintenance in Bhilai | Solvix Group', 'Solar O&M Services & Maintenance in Bhilai | Solvix Group']) {
+    const [row] = applySeoDefaults([{ key: 'seo.services', value: { ...base, title } }])
+    assert.deepEqual(row!.value, base, title)
+  }
+  const custom = { ...base, title: 'Our maintenance team', description: 'Edited by an admin' }
+  assert.deepEqual(applySeoDefaults([{ key: 'seo.services', value: custom }])[0]!.value, custom)
+  // the current default itself is never rewritten into something else
+  assert.deepEqual(applySeoDefaults([{ key: 'seo.services', value: base }])[0]!.value, base)
+})
+
 test('/news is noindex and absent from the sitemap; indexable pages carry unique titles within 60 chars', async () => {
   const { readFile } = await import('node:fs/promises')
   const xml = await readFile(new URL('../../frontend/public/sitemap.xml', import.meta.url), 'utf8')

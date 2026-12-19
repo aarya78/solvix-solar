@@ -287,7 +287,7 @@ Lengths checked (titles ≤ 60, descriptions ≤ 160). These replace the metadat
 | URL | Recommended title | Recommended meta description |
 |---|---|---|
 | `/` **(fix)** | Solar EPC Company in Bhilai, Chhattisgarh | Solvix Group | Rooftop, commercial and industrial solar, battery storage and LT/HT panels from Solvix Group in Bhilai. Free site survey and PM Surya Ghar subsidy support. |
-| `/services` | Solar Panel Maintenance & AMC in Bhilai | Solvix Group | Solar panel cleaning, inverter repair, generation-drop diagnosis and annual maintenance, plus electrical panel and lighting service. Request a visit in Bhilai. |
+| `/services` | Solar O&M Services in Bhilai | Solvix Group | Solar panel cleaning, inverter repair, generation-drop diagnosis and annual maintenance, plus electrical panel and lighting service. Request a visit in Bhilai. |
 | `/investors` | Solar Investors & Channel Partners | Solvix Group | Partner with Solvix Group: investment in solar and battery storage projects, dealership and channel partnerships, EPC subcontracting and PSU work. Request a meeting. |
 | `/careers` | Solar & Electrical Jobs in Bhilai | Solvix Group | See open roles at Solvix Group in Bhilai: solar design engineer, BESS field technician, electrical panel designer and engineering internships. Send your CV. |
 | `/news` | Solar, Wind & Storage News for India | Solvix Group | Latest solar, wind, battery storage and policy news for India, with updates from Solvix Group. *(Or set `noindex` until it has original content.)* |
@@ -419,7 +419,7 @@ Each would be a substantial original article (and not a landing page), reviewed 
 
 | Item | Status |
 |---|---|
-| Titles and descriptions for the seven pages | **Done in code** (branch `seo/phase2-metadata`, not deployed). `/services` updated again here to lead with "Solar O&M Services" |
+| Titles and descriptions for the seven pages | **Done in code** (branch `seo/phase2-metadata`, not deployed). `/services` title is "Solar O&M Services in Bhilai | Solvix Group" (primary keyword plus the local qualifier; the description carries "solar plant maintenance", panel cleaning and inverter repair; no India-wide coverage is claimed because the service area is unverified, while the keyword strategy stays India-first) |
 | `/news` noindex,follow and removed from sitemap | Done in code |
 | Stored CMS titles no longer override the defaults | Done in code |
 | Header links to real `/careers` and `/investors` pages | Done in code (commit also pushed as `fix/header-page-links`) |
