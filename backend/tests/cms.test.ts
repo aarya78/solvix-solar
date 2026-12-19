@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { blockKeys, contentDefaults, resolveBlock, safeUrl, validateBlock } from '../src/cms/catalog.js'
+import { blockKeys, contentDefaults, resolveBlock, safeUrl, seoPages, validateBlock, type BlockKey } from '../src/cms/catalog.js'
 import { renderSiteHead } from '../src/cms/site.js'
 import { imageFocus, imageFocusStyle, withImageFocus } from '../../frontend/src/lib/media.ts'
 
@@ -78,4 +78,27 @@ test('indexing policy: public business pages are indexable, private and unknown 
   const titles = indexable.map((path) => renderSiteHead(shell, path, {}).match(/<title>([^<]*)<\/title>/)?.[1])
   assert.equal(new Set(titles).size, indexable.length)
   assert.match(renderSiteHead(shell, '/investors', {}), /rel="canonical" href="https:\/\/solvixgroup.in\/investors"/)
+})
+
+test('sitemap.xml lists only indexable canonical pages and contains nothing but the protocol elements', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const xml = await readFile(new URL('../../frontend/public/sitemap.xml', import.meta.url), 'utf8')
+  assert.equal(/<script/i.test(xml), false, 'no script elements')
+  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/)
+  const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?\s*<\/url>/g)]
+  assert.equal(entries.length, (xml.match(/<url>/g) ?? []).length, 'every <url> is a well-formed loc/lastmod pair')
+  const origin = contentDefaults['site.settings'].origin
+  const seen = new Set<string>()
+  for (const [, loc, lastmod] of entries) {
+    assert.equal(seen.has(loc!), false, `duplicate ${loc}`)
+    seen.add(loc!)
+    const path = new URL(loc!).pathname
+    assert.equal(loc, new URL(path, origin).href, `${loc} is the canonical form`)
+    assert.ok(Object.hasOwn(seoPages, path), `${path} is a known public route`)
+    const block = contentDefaults[`seo.${seoPages[path as keyof typeof seoPages]}` as BlockKey] as { noIndex: boolean }
+    assert.equal(block.noIndex, false, `${path} must not be noindex`)
+    assert.match(lastmod ?? '', /^\d{4}-\d{2}-\d{2}$/, `${path} lastmod is a W3C date`)
+    assert.ok(lastmod! <= new Date().toISOString().slice(0, 10), `${path} lastmod is not in the future`)
+  }
+  assert.ok(seen.has(`${origin}/investors`), '/investors is listed')
 })
