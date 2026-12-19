@@ -13,6 +13,7 @@ const CareersPage = lazy(() => import('./pages/CareersPage'))
 const InvestorsPage = lazy(() => import('./pages/InvestorsPage'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
 const NewsPage = lazy(() => import('./pages/NewsPage'))
+const ArticlePage = lazy(() => import('./pages/ArticlePage'))
 
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
@@ -50,7 +51,7 @@ const PAGE_TITLES: Record<string, string> = {
 }
 
 function pageTitle(pathname: string) {
-  return PAGE_TITLES[pathname] ?? 'Solvix Group'
+  return PAGE_TITLES[pathname] ?? (pathname.startsWith('/news/') ? 'Recent Updates' : 'Solvix Group')
 }
 
 const INTRO_GREETINGS = [
@@ -172,6 +173,7 @@ export default function App() {
     <Routes location={shown}>
       <Route path="/" element={<HomePage />} />
       <Route path="/news" element={<Suspense fallback={<div className="p-8">Loading updates…</div>}><NewsPage /></Suspense>} />
+      <Route path="/news/:slug" element={<Suspense fallback={<div className="p-8">Loading article…</div>}><ArticlePage /></Suspense>} />
       <Route path="/services" element={<Suspense fallback={<div className="p-8">Loading services…</div>}><ServicesPage /></Suspense>} />
       <Route path="/investors" element={<Suspense fallback={<div className="p-8">Loading investors…</div>}><InvestorsPage /></Suspense>} />
       <Route path="/privacy" element={<Suspense fallback={<div className="p-8">Loading privacy policy…</div>}><PrivacyPage /></Suspense>} />

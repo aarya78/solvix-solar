@@ -13,6 +13,7 @@ import { accountStore, type AccountStore } from './account/store.js'
 import { createCmsRouter } from './cms/router.js'
 import { createPublicMediaRouter } from './cms/media.js'
 import { createSiteRouter, siteDist } from './cms/site.js'
+import { createSitemapRouter } from './cms/sitemap.js'
 import { createAdminRouter } from './admin/router.js'
 import { createTrackingRouter } from './tracking/router.js'
 import { createArticlesRouter } from './articles/router.js'
@@ -58,7 +59,8 @@ export function createApp(store: SubmissionStore = submissionStore, content: Pub
   app.use('/api/panel-jobs', createPanelsRouter(() => content.publishedPanels()))
   app.use('/api/cms', createCmsRouter(content))
   app.use('/api/media', createPublicMediaRouter(content.media))
-  app.use('/api/site', createSiteRouter(content))
+  app.use('/api/site', createSiteRouter(content, undefined, articles))
+  app.use('/api/sitemap.xml', createSitemapRouter(() => articles.publishedForSitemap()))
   app.use('/api/site-assets', express.static(path.join(siteDist,'assets'), { immutable:true, maxAge:'1y', fallthrough:false }))
   app.get('/api/news',async(req,res)=>{
     if(typeof req.query.topic!=='string'||req.query.topic.length>48){res.status(400).json({error:'Invalid news topic.'});return}

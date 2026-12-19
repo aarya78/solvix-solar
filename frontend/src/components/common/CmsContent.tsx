@@ -55,6 +55,9 @@ export function CmsContent({ children }: { children: (version: number) => ReactN
     }
   }, [pathname])
   useEffect(() => {
+    // News article pages (and the robots directive of /news, which depends on published
+    // articles) set their own head; the generic block-based head would mark them noindex.
+    if (pathname.startsWith('/news/')) return
     const page = Object.hasOwn(seoPages, pathname) ? seoPages[pathname as keyof typeof seoPages] : 'notFound'
     const key = `seo.${page}` as Extract<BlockKey, `seo.${string}`>
     const seo = cmsBlock(key, contentDefaults[key])
@@ -74,7 +77,7 @@ export function CmsContent({ children }: { children: (version: number) => ReactN
       element.content = content
     }
     meta('description', seo.description)
-    meta('robots', seo.noIndex ? 'noindex,follow' : 'index,follow')
+    if (pathname !== '/news') meta('robots', seo.noIndex ? 'noindex,follow' : 'index,follow')
     meta('og:title', seo.ogTitle, true)
     meta('og:description', seo.ogDescription, true)
     meta('og:image', new URL(seo.ogImage, settings.origin).href, true)

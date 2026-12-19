@@ -439,8 +439,24 @@ export const newsArticles = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     updatedBy: varchar("updated_by", { length: 200 }),
+    /* Full articles (added in 0013). All optional so legacy card rows stay valid. */
+    slug: varchar("slug", { length: 100 }),
+    body: text("body"),
+    seoTitle: varchar("seo_title", { length: 70 }),
+    seoDescription: varchar("seo_description", { length: 170 }),
+    primaryKeyword: varchar("primary_keyword", { length: 100 }),
+    secondaryKeywords: jsonb("secondary_keywords").$type<string[]>().notNull().default([]),
+    tags: jsonb("tags").$type<string[]>().notNull().default([]),
+    faqs: jsonb("faqs").$type<{ question: string; answer: string }[]>().notNull().default([]),
+    sources: jsonb("sources").$type<{ title: string; url: string; verifiedOn?: string }[]>().notNull().default([]),
+    imageAlt: varchar("image_alt", { length: 200 }),
+    cta: jsonb("cta").$type<{ label: string; href: string } | null>(),
+    contentKind: varchar("content_kind", { length: 24 }).notNull().default("education"),
   },
-  (t) => [index("news_articles_category_idx").on(t.category, t.publishedAt)],
+  (t) => [
+    index("news_articles_category_idx").on(t.category, t.publishedAt),
+    uniqueIndex("news_articles_slug_idx").on(t.slug),
+  ],
 );
 
 export type ServiceRequest = typeof serviceRequests.$inferSelect;

@@ -1,9 +1,10 @@
+import { Link } from 'react-router-dom'
 import { formatArticleDate, categoryName, type Article } from '@/lib/articles'
 
 const cardClass =
   'flex h-full flex-col gap-3 rounded-lg border border-line bg-white p-4 text-ink no-underline transition-[box-shadow,border-color] duration-200 hover:border-transparent hover:shadow-[0_14px_30px_rgba(10,27,51,0.08)]'
 
-/** Image, title and description. Opens the source in a new tab when the article has one. */
+/** Image, title and description. Full articles open /news/:slug; older cards open their source in a new tab. */
 export function ArticleCard({ article }: { article: Article }) {
   const body = (
     <>
@@ -18,6 +19,7 @@ export function ArticleCard({ article }: { article: Article }) {
       <p className="text-[14.5px] leading-relaxed text-body">{article.description}</p>
     </>
   );
+  if (article.slug) return <Link to={`/news/${article.slug}`} className={cardClass}>{body}</Link>
   return article.sourceUrl ? (
     <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className={cardClass}>{body}</a>
   ) : (

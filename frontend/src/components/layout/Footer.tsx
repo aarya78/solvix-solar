@@ -1,6 +1,6 @@
 import { cmsBlock, cmsValue, cmsTemplate } from "@/lib/cms";
 import { consentSettingsEvent } from "@/lib/tracking";
-import { CONTACT } from "@/data/navigation";
+import { CONTACT, withNewsLink } from "@/data/navigation";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
@@ -46,6 +46,10 @@ export function Footer() {
           ...col,
           links: col.links.filter((l) => l.href !== "#pricing"),
         }));
+  // Stored footer content may predate the News page; keep one crawlable link in the last column.
+  const footerColumns = columns.map((col, i) =>
+    i === columns.length - 1 ? { ...col, links: withNewsLink(col.links) } : col,
+  );
   const footerRef = useRef<HTMLElement>(null);
   const sunriseRef = useRef<HTMLDivElement>(null);
 
@@ -203,7 +207,7 @@ export function Footer() {
               </address>
             </div>
 
-            {columns.map((col) => (
+            {footerColumns.map((col) => (
               <nav
                 key={col.heading}
                 data-footer-reveal

@@ -4,7 +4,7 @@ import type { AnchorHTMLAttributes, CSSProperties } from "react";
 // import { HeaderSearch } from "@/components/layout/HeaderSearch";
 import { AccountMenu } from "@/components/account/AccountMenu";
 import CardNav, { type CardNavItem } from "@/components/CardNav";
-import { MEGA_MENUS, NAV_LINKS, pageHref } from "@/data/navigation";
+import { MEGA_MENUS, NAV_LINKS, pageHref, withNewsLink } from "@/data/navigation";
 import { useHomeSectionHref } from "@/hooks/useHomeSectionHref";
 
 /** Routes use the router; #section links stay plain anchors. */
@@ -29,7 +29,7 @@ export function Header() {
     {
       label: "More",
       description: "Services, investors, careers and contact.",
-      links: cmsBlock("navigation.links", NAV_LINKS).map((link) => ({
+      links: withNewsLink(cmsBlock("navigation.links", NAV_LINKS)).map((link) => ({
         label: link.label,
         href: homeHref(pageHref(link.href)),
       })),
