@@ -20,7 +20,7 @@ export default function CareersPage() {
   return <>
     <Header />
     <main id="top">
-      <h1 className="sr-only">Careers at Solvix Group</h1>
+      <h1 className="sr-only">Solar jobs and engineering careers at Solvix Group, Bhilai</h1>
       <Section id="roles" variant="soft">
         <SectionHeading
           title={['Find your ', 'role', ' at Solvix.']}

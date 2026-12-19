@@ -429,3 +429,16 @@ Each would be a substantial original article (and not a landing page), reviewed 
 | New pages (`/solar`, `/electrical-panels`, then others) | Not started; waiting on your facts |
 | Unverified claims (250+ households, 11+ clients, PM Surya Ghar vendor status, in-house fabrication, "lifetime O&M" in the home description block) | Left unchanged and flagged for your decision |
 | Search volume and difficulty | Unknown until Search Console / Keyword Planner data |
+
+
+## A6. Phase 3 on-page status (branch `seo/phase3-onpage`)
+
+| Page | Done | Deferred and why |
+|---|---|---|
+| `/services` | Visible H1 "Solar O&M services and plant maintenance in Bhilai"; intro; scope list limited to services the site already lists; how-a-request-works steps; enquiry buttons; link to `/contact` and `/` | Inspection, commissioning, monitoring and asset management are **not** mentioned until Solvix confirms them |
+| `/careers`, `/contact`, `/investors`, `/panel-designer` | H1 (screen-reader text, no visual change) aligned to the assigned primary keyword | Visible body copy needs verified facts (hours, address, role details, tool credits) |
+| `/` | Title and description done in Phase 2 | Hero and section copy are design-sensitive and CMS-managed; exact wording for approval, see below |
+| Image alt text | None changed | The six empty-alt images are decorative; the 11 client logos cannot be named without client permission |
+| Dedicated pages | Plan in `docs/seo/SERVICE-PAGES-PLAN.md` | Waiting on facts |
+
+Proposed home wording for approval (not applied): a one-paragraph introduction, for example "Solvix Group is a solar EPC company in Bhilai, Chhattisgarh. We install rooftop and commercial solar plants, battery storage and electrical panels, and we maintain solar plants and panels under O&M and annual maintenance contracts."
