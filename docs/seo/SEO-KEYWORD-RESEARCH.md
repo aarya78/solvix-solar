@@ -333,3 +333,99 @@ Lengths checked (titles ≤ 60, descriptions ≤ 160). These replace the metadat
 5. Whether to proceed with the new pages in Section 6, and whether you want Hindi content evaluated later.
 
 *No ranking, traffic or timing outcome can be promised. These steps remove technical barriers, match pages to real intent, and set up measurement so later decisions use data.*
+
+
+---
+
+# Addendum A: Google Trends integration and final keyword assignments (2026-12-19)
+
+Source added: `searched_with_top-searches_queries_IN_20261218-1230_20261219-1230.csv` (50 India queries, 18 to 19 December 2026). Everything in Sections 1 to 10 above is kept.
+
+**How to read the Trends numbers.** The CSV's "search interest" is a relative index inside that one 24-hour list (100 = the top query, "solar panel"). It is **not search volume**, and "increase percent" is day-on-day change. One day is a snapshot, not a trend. It is used here only to confirm what Indian searchers are using, never to claim volume or difficulty. Search volume and difficulty remain **unknown** until Search Console and Keyword Planner data exist.
+
+## A1. Trends queries: what to do with each
+
+| Group | Queries from the CSV (interest index) | Decision |
+|---|---|---|
+| Core solar demand | solar panel (100), solar system (74), solar energy (33), solar plant (22), solar panel price (18), solar panels (15) | Use as natural vocabulary in body copy of `/` and the future `/solar` page. Head terms are national and saturated; do not make them a page's primary keyword |
+| Rooftop and schemes | solar rooftop / rooftop solar (26, +80%), solar subsidy (30, +20%), pm solar (16), pm solar yojana (8, +30%), pm surya ghar (6), mnre (5, +140%), national portal solar (5), national portal for rooftop solar (4) | Informational. Serve through the PM Surya Ghar / subsidy guide (Section 6), verified against official sources. Do **not** use on commercial pages as claims of vendor status |
+| Products Solvix offers | solar street light (5), solar light / solar lights (26, 5) | Relevant: the site says Solvix installs LED and solar street lights and high masts. Belongs on the future `/lighting` page |
+| Inverters | solar inverter (30) | Solvix's pages mention **inverter repair and service**, not inverter sales. Target only "solar inverter repair/service", never "buy solar inverter" |
+| News | solar news (6, +30%) | Only for `/news` once original content exists |
+| Not offered / no evidence on the site | solar pump (15), solar camera / solar cctv camera (13, 4), solar heater / water heater (10, 8) | **Do not target.** The site mentions farmland pumps only in an agrivoltaics sentence, and says nothing about CCTV or heaters. Revisit only if Solvix confirms it sells them |
+| Competitor brands | tata solar, vikram solar, waaree, adani, utl solar, solar square, solar industries | Do not target (other companies' names) |
+| Unrelated | solar eclipse, solar system planets, planets in solar system, solar stocks, share and share price queries, solar login, solar cell, solar plate, magel tyala solar (Maharashtra scheme) | Excluded: wrong intent or wrong audience |
+
+## A2. Complete keyword list with intent
+
+Intent classes: **C** commercial (comparing providers), **T** transactional (ready to hire or buy), **I** informational, **N** navigational. Volume for all: unknown.
+
+| Keyword | Intent | Source | Assigned to |
+|---|---|---|---|
+| solar EPC company Bhilai | C | brief, SERP | `/` (primary) |
+| solar energy | I | Trends | `/` (secondary, natural use) |
+| solar solutions | C | brief | `/` (secondary) |
+| solar plant installation | C/T | brief, Trends (solar plant) | `/` (secondary) |
+| solar EPC support services | C | brief | `/investors` (supporting, subcontracting), not the home page |
+| solar O&M services | C/T | brief | `/services` (primary) |
+| solar O&M services India | C | brief | `/services` (national variant, same page, no new URL) |
+| solar plant maintenance | T | brief | `/services` (secondary) |
+| solar panel maintenance Bhilai | T (local) | brief, SERP | `/services` (secondary, local) |
+| solar power plant maintenance company | C | brief | `/services` (secondary) |
+| solar installation and commissioning | C | brief | `/services` (secondary; commissioning appears under industrial solutions on the site; confirm it is offered for solar) |
+| solar plant inspection services | C | brief | `/services` (secondary; **confirm offered**, site mentions "third-party inspection" only) |
+| solar plant performance monitoring | C | brief | `/services` (secondary; site mentions plant monitoring and dashboards) |
+| solar asset management services | C | brief | **Hold.** Not described anywhere on the site; add only if Solvix offers it |
+| solar channel partner Chhattisgarh | C/B2B | brief | `/investors` (primary) |
+| solar dealership Chhattisgarh | C/B2B | report | `/investors` (secondary) |
+| solar jobs in Bhilai | N | brief | `/careers` (primary) |
+| solar engineering careers, renewable energy jobs | N | brief | `/careers` (secondary) |
+| Solvix Group contact Bhilai | N | brief | `/contact` (primary) |
+| LT panel design software | I/T | report, SERP | `/panel-designer` (primary) |
+| LT panel design tool, electrical panel design | I/T | brief | `/panel-designer` (secondary) |
+| solar street light | C/T | Trends | future `/lighting` |
+| rooftop solar, solar subsidy, MNRE, PM Solar Yojana, PM Surya Ghar | I | Trends | future guide, linked from `/news` and `/` |
+| solar panel and inverter selection | I | brief | future article (Topic 5) |
+
+## A3. Final page-wise mapping (no duplicate primaries)
+
+| URL | Primary | Secondary | Intent |
+|---|---|---|---|
+| `/` | solar EPC company Bhilai | solar energy; solar solutions; solar plant installation | Commercial |
+| `/services` | solar O&M services | solar plant maintenance; solar panel maintenance Bhilai; solar power plant maintenance company; solar installation and commissioning *; solar plant performance monitoring | Commercial / transactional |
+| `/investors` | solar channel partner Chhattisgarh | solar dealership Chhattisgarh; solar EPC support services; invest in solar projects | Commercial (B2B) |
+| `/careers` | solar jobs in Bhilai | solar engineering careers; renewable energy jobs | Navigational |
+| `/news` | none while noindex | future: rooftop solar, solar subsidy, MNRE, solar plant maintenance | Informational |
+| `/contact` | Solvix Group contact Bhilai | solar company Bhilai phone number | Navigational |
+| `/panel-designer` | LT panel design software | LT panel design tool; electrical panel design | Informational / transactional |
+
+\* Use only after Solvix confirms the service is offered. "Solar plant inspection services" stays unassigned until confirmed.
+
+Cannibalisation rules: "solar plant maintenance" and "O&M" belong only to `/services`; "solar EPC" only to `/`; scheme and subsidy terms only to the future guide, never to commercial pages.
+
+## A4. Content opportunities (articles; none are published yet)
+
+| # | Topic | Intent | Target terms | Needs before writing |
+|---|---|---|---|---|
+| 1 | Rooftop solar: installation and maintenance guide | I | rooftop solar, solar plant, solar panel maintenance | Solvix's own installation process and photos |
+| 2 | Solar plant O&M best practices | I | solar plant maintenance, solar O&M | Solvix's actual O&M checklist |
+| 3 | Solar plant inspection, testing and thermography | I | solar plant inspection | Confirm Solvix performs these; otherwise skip |
+| 4 | Solar subsidies and MNRE guidelines in India | I | solar subsidy, MNRE, PM Solar Yojana | Every figure verified on the official portals; state top-up checked with CSPDCL |
+| 5 | Solar panel and inverter selection guide | I | solar panel price, solar inverter | Neutral, factual, no brand ranking |
+
+Each would be a substantial original article (and not a landing page), reviewed by you before it is published. `/news` stays noindex until at least two of these exist.
+
+## A5. Implementation status
+
+| Item | Status |
+|---|---|
+| Titles and descriptions for the seven pages | **Done in code** (branch `seo/phase2-metadata`, not deployed). `/services` updated again here to lead with "Solar O&M Services" |
+| `/news` noindex,follow and removed from sitemap | Done in code |
+| Stored CMS titles no longer override the defaults | Done in code |
+| Header links to real `/careers` and `/investors` pages | Done in code (commit also pushed as `fix/header-page-links`) |
+| Keywords in H1/H2 and body copy, image alt text, internal-link anchor text | **Not done.** These change visible page content. Proposed in Section 4.1; needs your approval of the copy, and facts for `/services` (what is actually included in O&M, inspection, commissioning) |
+| Home page "solar energy / solar solutions" wording | Not done; present naturally in body copy already, no forced insertion |
+| Solar pump, CCTV, heater, brand and stock keywords | Deliberately excluded |
+| New pages (`/solar`, `/electrical-panels`, then others) | Not started; waiting on your facts |
+| Unverified claims (250+ households, 11+ clients, PM Surya Ghar vendor status, in-house fabrication, "lifetime O&M" in the home description block) | Left unchanged and flagged for your decision |
+| Search volume and difficulty | Unknown until Search Console / Keyword Planner data |

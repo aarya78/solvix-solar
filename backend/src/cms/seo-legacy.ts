@@ -7,6 +7,7 @@ const SUPERSEDED_TITLES = new Set([
   'solvix group - powering tomorrow, sustainably',
   'solar epc & energy solutions in bhilai | solvix group',
   'contact solvix group | solar epc, bhilai, chhattisgarh',
+  'solar o&m & panel maintenance in bhilai | solvix group',
   'free lt panel designer & costing tool | solvix group',
 ])
 
