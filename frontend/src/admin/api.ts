@@ -40,6 +40,18 @@ export type AdminArticle = {
   publishedAt: string | null;
   updatedAt: string;
   updatedBy: string | null;
+  slug: string | null;
+  body: string | null;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  primaryKeyword: string | null;
+  secondaryKeywords: string[];
+  tags: string[];
+  faqs: { question: string; answer: string }[];
+  sources: { title: string; url: string; verifiedOn?: string }[];
+  imageAlt: string | null;
+  cta: { label: string; href: string } | null;
+  contentKind: "education" | "company-news";
 };
 export type ArticleInput = {
   title: string;
@@ -48,6 +60,18 @@ export type ArticleInput = {
   imageUrl: string;
   sourceUrl?: string;
   published: boolean;
+  slug?: string;
+  body?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  tags?: string[];
+  faqs?: { question: string; answer: string }[];
+  sources?: { title: string; url: string; verifiedOn?: string }[];
+  imageAlt?: string;
+  cta?: { label: string; href: string } | null;
+  contentKind?: "education" | "company-news";
 };
 export type VisitorRow = {
   visitorId: string;

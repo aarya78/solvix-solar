@@ -84,7 +84,7 @@ test('indexing policy: public business pages are indexable, private and unknown 
 
 test('sitemap.xml lists only indexable canonical pages and contains nothing but the protocol elements', async () => {
   const { readFile } = await import('node:fs/promises')
-  const xml = await readFile(new URL('../../frontend/public/sitemap.xml', import.meta.url), 'utf8')
+  const xml = await readFile(new URL('../../frontend/public/sitemap-static.xml', import.meta.url), 'utf8')
   assert.equal(/<script/i.test(xml), false, 'no script elements')
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/)
   const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?\s*<\/url>/g)]
@@ -130,7 +130,7 @@ test('every superseded /services title is replaced, and a custom services title 
 
 test('/news is noindex and absent from the sitemap; indexable pages carry unique titles within 60 chars', async () => {
   const { readFile } = await import('node:fs/promises')
-  const xml = await readFile(new URL('../../frontend/public/sitemap.xml', import.meta.url), 'utf8')
+  const xml = await readFile(new URL('../../frontend/public/sitemap-static.xml', import.meta.url), 'utf8')
   assert.equal(contentDefaults['seo.news'].noIndex, true)
   assert.equal(xml.includes('/news'), false)
   const titles = Object.values(seoPages).map((k) => contentDefaults[`seo.${k}` as BlockKey] as { title: string; description: string; noIndex: boolean })

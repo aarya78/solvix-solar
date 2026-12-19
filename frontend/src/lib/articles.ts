@@ -9,6 +9,7 @@ export type Article = {
   imageUrl: string
   sourceUrl: string | null
   publishedAt: string | null
+  slug?: string | null
 }
 
 export type ArticlePage = { items: Article[]; total: number; page: number; pageSize: number }
@@ -37,4 +38,29 @@ export function fetchArticles(page: number, category?: string, pageSize = 12): P
 export function formatArticleDate(value: string | null) {
   if (!value) return ''
   return new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+export type FullArticle = Article & {
+  body: string | null
+  seoTitle: string | null
+  seoDescription: string | null
+  primaryKeyword: string | null
+  secondaryKeywords: string[]
+  tags: string[]
+  faqs: { question: string; answer: string }[]
+  sources: { title: string; url: string; verifiedOn?: string }[]
+  imageAlt: string | null
+  cta: { label: string; href: string } | null
+  contentKind: 'education' | 'company-news'
+  modifiedAt: string
+}
+
+export class ArticleNotFoundError extends Error {}
+
+/** One published article plus related ones. A 404 (draft or unknown slug) throws ArticleNotFoundError. */
+export async function fetchArticle(slug: string): Promise<{ article: FullArticle; related: Article[] }> {
+  const response = await fetch(`${apiBase}/api/articles/${encodeURIComponent(slug)}`, { credentials: 'same-origin' })
+  if (response.status === 404) throw new ArticleNotFoundError('Article not found.')
+  if (!response.ok) throw new Error(`Could not load the article (${response.status}).`)
+  return (await response.json()) as { article: FullArticle; related: Article[] }
 }

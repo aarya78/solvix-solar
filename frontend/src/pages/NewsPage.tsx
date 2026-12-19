@@ -26,7 +26,7 @@ export default function NewsPage() {
   return (
     <>
       <Header />
-      <main id="top" className="wrap section-y">
+      <main id="top" className="wrap section-y max-md:!pt-28">
         <h1 className="font-display text-[clamp(30px,4vw,46px)] font-semibold tracking-tight text-ink">Recent Updates</h1>
         <p className="mt-3 max-w-2xl text-body">News and articles from across Solvix Group, newest first.</p>
 

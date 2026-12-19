@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://solvix-solar.onrender.com/api/:path*"
     },
@@ -10,8 +14,12 @@
       "destination": "https://solvix-solar.onrender.com/api/site?path=/"
     },
     {
-      "source": "/:page(contact|login|account|subscription|tools|panel-designer)",
+      "source": "/:page(news|contact|login|account|subscription|tools|panel-designer)",
       "destination": "https://solvix-solar.onrender.com/api/site?path=/:page"
+    },
+    {
+      "source": "/news/:slug",
+      "destination": "https://solvix-solar.onrender.com/api/site?path=/news/:slug"
     },
     {
       "source": "/(.*)",

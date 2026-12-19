@@ -12,7 +12,7 @@ import { renderSiteHead } from '../backend/src/cms/head.ts'
  * files before applying its rewrites; the CMS can still override them in the
  * browser.
  */
-const STATIC_HEAD_PATHS = ['/services', '/investors', '/careers', '/news', '/privacy']
+const STATIC_HEAD_PATHS = ['/services', '/investors', '/careers', '/privacy']
 
 function staticPageHeads(): Plugin {
   return {
