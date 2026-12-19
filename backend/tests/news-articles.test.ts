@@ -253,7 +253,7 @@ test('sitemap router: serves the last good copy when generation fails, 503 text 
 
 test('static sitemap file matches the generator and the Vercel function never serves empty or HTML sitemaps', async () => {
   const file = await readFile(new URL('../../frontend/public/sitemap-static.xml', import.meta.url), 'utf8')
-  assert.equal(file, renderSitemap([]))
+  assert.equal(file.replace(/\r\n/g, '\n'), renderSitemap([]))
   assert.equal(STATIC_SITEMAP.some((p) => p.path === '/news'), false)
   const fn = await import('../../frontend/api/sitemap.js') as { resolveSitemap: (f: typeof fetch) => Promise<{ xml: string; source: string } | null>; resetForTests: () => void }
   const withArticle = renderSitemap([{ slug: 'x-post', modifiedAt: new Date('2026-12-19') }])
