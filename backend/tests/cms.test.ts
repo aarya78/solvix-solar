@@ -70,13 +70,15 @@ test('indexing policy: public business pages are indexable, private and unknown 
   const shell = '<html lang="en"><head><title>x</title></head><body></body></html>'
   const robots = (path: string) =>
     renderSiteHead(shell, path, {}).match(/name="robots" content="([^"]+)"/)?.[1]
-  const indexable = ['/', '/services', '/investors', '/careers', '/news', '/contact', '/privacy', '/panel-designer']
-  const excluded = ['/login', '/account', '/subscription', '/tools', '/not-a-page', '/admin']
+  const indexable = ['/', '/services', '/investors', '/careers', '/contact', '/privacy', '/panel-designer']
+  // /news stays reachable but is noindex until it has original articles
+  const excluded = ['/news', '/login', '/account', '/subscription', '/tools', '/not-a-page', '/admin']
   for (const path of indexable) assert.equal(robots(path), 'index,follow', path)
   for (const path of excluded) assert.equal(robots(path), 'noindex,follow', path)
   // every indexable page has its own title and canonical, not the home page's
   const titles = indexable.map((path) => renderSiteHead(shell, path, {}).match(/<title>([^<]*)<\/title>/)?.[1])
   assert.equal(new Set(titles).size, indexable.length)
+  assert.match(renderSiteHead(shell, '/news', {}), /rel="canonical" href="https:\/\/solvixgroup.in\/news"/)
   assert.match(renderSiteHead(shell, '/investors', {}), /rel="canonical" href="https:\/\/solvixgroup.in\/investors"/)
 })
 
@@ -101,4 +103,25 @@ test('sitemap.xml lists only indexable canonical pages and contains nothing but 
     assert.ok(lastmod! <= new Date().toISOString().slice(0, 10), `${path} lastmod is not in the future`)
   }
   assert.ok(seen.has(`${origin}/investors`), '/investors is listed')
+})
+
+test('stored legacy SEO titles no longer override current defaults, edited ones do', async () => {
+  const { applySeoDefaults } = await import('../src/cms/seo-legacy.js')
+  const stale = { ...contentDefaults['seo.contact'], title: 'Solvix Group — Powering Tomorrow, Sustainably' }
+  const edited = { ...contentDefaults['seo.home'], title: 'Custom home title' }
+  const out = applySeoDefaults([{ key: 'seo.contact', value: stale }, { key: 'seo.home', value: edited }, { key: 'nav', value: 1 }])
+  assert.deepEqual(out[0]!.value, contentDefaults['seo.contact'])
+  assert.deepEqual(out[1]!.value, edited)
+  assert.equal(out[2]!.value, 1)
+})
+
+test('/news is noindex and absent from the sitemap; indexable pages carry unique titles within 60 chars', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const xml = await readFile(new URL('../../frontend/public/sitemap.xml', import.meta.url), 'utf8')
+  assert.equal(contentDefaults['seo.news'].noIndex, true)
+  assert.equal(xml.includes('/news'), false)
+  const titles = Object.values(seoPages).map((k) => contentDefaults[`seo.${k}` as BlockKey] as { title: string; description: string; noIndex: boolean })
+    .filter((b) => !b.noIndex)
+  assert.equal(new Set(titles.map((b) => b.title)).size, titles.length)
+  for (const b of titles) { assert.ok(b.title.length <= 60, b.title); assert.ok(b.description.length <= 160, b.description) }
 })

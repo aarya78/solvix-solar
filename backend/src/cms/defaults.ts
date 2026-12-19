@@ -2393,34 +2393,34 @@ const editorialDefaults = {
     "aria_label_Loading_Panel_Designer": "Loading Panel Designer"
   },
   "seo.home": {
-    "title": "Solar EPC & Energy Solutions in Bhilai | Solvix Group",
-    "description": "Solvix Group designs and installs solar, battery storage, wind and LT/HT panels from Bhilai, Chhattisgarh. Request a free site survey.",
+    "title": "Solar EPC Company in Bhilai, Chhattisgarh | Solvix Group",
+    "description": "Solvix Group designs and installs rooftop and commercial solar, battery storage and electrical panels in Bhilai, Chhattisgarh. Request a free site survey.",
     "ogTitle": "Solvix Group – Powering Tomorrow, Sustainably",
     "ogDescription": "Solar EPC, battery storage, wind, electrical capex, smart lighting, tyre-recovered carbon and industrial automation from Bhilai, Chhattisgarh. Calculate your savings and request a free site survey.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.services": {
-    "title": "Solar & Electrical Service and Maintenance | Solvix Group",
-    "description": "Book solar panel cleaning, inverter repair, electrical panel service and annual maintenance contracts with Solvix Group in Bhilai, Chhattisgarh.",
-    "ogTitle": "Solar & Electrical Service and Maintenance | Solvix Group",
-    "ogDescription": "Book solar panel cleaning, inverter repair, electrical panel service and annual maintenance contracts with Solvix Group in Bhilai, Chhattisgarh.",
+    "title": "Solar O&M & Panel Maintenance in Bhilai | Solvix Group",
+    "description": "Solar panel cleaning, inverter repair, O&M and annual maintenance, plus electrical panel and lighting service from Solvix Group in Bhilai, Chhattisgarh.",
+    "ogTitle": "Solar O&M & Panel Maintenance in Bhilai | Solvix Group",
+    "ogDescription": "Solar panel cleaning, inverter repair, O&M and annual maintenance, plus electrical panel and lighting service from Solvix Group in Bhilai, Chhattisgarh.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.investors": {
-    "title": "Investors & Partnerships | Solvix Group",
-    "description": "Solvix Group welcomes investors and channel partners in solar, storage and electrical infrastructure. Request a meeting with our team in Bhilai.",
-    "ogTitle": "Investors & Partnerships | Solvix Group",
-    "ogDescription": "Solvix Group welcomes investors and channel partners in solar, storage and electrical infrastructure. Request a meeting with our team in Bhilai.",
+    "title": "Solar Channel Partner in Chhattisgarh | Solvix Group",
+    "description": "Solvix Group welcomes investors, dealers and channel partners in solar, storage and electrical infrastructure. Request a meeting in Bhilai, Chhattisgarh.",
+    "ogTitle": "Solar Channel Partner in Chhattisgarh | Solvix Group",
+    "ogDescription": "Solvix Group welcomes investors, dealers and channel partners in solar, storage and electrical infrastructure. Request a meeting in Bhilai, Chhattisgarh.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
   "seo.careers": {
-    "title": "Careers in Solar & Electrical Engineering | Solvix Group",
-    "description": "Join Solvix Group in Bhilai. Open roles for engineers, technicians and sales, plus internships for engineering students.",
-    "ogTitle": "Careers in Solar & Electrical Engineering | Solvix Group",
-    "ogDescription": "Join Solvix Group in Bhilai. Open roles for engineers, technicians and sales, plus internships for engineering students.",
+    "title": "Solar & Electrical Jobs in Bhilai | Solvix Group",
+    "description": "See open roles at Solvix Group in Bhilai: solar design engineer, BESS field technician, electrical panel designer and engineering internship. Send your CV.",
+    "ogTitle": "Solar & Electrical Jobs in Bhilai | Solvix Group",
+    "ogDescription": "See open roles at Solvix Group in Bhilai: solar design engineer, BESS field technician, electrical panel designer and engineering internship. Send your CV.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
@@ -2430,13 +2430,13 @@ const editorialDefaults = {
     "ogTitle": "Solar, Wind & Storage News for India | Solvix Group",
     "ogDescription": "Latest solar, wind, battery storage and policy news for India, refreshed from leading publications and curated by Solvix Group.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
-    "noIndex": false
+    "noIndex": true
   },
   "seo.contact": {
-    "title": "Contact Solvix Group | Solar EPC, Bhilai, Chhattisgarh",
-    "description": "Call or email Solvix Group, or request a free site survey. Based in Bhilai, Durg district, Chhattisgarh 491001.",
-    "ogTitle": "Contact Solvix Group | Solar EPC, Bhilai, Chhattisgarh",
-    "ogDescription": "Call or email Solvix Group, or request a free site survey. Based in Bhilai, Durg district, Chhattisgarh 491001.",
+    "title": "Contact Solvix Group | Solar Company in Bhilai",
+    "description": "Call, WhatsApp or email Solvix Group, or request a free site survey. Based in Bhilai, District Durg, Chhattisgarh 491001.",
+    "ogTitle": "Contact Solvix Group | Solar Company in Bhilai",
+    "ogDescription": "Call, WhatsApp or email Solvix Group, or request a free site survey. Based in Bhilai, District Durg, Chhattisgarh 491001.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
   },
@@ -2449,9 +2449,9 @@ const editorialDefaults = {
     "noIndex": false
   },
   "seo.panelDesigner": {
-    "title": "Free LT Panel Designer & Costing Tool | Solvix Group",
+    "title": "LT Panel Design & Costing Tool | Solvix Group",
     "description": "Size an LT panel, estimate sheet weight and fabrication cost, and get a suggested incomer and busbar. Free trial from Solvix Group.",
-    "ogTitle": "Free LT Panel Designer & Costing Tool | Solvix Group",
+    "ogTitle": "LT Panel Design & Costing Tool | Solvix Group",
     "ogDescription": "Size an LT panel, estimate sheet weight and fabrication cost, and get a suggested incomer and busbar. Free trial from Solvix Group.",
     "ogImage": "https://solvixgroup.in/assets/og-image.jpg",
     "noIndex": false
