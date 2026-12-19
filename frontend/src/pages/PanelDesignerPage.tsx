@@ -398,7 +398,7 @@ export default function PanelDesignerPage() {
 
       {/* ---------- workspace ---------- */}
       <main className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-5 px-[max(3vw,16px)] pt-5 pb-15 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-        <h1 className="sr-only">Solvix Panel Designer: LT panel sizing, drawings and costing</h1>
+        <h1 className="sr-only">Solvix Panel Designer: LT panel design software for sizing, drawings and costing</h1>
         {/* ----- left: inputs ----- */}
         <div className="order-2 lg:order-1">
           <StepCard id="pd-job" n={1} title={cmsValue("panelDesigner.page", "title_Job", "Job")}>
